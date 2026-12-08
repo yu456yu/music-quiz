@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>アニソンイントロクイズ（試作）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f4f2ec;
+        --surface: #ffffff;
+        --surface-2: #eceae2;
+        --ink: #191a17;
+        --ink-2: #55584f;
+        --line: #d8d5c9;
+        --green: #128a43;
+        --green-bright: #1db954;
+        --green-ink: #0b5c2c;
+        --red: #c62f3b;
+        --amber: #b97a0f;
+        --disc: #17181a;
+        --disc-2: #232529;
+        --shadow: 0 18px 40px rgba(25, 26, 23, .14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101210;
+          --surface: #1a1c1a;
+          --surface-2: #242724;
+          --ink: #f0efe8;
+          --ink-2: #b3b6ab;
+          --line: #353835;
+          --green: #2bc96b;
+          --green-ink: #7fe3a5;
+          --red: #ff6b76;
+          --amber: #e8aa3c;
+          --shadow: 0 18px 40px rgba(0,0,0,.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      a { color: var(--green-ink); }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 28px 18px 64px; }
+      .hidden { display: none !important; }
+
+      /* ---------- start ---------- */
+      .lead {
+        font-family: "Zen Old Mincho", serif;
+        font-size: clamp(2rem, 8.5vw, 3.1rem);
+        line-height: 1.25;
+        margin: 10px 0 12px;
+        letter-spacing: .01em;
+      }
+      .lead em { font-style: normal; color: var(--green); }
+      .sub { color: var(--ink-2); font-size: 1rem; margin: 0 0 22px; max-width: 34em; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .card + .card { margin-top: 16px; }
+      .card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+      .howto { margin: 0; padding-left: 1.25em; color: var(--ink-2); font-size: .95rem; }
+      .howto li + li { margin-top: 4px; }
+      .howto strong { color: var(--ink); }
+      .note {
+        border-top: 1px dashed var(--line);
+        margin-top: 16px; padding-top: 14px;
+        font-size: .88rem; color: var(--ink-2);
+      }
+      .note strong { color: var(--amber); }
+      .setting-label { font-weight: 700; font-size: .95rem; margin: 0 0 10px; }
+      .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+      .seg button {
+        flex: 1 1 70px;
+        padding: 10px 8px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--surface-2);
+        color: var(--ink);
+        font: inherit; font-weight: 700; font-size: .95rem;
+        cursor: pointer; min-height: 52px;
+      }
+      .seg button small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-2); }
+      .seg button[aria-pressed="true"] {
+        border-color: var(--green);
+        background: color-mix(in srgb, var(--green-bright) 16%, var(--surface));
+        color: var(--ink);
+      }
+      .seg button[aria-pressed="true"] small { color: var(--green-ink); }
+      .cta {
+        display: block; width: 100%;
+        margin-top: 20px;
+        padding: 16px;
+        border: none; border-radius: 14px;
+        background: var(--green-bright);
+        color: #08130c;
+        font: inherit; font-weight: 900; font-size: 1.15rem;
+        cursor: pointer; min-height: 60px;
+      }
+      .cta:active { transform: translateY(1px); }
+      .meta-line { text-align: center; color: var(--ink-2); font-size: .85rem; margin-top: 12px; }
+
+      /* ---------- quiz ---------- */
+      .q-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+      .q-count { font-weight: 900; font-size: 1.05rem; }
+      .q-count span { color: var(--ink-2); font-weight: 500; font-size: .85rem; }
+      .q-score { font-weight: 700; font-size: .9rem; color: var(--ink-2); }
+      .q-score b { color: var(--ink); font-size: 1.05rem; }
+      .segments { display: flex; gap: 6px; margin: 8px 0 20px; }
+      .segments i { flex: 1; height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); }
+      .segments i.done-ok { background: var(--green-bright); border-color: var(--green-bright); }
+      .segments i.done-ng { background: var(--red); border-color: var(--red); }
+      .segments i.now { background: var(--ink); border-color: var(--ink); opacity: .45; }
+
+      .stage {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 26px 22px 22px;
+        text-align: center;
+      }
+      .disc-wrap { position: relative; width: 196px; height: 196px; margin: 4px auto 8px; }
+      .disc {
+        position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 50%, var(--green-bright) 0 17%, #0d0e10 17.5% 18.5%, transparent 19%),
+          repeating-radial-gradient(circle at 50% 50%, var(--disc) 0 3px, var(--disc-2) 3px 4px);
+        box-shadow: 0 14px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+      }
+      .disc::after {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.13) 24deg, transparent 60deg, transparent 180deg, rgba(255,255,255,.09) 205deg, transparent 240deg);
+      }
+      .disc.spinning { animation: spin 1.6s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .disc.spinning { animation: none; }
+        .cta:active { transform: none; }
+      }
+      .disc-hole {
+        position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
+        transform: translate(-50%, -50%); border-radius: 50%;
+        background: var(--surface); border: 1px solid var(--line); z-index: 2;
+        pointer-events: none;
+      }
+      .play-btn {
+        position: absolute; left: 50%; top: 50%; z-index: 3;
+        transform: translate(-50%, -50%);
+        width: 76px; height: 76px; border-radius: 50%;
+        border: none; cursor: pointer;
+        background: var(--green-bright); color: #08130c;
+        display: grid; place-items: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,.35);
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .play-btn svg { width: 30px; height: 30px; fill: currentColor; }
+      .play-btn:disabled { opacity: .55; cursor: wait; }
+      .ring {
+        position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
+        background: conic-gradient(var(--green-bright) calc(var(--p, 0) * 1turn), var(--surface-2) 0);
+        -webkit-mask: radial-gradient(circle, transparent 0 62%, #000 63%);
+                mask: radial-gradient(circle, transparent 0 62%, #000 63%);
+      }
+      .status { min-height: 1.7em; font-weight: 700; font-size: .98rem; margin: 6px 0 2px; }
+      .status-sub { min-height: 1.5em; color: var(--ink-2); font-size: .85rem; margin: 0 0 8px; }
+      .stage-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+      .ghost-btn {
+        padding: 9px 16px; border-radius: 99px;
+        border: 1.5px solid var(--line); background: transparent; color: var(--ink);
+        font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; min-height: 44px;
+      }
+      .ghost-btn:disabled { opacity: .45; cursor: default; }
+
+      .choices { display: grid; gap: 10px; margin-top: 18px; }
+      .choice {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; text-align: left;
+        padding: 13px 16px; min-height: 58px;
+        border-radius: 14px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        font: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer;
+      }
+      .choice .letter {
+        flex: none; width: 30px; height: 30px; border-radius: 9px;
+        background: var(--surface-2); color: var(--ink-2);
+        display: grid; place-items: center; font-size: .85rem; font-weight: 900;
+      }
+      .choice .mark { margin-left: auto; font-weight: 900; flex: none; }
+      .choice:not(:disabled):active { border-color: var(--green); }
+      .choice:disabled { cursor: default; opacity: .92; }
+      .choice.correct { border-color: var(--green); background: color-mix(in srgb, var(--green-bright) 15%, var(--surface)); }
+      .choice.correct .letter { background: var(--green-bright); color: #08130c; }
+      .choice.correct .mark { color: var(--green); }
+      .choice.wrong { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--surface)); }
+      .choice.wrong .mark { color: var(--red); }
+      .choice.dim { opacity: .5; }
+
+      .reveal {
+        margin-top: 18px; text-align: left;
+        border-top: 1px dashed var(--line); padding-top: 18px;
+      }
+      .verdict { font-weight: 900; font-size: 1.15rem; margin: 0 0 4px; }
+      .verdict.ok { color: var(--green); }
+      .verdict.ng { color: var(--red); }
+      .answer-title { font-size: 1.45rem; font-weight: 900; margin: 2px 0 0; line-height: 1.35; }
+      .answer-artist { color: var(--ink-2); margin: 0 0 8px; font-weight: 700; }
+      .answer-note { color: var(--ink-2); font-size: .92rem; margin: 0 0 14px; }
+      .reveal iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
+      .next-btn {
+        display: block; width: 100%; margin-top: 16px;
+        padding: 14px; border: none; border-radius: 13px;
+        background: var(--ink); color: var(--bg);
+        font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; min-height: 56px;
+      }
+
+      /* ---------- result ---------- */
+      .result-score { text-align: center; padding: 10px 0 4px; }
+      .result-score .big { font-size: 3.4rem; font-weight: 900; line-height: 1.1; }
+      .result-score .big small { font-size: 1.2rem; color: var(--ink-2); font-weight: 700; }
+      .result-msg { text-align: center; font-weight: 700; margin: 4px 0 0; }
+      .review { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+      .review li {
+        display: flex; gap: 12px; align-items: baseline;
+        border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+        background: var(--surface);
+      }
+      .review .badge { flex: none; font-weight: 900; font-size: .8rem; padding: 2px 9px; border-radius: 99px; }
+      .badge.ok { background: color-mix(in srgb, var(--green-bright) 20%, var(--surface)); color: var(--green-ink); }
+      .badge.ng { background: color-mix(in srgb, var(--red) 14%, var(--surface)); color: var(--red); }
+      .review .t { font-weight: 700; }
+      .review .a { color: var(--ink-2); font-size: .85rem; display: block; }
+      .review a { margin-left: auto; flex: none; font-size: .85rem; font-weight: 700; padding: 6px 2px; }
+
+      /* display:none だとブラウザによって再生が止められることがあるため、画面外に置く */
+      #quiz-audio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+      .fallback { margin-top: 10px; font-size: .85rem; color: var(--ink-2); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- スタート -->
+      <section id="screen-start">
+        <h1 class="lead">聴いて、<em>当てる。</em><br />イントロクイズ</h1>
+        <p class="sub">曲名もアーティストもジャケットも伏せたまま、Spotifyの無料プレビューだけを流します。聴こえた曲がどれか、4つの選択肢から選んでください。今回は1972年から2023年まで、時代を超えたアニソン全10問です。</p>
+
+        <div class="card">
+          <h2>遊び方</h2>
+          <ol class="howto">
+            <li><strong>▶ を押す</strong>と、選んだ秒数だけ曲が流れます（もう一度押すと止まります）</li>
+            <li>足りなければ<strong>「もう5秒聴く」</strong>や<strong>「もう一度」</strong>も使えます</li>
+            <li><strong>4択</strong>から曲名を選ぶと、その場で正解が分かります</li>
+            <li>正解発表のあとは、答えの曲をSpotifyプレーヤーでそのまま聴けます</li>
+          </ol>
+          <p class="note"><strong>試作版の注意：</strong>無料プレビューはSpotify側が選んだ<strong>30秒</strong>で、曲の途中（サビ前後）から始まることが多く、必ずしも「イントロ」ではありません。また、Spotifyにログインしている環境では再生範囲が変わる場合があります。この試作では、その30秒の先頭から設定秒数だけを流して遊びます。</p>
+        </div>
+
+        <div class="card">
+          <p class="setting-label" id="sec-label">1問あたりの再生時間</p>
+          <div class="seg" role="group" aria-labelledby="sec-label" id="sec-group">
+            <button type="button" data-sec="3" aria-pressed="false">3秒<small>上級</small></button>
+            <button type="button" data-sec="5" aria-pressed="true">5秒<small>おすすめ</small></button>
+            <button type="button" data-sec="10" aria-pressed="false">10秒<small>標準</small></button>
+            <button type="button" data-sec="30" aria-pressed="false">30秒<small>プレビュー全長</small></button>
+          </div>
+          <button type="button" class="cta" id="start-btn">クイズをはじめる</button>
+          <p class="meta-line">出題：アニソン 10曲（1972〜2023年） ・ 1問100点 ／ 合計1000点</p>
+        </div>
+      </section>
+
+      <!-- クイズ -->
+      <section id="screen-quiz" class="hidden" aria-live="polite">
+        <div class="q-head">
+          <p class="q-count">第<span id="q-now">1</span>問 <span>／ 全10問</span></p>
+          <p class="q-score">スコア <b id="q-score">0</b></p>
+        </div>
+        <div class="segments" id="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="stage">
+          <div class="disc-wrap">
+            <div class="ring" id="ring"></div>
+            <div class="disc" id="disc"></div>
+            <div class="disc-hole"></div>
+            <button type="button" class="play-btn" id="play-btn" aria-label="再生する">
+              <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z"/></svg>
+              <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7.4 0h3.6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-3.6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+            </button>
+          </div>
+          <p class="status" id="status">▶ を押すと流れます</p>
+          <p class="status-sub" id="status-sub">曲名は伏せてあります。音量に気をつけてね。</p>
+          <div class="stage-actions">
+            <button type="button" class="ghost-btn" id="replay-btn" disabled>↺ もう一度はじめから</button>
+            <button type="button" class="ghost-btn" id="more-btn" disabled>＋ もう5秒聴く</button>
+          </div>
+          <p class="fallback hidden" id="fallback">音が出ないときは、少し待ってからもう一度 ▶ を押してみてください。それでもダメな場合は通信環境を確認してください。</p>
+
+          <div class="choices" id="choices"></div>
+
+          <div class="reveal hidden" id="reveal">
+            <p class="verdict" id="verdict"></p>
+            <p class="answer-title" id="answer-title"></p>
+            <p class="answer-artist" id="answer-artist"></p>
+            <p class="answer-note" id="answer-note"></p>
+            <div id="reveal-player"></div>
+            <button type="button" class="next-btn" id="next-btn">次の問題へ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果 -->
+      <section id="screen-result" class="hidden">
+        <div class="card">
+          <div class="result-score">
+            <div class="big"><span id="final-score">0</span><small> ／ 1000点</small></div>
+            <p class="result-msg" id="final-msg"></p>
+          </div>
+          <ul class="review" id="review"></ul>
+          <button type="button" class="cta" id="again-btn">もう一度あそぶ（並び替え）</button>
+          <p class="meta-line">問題の並びと選択肢の順番は、毎回シャッフルされます。</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 試聴音源：Spotifyの30秒プレビューMP3を直接再生する（プレーヤーを出さないので曲名は見えない） -->
+    <audio id="quiz-audio" preload="auto" playsinline aria-hidden="true"></audio>
+
+    <script>
+      "use strict";
+
+      /* 出題データ：trackId は Spotify の曲ID。preview は Spotify 公式の30秒プレビューMP3
+         （埋め込みプレーヤーの公開ページから取得）。choices は同アーティストの曲で統一 */
+      var QUESTIONS = [
+        {
+          trackId: "7FAGiXXkRtLJepkotsiO2x",
+          preview: "https://p.scdn.co/mp3-preview/71af054d88182491ed4cec5d669371bb62ffe513",
+          title: "マジンガーZ",
+          artist: "水木一郎",
+          year: "1972年",
+          note: "アニメ『マジンガーZ』のオープニングテーマ。「アニキ」の愛称で知られる水木一郎の代表曲です。",
+          choices: ["マジンガーZ", "おれはグレートマジンガー", "コン・バトラーVのテーマ", "バビル2世"]
+        },
+        {
+          trackId: "6SG0mZRbq7XJmYV1WzJSVY",
+          preview: "https://p.scdn.co/mp3-preview/98deaa72e73704c813e29ca277426207e358278a",
+          title: "CHA-LA HEAD-CHA-LA",
+          artist: "影山ヒロノブ",
+          year: "1989年",
+          note: "アニメ『ドラゴンボールZ』の初代オープニングテーマ。影山ヒロノブの代表曲です（音源は2005年バージョン）。",
+          choices: ["CHA-LA HEAD-CHA-LA", "WE GOTTA POWER", "僕達は天使だった", "聖闘士神話 〜ソルジャー・ドリーム〜"]
+        },
+        {
+          trackId: "3dDZFJSvdT9N2nNAdsE9j2",
+          preview: "https://p.scdn.co/mp3-preview/0ea9c5e9c3802364ad6298da331b982e428e2a8c",
+          title: "残酷な天使のテーゼ",
+          artist: "高橋洋子",
+          year: "1995年",
+          note: "アニメ『新世紀エヴァンゲリオン』のオープニングテーマ。高橋洋子の代表曲です。",
+          choices: ["残酷な天使のテーゼ", "魂のルフラン", "FLY ME TO THE MOON", "心よ原始に戻れ"]
+        },
+        {
+          trackId: "1PdWDLJNk040dkuXoLLE2F",
+          preview: "https://p.scdn.co/mp3-preview/b7d345e9fde7f7671a5f83979e1b32f9fd23e292",
+          title: "ウィーアー!",
+          artist: "きただにひろし",
+          year: "1999年",
+          note: "アニメ『ONE PIECE』の初代オープニングテーマ。きただにひろしの代表曲です。",
+          choices: ["ウィーアー!", "ウィーゴー!", "ウィーキャン!", "あーーっす！"]
+        },
+        {
+          trackId: "6SrKLkuqWyKxSxzvtRWvX5",
+          preview: "https://p.scdn.co/mp3-preview/47f841902f2284afc0e387492bbe35a3469a75d6",
+          title: "コネクト",
+          artist: "ClariS",
+          year: "2011年",
+          note: "アニメ『魔法少女まどか☆マギカ』のオープニングテーマ。ClariSの代表曲です。",
+          choices: ["コネクト", "irony", "ルミナス", "カラフル"]
+        },
+        {
+          trackId: "4n5f6vydWvNsCcQH6p1Bmw",
+          preview: "https://p.scdn.co/mp3-preview/d32886e7be0adc7749dcfc834dc778ae86d1dca9",
+          title: "前前前世",
+          artist: "RADWIMPS",
+          year: "2016年",
+          note: "映画『君の名は。』の主題歌。RADWIMPSが映画の音楽を丸ごと手がけました（音源は movie ver.）。",
+          choices: ["前前前世", "なんでもないや", "スパークル", "夢灯籠"]
+        },
+        {
+          trackId: "5fjAWFkOVJx1d6PLTMZyCW",
+          preview: "https://p.scdn.co/mp3-preview/369cf403cc093daa8e332af6a5563f1441fd5387",
+          title: "紅蓮華",
+          artist: "LiSA",
+          year: "2019年",
+          note: "アニメ『鬼滅の刃』のオープニングテーマ。LiSAの代表曲です。",
+          choices: ["紅蓮華", "炎", "crossing field", "oath sign"]
+        },
+        {
+          trackId: "6y4GYuZszeXNOXuBFsJlos",
+          preview: "https://p.scdn.co/mp3-preview/f8d3e24ffde4ff834976fd45a1f25970b3078cf4",
+          title: "廻廻奇譚",
+          artist: "Eve",
+          year: "2020年",
+          note: "アニメ『呪術廻戦』第1クールのオープニングテーマ。Eveの代表曲です。",
+          choices: ["廻廻奇譚", "ドラマツルギー", "お気に召すまま", "心海"]
+        },
+        {
+          trackId: "0qjNFNTSdthWZ4aOZESzOA",
+          preview: "https://p.scdn.co/mp3-preview/296247f664faff17e818f6333a021371f06b9f38",
+          title: "新時代",
+          artist: "Ado",
+          year: "2022年",
+          note: "映画『ONE PIECE FILM RED』の主題歌。Adoが作中の歌姫ウタの歌唱を担当しました。",
+          choices: ["新時代", "私は最強", "逆光", "ウタカタララバイ"]
+        },
+        {
+          trackId: "1hAloWiinXLPQUJxrJReb1",
+          preview: "https://p.scdn.co/mp3-preview/f784b0420a1c76265f69912f43fd454164141e6e",
+          title: "アイドル",
+          artist: "YOASOBI",
+          year: "2023年",
+          note: "アニメ『【推しの子】』のオープニングテーマ。YOASOBIの大ヒット曲です。",
+          choices: ["アイドル", "祝福", "怪物", "勇者"]
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+
+      var state = {
+        baseLimitSec: 5,
+        limitSec: 5,
+        order: [],
+        idx: 0,
+        score: 0,
+        results: [],
+        answered: false,
+        playing: false,
+        playedMs: 0,
+        lastTick: null,
+        timer: null,
+        playCount: 0,
+        watchdog: null
+      };
+
+      var el = function (id) { return document.getElementById(id); };
+      var audio = el("quiz-audio");
+      var playBtn = el("play-btn"), disc = el("disc"), ring = el("ring"),
+          statusEl = el("status"), subEl = el("status-sub"),
+          replayBtn = el("replay-btn"), moreBtn = el("more-btn");
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function currentQ() { return state.order[state.idx]; }
+      function trackUri(q) { return "spotify:track:" + q.trackId; }
+      function trackUrl(q) { return "https://open.spotify.com/track/" + q.trackId; }
+
+      /* ---------- 試聴音源（プレビューMP3）のイベント ---------- */
+      audio.addEventListener("playing", function () {
+        if (state.answered) return;
+        if (state.watchdog) { clearTimeout(state.watchdog); state.watchdog = null; }
+        state.playing = true;
+        startClock();
+        syncPlayUI();
+        setStatus("再生中… よく聴いてね", "残り約 " + state.limitSec + " 秒で自動で止まります。");
+        replayBtn.disabled = false;
+        moreBtn.disabled = false;
+        el("fallback").classList.add("hidden");
+      });
+      audio.addEventListener("pause", function () {
+        if (state.playing) {
+          state.playing = false;
+          stopClock(false);
+          syncPlayUI();
+        }
+      });
+      audio.addEventListener("ended", function () {
+        state.playing = false;
+        stopClock(false);
+        syncPlayUI();
+        if (!state.answered) setStatus("ここまで。答えを選んでね", "分からなければ「もう一度」や「もう5秒聴く」も使えます。");
+      });
+      audio.addEventListener("error", function () {
+        if (state.answered || el("screen-quiz").classList.contains("hidden")) return;
+        setStatus("音源を読み込めませんでした", "通信環境を確認して、ページを開き直してみてください。");
+        el("fallback").classList.remove("hidden");
+      });
+
+      /* ---------- 再生クロック ---------- */
+      function startClock() {
+        if (state.timer) return;
+        state.timer = setInterval(function () {
+          if (!audio.paused && !audio.ended) state.playedMs = audio.currentTime * 1000;
+          updateRing();
+          if (state.playedMs >= state.limitSec * 1000) {
+            pausePlayback();
+            setStatus("ここまで。答えを選んでね", "分からなければ「もう一度」や「もう5秒聴く」も使えます。");
+          }
+        }, 100);
+      }
+      function stopClock(clearTime) {
+        if (state.timer) { clearInterval(state.timer); state.timer = null; }
+        if (clearTime) { state.playedMs = 0; updateRing(); }
+      }
+      function updateRing() {
+        var p = Math.min(1, state.playedMs / (state.limitSec * 1000));
+        ring.style.background = "conic-gradient(var(--green-bright) " + (p * 360) + "deg, var(--surface-2) 0deg)";
+      }
+      function syncPlayUI() {
+        el("icon-play").classList.toggle("hidden", state.playing);
+        el("icon-pause").classList.toggle("hidden", !state.playing);
+        disc.classList.toggle("spinning", state.playing);
+        playBtn.setAttribute("aria-label", state.playing ? "止める" : "再生する");
+      }
+      function setStatus(main, sub) {
+        statusEl.textContent = main;
+        if (typeof sub === "string") subEl.textContent = sub;
+      }
+
+      function playPlayback(fromStart) {
+        playBtn.disabled = false;
+        if (fromStart || state.playedMs >= state.limitSec * 1000) {
+          /* 読み込み前（readyState 0）に currentTime を触ると再生が失敗することがあるので避ける */
+          if (audio.readyState > 0) { try { audio.currentTime = 0; } catch (e) {} }
+          stopClock(true);
+        }
+        state.playCount++;
+        el("fallback").classList.add("hidden");
+        setStatus("読み込み中…", "音が出るまで少し待ってね。");
+        var p = null;
+        try { p = audio.play(); } catch (e) {}
+        if (p && p.catch) {
+          p.catch(function () {
+            state.playing = false;
+            stopClock(false);
+            syncPlayUI();
+            setStatus("再生できませんでした", "もう一度 ▶ を押してみてください。");
+            el("fallback").classList.remove("hidden");
+          });
+        }
+        /* 再生が実際に始まったら playing イベント側で表示と時計を開始する。
+           万一始まらない場合もボタンは押せるままにし、案内だけ出す */
+        if (state.watchdog) clearTimeout(state.watchdog);
+        state.watchdog = setTimeout(function () {
+          if (!state.playing && !state.answered) {
+            setStatus("まだ音が出ていません", "通信が遅いかもしれません。もう一度 ▶ を押してみてください。");
+            el("fallback").classList.remove("hidden");
+          }
+        }, 5000);
+      }
+      function pausePlayback() {
+        try { audio.pause(); } catch (e) {}
+        state.playing = false;
+        stopClock(false);
+        syncPlayUI();
+      }
+
+      playBtn.addEventListener("click", function () {
+        if (state.answered) return;
+        if (state.playing) {
+          pausePlayback();
+          setStatus("止めました", "続きを聴くときは ▶ を押してね。");
+        } else {
+          playPlayback(state.playedMs === 0);
+        }
+      });
+      replayBtn.addEventListener("click", function () {
+        if (state.answered) return;
+        playPlayback(true);
+      });
+      moreBtn.addEventListener("click", function () {
+        if (state.answered) return;
+        state.limitSec += 5;
+        setStatus("あと5秒長く聴けるようにしました", "▶ を押すと、はじめから " + state.limitSec + " 秒流れます。");
+        playPlayback(true);
+      });
+
+      /* ---------- 出題 ---------- */
+      function renderSegments() {
+        var seg = el("segments").children;
+        for (var i = 0; i < seg.length; i++) {
+          seg[i].className = "";
+          if (i < state.results.length) seg[i].className = state.results[i] ? "done-ok" : "done-ng";
+          else if (i === state.idx) seg[i].className = "now";
+        }
+      }
+
+      function loadQuestion() {
+        var q = currentQ();
+        state.answered = false;
+        state.limitSec = state.baseLimitSec;
+        state.playing = false;
+        state.playCount = 0;
+        stopClock(true);
+        updateRing();
+        syncPlayUI();
+
+        el("q-now").textContent = state.idx + 1;
+        el("q-score").textContent = state.score;
+        renderSegments();
+        el("reveal").classList.add("hidden");
+        el("reveal-player").innerHTML = "";
+        replayBtn.disabled = true;
+        moreBtn.disabled = true;
+
+        /* 選択肢 */
+        var box = el("choices");
+        box.innerHTML = "";
+        shuffle(q.choices).forEach(function (choice, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice";
+          b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span></span><span class="mark"></span>';
+          b.querySelector("span:nth-child(2)").textContent = choice;
+          b.addEventListener("click", function () { answer(choice, b); });
+          box.appendChild(b);
+        });
+
+        /* 試聴音源を読み込む。ボタンは最初から押せる状態にする
+           （前の仕組みは外部プレーヤーの準備が終わるまでボタンを無効化していて、
+             準備が終わらないと永遠に押せなかった） */
+        playBtn.disabled = false;
+        try {
+          audio.pause();
+          audio.src = q.preview;
+          audio.load();
+        } catch (e) {}
+        setStatus("▶ を押すと " + state.limitSec + "秒だけ流れます", "何の曲か分かったら、下の4択から選んでね。");
+      }
+
+      function answer(choice, btn) {
+        if (state.answered) return;
+        state.answered = true;
+        var q = currentQ();
+        var ok = choice === q.title;
+        pausePlayback();
+        replayBtn.disabled = true;
+        moreBtn.disabled = true;
+        if (ok) state.score += 100;
+        state.results.push(ok);
+        el("q-score").textContent = state.score;
+        renderSegments();
+
+        var buttons = el("choices").querySelectorAll(".choice");
+        buttons.forEach(function (b) {
+          b.disabled = true;
+          var label = b.querySelector("span:nth-child(2)").textContent;
+          if (label === q.title) {
+            b.classList.add("correct");
+            b.querySelector(".mark").textContent = "✓";
+          } else if (b === btn) {
+            b.classList.add("wrong");
+            b.querySelector(".mark").textContent = "✕";
+          } else {
+            b.classList.add("dim");
+          }
+        });
+
+        el("verdict").textContent = ok ? "正解！ ＋100点" : "残念… 正解はこっちでした";
+        el("verdict").className = "verdict " + (ok ? "ok" : "ng");
+        el("answer-title").textContent = "「" + q.title + "」";
+        el("answer-artist").textContent = q.artist + " ・ " + q.year;
+        el("answer-note").textContent = q.note;
+        el("next-btn").textContent = state.idx === state.order.length - 1 ? "結果を見る" : "次の問題へ";
+
+        /* 正解発表後にだけ、見えるプレーヤーを出す */
+        var f = document.createElement("iframe");
+        f.src = "https://open.spotify.com/embed/track/" + q.trackId + "?utm_source=generator";
+        f.loading = "lazy";
+        f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        f.title = q.title + " - " + q.artist + "（Spotifyプレーヤー）";
+        el("reveal-player").appendChild(f);
+
+        el("reveal").classList.remove("hidden");
+        setStatus(ok ? "正解の曲です" : "正解の曲はこちら", "下のプレーヤーでゆっくり聴けます。");
+        el("reveal").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      el("next-btn").addEventListener("click", function () {
+        pausePlayback();
+        if (state.idx === state.order.length - 1) showResult();
+        else { state.idx++; loadQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      });
+
+      function showResult() {
+        el("screen-quiz").classList.add("hidden");
+        el("screen-result").classList.remove("hidden");
+        el("final-score").textContent = state.score;
+        el("final-msg").textContent =
+          state.score >= 1000 ? "全問正解！耳の記憶力、すごいです。" :
+          state.score >= 800 ? "あと少しで全問正解。かなり聴き込んでますね。" :
+          state.score >= 600 ? "いい線いってます。半分以上は正解です。" :
+          state.score >= 400 ? "惜しい！もう一度やると並びが変わります。" :
+          "まずは曲を聴き直してから、再挑戦してみて。";
+        var ul = el("review");
+        ul.innerHTML = "";
+        state.order.forEach(function (q, i) {
+          var li = document.createElement("li");
+          var badge = document.createElement("span");
+          badge.className = "badge " + (state.results[i] ? "ok" : "ng");
+          badge.textContent = state.results[i] ? "正解" : "不正解";
+          var mid = document.createElement("span");
+          var t = document.createElement("span"); t.className = "t"; t.textContent = "「" + q.title + "」";
+          var a = document.createElement("span"); a.className = "a"; a.textContent = q.artist + " ・ " + q.year;
+          mid.appendChild(t); mid.appendChild(a);
+          var link = document.createElement("a");
+          link.href = trackUrl(q); link.target = "_blank"; link.rel = "noopener";
+          link.textContent = "Spotifyで開く";
+          li.appendChild(badge); li.appendChild(mid); li.appendChild(link);
+          ul.appendChild(li);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startQuiz() {
+        state.order = shuffle(QUESTIONS);
+        state.idx = 0;
+        state.score = 0;
+        state.results = [];
+        el("screen-start").classList.add("hidden");
+        el("screen-result").classList.add("hidden");
+        el("screen-quiz").classList.remove("hidden");
+        loadQuestion();
+        window.scrollTo({ top: 0 });
+      }
+
+      /* ---------- 設定・開始 ---------- */
+      el("sec-group").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-sec]");
+        if (!b) return;
+        state.baseLimitSec = parseInt(b.getAttribute("data-sec"), 10);
+        state.limitSec = state.baseLimitSec;
+        this.querySelectorAll("button").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+      });
+      el("start-btn").addEventListener("click", startQuiz);
+      el("again-btn").addEventListener("click", startQuiz);
+    </script>
+  </body>
+</html>
