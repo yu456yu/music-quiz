@@ -7,6 +7,7 @@
     "release": "1972年",
     "anime": "マジンガーZ",
     "animeStart": "1972年12月3日",
+    "seriesYear": 1972,
     "note": "アニメ『マジンガーZ』のオープニングテーマ。「アニキ」の愛称で知られる水木一郎の代表曲です。",
     "choices": [
       "マジンガーZ",
@@ -23,6 +24,7 @@
     "release": "1989年5月",
     "anime": "ドラゴンボールZ",
     "animeStart": "1989年4月26日",
+    "seriesYear": 1989,
     "note": "アニメ『ドラゴンボールZ』の初代オープニングテーマ。影山ヒロノブの代表曲です（音源は2005年バージョン）。",
     "choices": [
       "CHA-LA HEAD-CHA-LA",
@@ -39,6 +41,7 @@
     "release": "1995年10月25日",
     "anime": "新世紀エヴァンゲリオン",
     "animeStart": "1995年10月4日",
+    "seriesYear": 1995,
     "note": "アニメ『新世紀エヴァンゲリオン』のオープニングテーマ。高橋洋子の代表曲です。",
     "choices": [
       "残酷な天使のテーゼ",
@@ -55,6 +58,7 @@
     "release": "1999年11月",
     "anime": "ONE PIECE",
     "animeStart": "1999年10月20日",
+    "seriesYear": 1999,
     "note": "アニメ『ONE PIECE』の初代オープニングテーマ。きただにひろしの代表曲です。",
     "choices": [
       "ウィーアー!",
@@ -71,6 +75,7 @@
     "release": "2011年2月",
     "anime": "魔法少女まどか☆マギカ",
     "animeStart": "2011年1月6日",
+    "seriesYear": 2011,
     "note": "アニメ『魔法少女まどか☆マギカ』のオープニングテーマ。ClariSの代表曲です。",
     "choices": [
       "コネクト",
@@ -87,6 +92,7 @@
     "release": "2016年8月",
     "anime": "君の名は。",
     "animeStart": "2016年8月26日公開",
+    "seriesYear": 2016,
     "note": "映画『君の名は。』の主題歌。RADWIMPSが映画の音楽を丸ごと手がけました（音源は movie ver.）。",
     "choices": [
       "前前前世",
@@ -103,6 +109,7 @@
     "release": "2019年7月",
     "anime": "鬼滅の刃",
     "animeStart": "2019年4月6日",
+    "seriesYear": 2019,
     "note": "アニメ『鬼滅の刃』のオープニングテーマ。LiSAの代表曲です。",
     "choices": [
       "紅蓮華",
@@ -119,6 +126,7 @@
     "release": "2020年10月",
     "anime": "呪術廻戦",
     "animeStart": "2020年10月2日",
+    "seriesYear": 2020,
     "note": "アニメ『呪術廻戦』第1クールのオープニングテーマ。Eveの代表曲です。",
     "choices": [
       "廻廻奇譚",
@@ -135,6 +143,7 @@
     "release": "2022年6月",
     "anime": "ONE PIECE FILM RED",
     "animeStart": "2022年8月6日公開",
+    "seriesYear": 2022,
     "note": "映画『ONE PIECE FILM RED』の主題歌。Adoが作中の歌姫ウタの歌唱を担当しました。",
     "choices": [
       "新時代",
@@ -151,6 +160,7 @@
     "release": "2023年4月",
     "anime": "【推しの子】",
     "animeStart": "2023年4月12日",
+    "seriesYear": 2023,
     "note": "アニメ『【推しの子】』のオープニングテーマ。YOASOBIの大ヒット曲です。",
     "choices": [
       "アイドル",
@@ -167,6 +177,7 @@
     "release": "1974年",
     "anime": "はじめ人間ギャートルズ",
     "animeStart": "1974年10月5日",
+    "seriesYear": 1974,
     "note": "アニメ『はじめ人間ギャートルズ』のエンディングテーマ。作曲はかまやつひろし、歌はちのはじめです。",
     "choices": [
       "やつらの足音のバラード",
@@ -183,6 +194,7 @@
     "release": "1984年6月",
     "anime": "超時空要塞マクロス 愛・おぼえていますか",
     "animeStart": "1984年7月21日公開",
+    "seriesYear": 1984,
     "note": "映画『超時空要塞マクロス 愛・おぼえていますか』の主題歌。リン・ミンメイ役の飯島真理が歌いました。",
     "choices": [
       "愛・おぼえていますか",
@@ -199,6 +211,7 @@
     "release": "1988年",
     "anime": "陽あたり良好！",
     "animeStart": "1988年1月10日",
+    "seriesYear": 1987,
     "note": "アニメ『陽あたり良好！』の後期エンディングテーマ。尾崎亜美の穏やかな歌声が印象的な1曲です。初使用は第38話（1988年1月10日放送）です。",
     "choices": [
       "世界中の羊数えさせないで",
@@ -215,6 +228,7 @@
     "release": "1998年",
     "anime": "serial experiments lain",
     "animeStart": "1998年7月6日",
+    "seriesYear": 1998,
     "note": "アニメ『serial experiments lain』のオープニングテーマ。イギリスのバンド、bôaの楽曲です。",
     "choices": [
       "Duvet",
@@ -231,6 +245,7 @@
     "release": "2002年",
     "anime": "ドラえもん",
     "animeStart": "2002年10月4日",
+    "seriesYear": 1979,
     "note": "アニメ『ドラえもん』のエンディングテーマとして使われた、ゆずの楽曲です。初使用は2002年10月4日放送回です。",
     "choices": [
       "またあえる日まで",
@@ -247,6 +262,7 @@
     "release": "2003年",
     "anime": "ドラえもん",
     "animeStart": "2003年4月18日",
+    "seriesYear": 1979,
     "note": "アニメ『ドラえもん』のエンディングテーマ。THE ALFEEの3人のコーラスが響く1曲です。初使用は2003年4月18日放送回です。",
     "choices": [
       "タンポポの詩",
@@ -263,6 +279,7 @@
     "release": "2003年",
     "anime": "NARUTO -ナルト-",
     "animeStart": "2003年4月2日",
+    "seriesYear": 2002,
     "note": "アニメ『NARUTO -ナルト-』の第2代オープニングテーマ。ASIAN KUNG-FU GENERATIONの初期の代表曲です。初使用は第26話（2003年4月2日放送）です。",
     "choices": [
       "遥か彼方",
@@ -279,6 +296,7 @@
     "release": "2004年4月",
     "anime": "NARUTO -ナルト-",
     "animeStart": "2004年4月7日",
+    "seriesYear": 2002,
     "note": "アニメ『NARUTO -ナルト-』の第4代オープニングテーマ。FLOWの代表曲のひとつです。初使用は第78話（2004年4月7日放送）です。",
     "choices": [
       "GO!!!",
@@ -295,6 +313,7 @@
     "release": "2006年11月",
     "anime": "コードギアス 反逆のルルーシュ",
     "animeStart": "2006年10月5日",
+    "seriesYear": 2006,
     "note": "アニメ『コードギアス 反逆のルルーシュ』の初代オープニングテーマ。FLOWの楽曲です。",
     "choices": [
       "COLORS",
@@ -311,6 +330,7 @@
     "release": "2006年10月",
     "anime": "DEATH NOTE",
     "animeStart": "2006年10月3日",
+    "seriesYear": 2006,
     "note": "アニメ『DEATH NOTE』の初代オープニングテーマ。NIGHTMAREの代表曲です。",
     "choices": [
       "the WORLD",
@@ -327,6 +347,7 @@
     "release": "1997年5月",
     "anime": "Ergo Proxy",
     "animeStart": "2006年2月25日",
+    "seriesYear": 2006,
     "note": "アニメ『Ergo Proxy』のエンディングテーマ。Radioheadの名曲が起用されました。",
     "choices": [
       "Paranoid Android",
@@ -343,6 +364,7 @@
     "release": "2009年6月3日",
     "anime": "鋼の錬金術師 FULLMETAL ALCHEMIST",
     "animeStart": "2009年4月5日",
+    "seriesYear": 2009,
     "note": "アニメ『鋼の錬金術師 FULLMETAL ALCHEMIST』の初代オープニングテーマ。YUIの楽曲です。",
     "choices": [
       "again",
@@ -359,6 +381,7 @@
     "release": "2008年7月",
     "anime": "NARUTO -ナルト- 疾風伝",
     "animeStart": "2008年4月3日",
+    "seriesYear": 2007,
     "note": "アニメ『NARUTO -ナルト- 疾風伝』の第3代オープニングテーマ。いきものがかりの代表曲です。初使用は疾風伝第54話（2008年4月3日放送）です。",
     "choices": [
       "ブルーバード",
@@ -375,6 +398,7 @@
     "release": "2009年7月",
     "anime": "NARUTO -ナルト- 疾風伝",
     "animeStart": "2009年4月9日",
+    "seriesYear": 2007,
     "note": "アニメ『NARUTO -ナルト- 疾風伝』の第5代オープニングテーマ（第103話〜第128話）。いきものがかりの楽曲です。初使用は第103話（2009年4月9日放送）です。",
     "choices": [
       "ホタルノヒカリ",
@@ -391,6 +415,7 @@
     "release": "2012年8月",
     "anime": "ソードアート・オンライン",
     "animeStart": "2012年7月14日",
+    "seriesYear": 2012,
     "note": "アニメ『ソードアート・オンライン』の初代オープニングテーマ。LiSAの代表曲です。オープニング映像の初使用は第2話（2012年7月14日放送）です。",
     "choices": [
       "crossing field",
@@ -407,6 +432,7 @@
     "release": "2013年7月10日",
     "anime": "進撃の巨人",
     "animeStart": "2013年4月6日",
+    "seriesYear": 2013,
     "note": "アニメ『進撃の巨人』第1期のオープニングテーマ。Linked Horizonの代表曲です。",
     "choices": [
       "紅蓮の弓矢",
@@ -423,6 +449,7 @@
     "release": "2017年5月",
     "anime": "進撃の巨人",
     "animeStart": "2017年4月1日",
+    "seriesYear": 2013,
     "note": "アニメ『進撃の巨人』Season 2のオープニングテーマ。Linked Horizonの楽曲です（音源はTVサイズ）。初使用はSeason 2第1話（2017年4月1日放送）です。",
     "choices": [
       "心臓を捧げよ！",
@@ -439,6 +466,7 @@
     "release": "2013年6月",
     "anime": "進撃の巨人",
     "animeStart": "2013年4月20日",
+    "seriesYear": 2013,
     "note": "アニメ『進撃の巨人』の挿入歌。澤野弘之のサウンドトラックを代表する1曲です。初使用は第3話（2013年4月20日放送）の訓練シーンで、第9話のリヴァイの戦闘シーンでも大きく使われました。",
     "choices": [
       "The Reluctant Heroes",
@@ -455,6 +483,7 @@
     "release": "2014年12月",
     "anime": "東京喰種トーキョーグール",
     "animeStart": "2014年7月3日",
+    "seriesYear": 2014,
     "note": "アニメ『東京喰種トーキョーグール』のオープニングテーマ。TK from 凛として時雨のソロ名義の代表曲です。",
     "choices": [
       "unravel",
@@ -471,6 +500,7 @@
     "release": "2014年2月19日",
     "anime": "ノラガミ",
     "animeStart": "2014年1月5日",
+    "seriesYear": 2014,
     "note": "アニメ『ノラガミ』のオープニングテーマ。Hello Sleepwalkersの代表曲です。",
     "choices": [
       "午夜の待ち合わせ",
@@ -487,6 +517,7 @@
     "release": "2015年9月",
     "anime": "寄生獣 セイの格率",
     "animeStart": "2014年10月8日",
+    "seriesYear": 2014,
     "note": "アニメ『寄生獣 セイの格率』のオープニングテーマ。Fear, and Loathing in Las Vegasの楽曲です。",
     "choices": [
       "Let Me Hear",
@@ -503,6 +534,7 @@
     "release": "2015年2月",
     "anime": "七つの大罪",
     "animeStart": "2015年1月11日",
+    "seriesYear": 2014,
     "note": "アニメ『七つの大罪』の第2代オープニングテーマ。MAN WITH A MISSIONの楽曲です。初使用は第13話（2015年1月11日放送）です。",
     "choices": [
       "Seven Deadly Sins",
@@ -519,6 +551,7 @@
     "release": "2015年11月",
     "anime": "ノラガミ ARAGOTO",
     "animeStart": "2015年10月2日",
+    "seriesYear": 2015,
     "note": "アニメ『ノラガミ ARAGOTO』のオープニングテーマ。THE ORAL CIGARETTESの代表曲です。",
     "choices": [
       "狂乱 Hey Kids!!",
@@ -535,6 +568,7 @@
     "release": "2016年3月",
     "anime": "ハイキュー!!",
     "animeStart": "2016年1月9日",
+    "seriesYear": 2014,
     "note": "アニメ『ハイキュー!! セカンドシーズン』の後期オープニングテーマ。BURNOUT SYNDROMESの楽曲です。初使用はセカンドシーズン第14話（2016年1月9日放送）です。",
     "choices": [
       "FLY HIGH!!",
@@ -551,6 +585,7 @@
     "release": "2016年5月25日",
     "anime": "暗殺教室",
     "animeStart": "2016年4月14日",
+    "seriesYear": 2015,
     "note": "アニメ『暗殺教室』第2期のオープニングテーマ。作中の生徒役声優によるユニットが歌いました。初使用は第2期第15話（2016年4月14日放送）です。",
     "choices": [
       "バイバイ YESTERDAY",
@@ -567,6 +602,7 @@
     "release": "2016年",
     "anime": "NARUTO -ナルト- 疾風伝",
     "animeStart": "2016年5月5日",
+    "seriesYear": 2007,
     "note": "アニメ『NARUTO -ナルト- 疾風伝』の第19代オープニングテーマ（第459話〜第479話）。ASIAN KUNG-FU GENERATIONの楽曲です。初使用は第459話（2016年5月5日放送）です。",
     "choices": [
       "ブラッドサーキュレーター",
@@ -583,6 +619,7 @@
     "release": "2010年1月",
     "anime": "NARUTO -ナルト- 疾風伝",
     "animeStart": "2009年10月8日",
+    "seriesYear": 2007,
     "note": "アニメ『NARUTO -ナルト- 疾風伝』の第6代オープニングテーマ。FLOWの楽曲です。初使用は疾風伝第129話（2009年10月8日放送）です。",
     "choices": [
       "Sign",
@@ -599,6 +636,7 @@
     "release": "2016年5月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2016年4月3日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』の初代オープニングテーマ。ポルノグラフィティの楽曲です。",
     "choices": [
       "THE DAY",
@@ -615,6 +653,7 @@
     "release": "2017年6月21日",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2017年4月1日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第2期のオープニングテーマ。米津玄師の楽曲です。初使用は第2期第1話（通算第14話・2017年4月1日放送）です。",
     "choices": [
       "ピースサイン",
@@ -631,6 +670,7 @@
     "release": "2017年8月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2017年7月8日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第2期後半のエンディングテーマ（第27話〜第37話）。LiSAの楽曲です。初使用は第27話（2017年7月8日放送）です。",
     "choices": [
       "だってアタシのヒーロー。",
@@ -647,6 +687,7 @@
     "release": "2017年9月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2017年7月8日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第2期後半のオープニングテーマ（第27話〜第38話）。amazarashiの楽曲です。初使用は第27話（2017年7月8日放送）です。",
     "choices": [
       "空に歌えば",
@@ -663,6 +704,7 @@
     "release": "2017年2月",
     "anime": "劇場版 ソードアート・オンライン -オーディナル・スケール-",
     "animeStart": "2017年2月18日公開",
+    "seriesYear": 2017,
     "note": "劇場版『ソードアート・オンライン -オーディナル・スケール-』の主題歌。LiSAの楽曲です。",
     "choices": [
       "Catch the Moment",
@@ -679,6 +721,7 @@
     "release": "2017年8月16日",
     "anime": "打ち上げ花火、下から見るか？横から見るか？",
     "animeStart": "2017年8月18日公開",
+    "seriesYear": 2017,
     "note": "映画『打ち上げ花火、下から見るか？横から見るか？』の主題歌。DAOKOと米津玄師のコラボ曲です。",
     "choices": [
       "打上花火",
@@ -695,6 +738,7 @@
     "release": "2017年8月23日",
     "anime": "賭ケグルイ",
     "animeStart": "2017年7月1日",
+    "seriesYear": 2017,
     "note": "アニメ『賭ケグルイ』のオープニングテーマ。Tiaの代表曲です。",
     "choices": [
       "Deal with the devil",
@@ -711,6 +755,7 @@
     "release": "2018年3月",
     "anime": "ダーリン・イン・ザ・フランキス",
     "animeStart": "2018年1月13日",
+    "seriesYear": 2018,
     "note": "アニメ『ダーリン・イン・ザ・フランキス』のオープニングテーマ。HYDEプロデュース、中島美嘉の楽曲です。",
     "choices": [
       "KISS OF DEATH",
@@ -727,6 +772,7 @@
     "release": "2018年6月",
     "anime": "東京喰種:re",
     "animeStart": "2018年4月3日",
+    "seriesYear": 2018,
     "note": "アニメ『東京喰種:re』のオープニングテーマ。Cö shu Nieの代表曲です。",
     "choices": [
       "asphyxia",
@@ -743,6 +789,7 @@
     "release": "2018年5月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2018年4月7日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第3期のオープニングテーマ。UVERworldの楽曲です。初使用は第3期第1話（通算第39話・2018年4月7日放送）です。",
     "choices": [
       "ODD FUTURE",
@@ -759,6 +806,7 @@
     "release": "2014年11月",
     "anime": "NARUTO -ナルト- 疾風伝",
     "animeStart": "2014年10月2日",
+    "seriesYear": 2007,
     "note": "アニメ『NARUTO -ナルト- 疾風伝』の第16代オープニングテーマ。KANA-BOONの代表曲です。初使用は疾風伝第380話（2014年10月2日放送）です。",
     "choices": [
       "シルエット",
@@ -775,6 +823,7 @@
     "release": "2019年2月",
     "anime": "約束のネバーランド",
     "animeStart": "2019年1月10日",
+    "seriesYear": 2019,
     "note": "アニメ『約束のネバーランド』のオープニングテーマ。UVERworldの楽曲です。",
     "choices": [
       "Touch off",
@@ -791,6 +840,7 @@
     "release": "2019年11月20日",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2019年10月12日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第4期のオープニングテーマ。BLUE ENCOUNTの楽曲です。初使用は第4期第1話（通算第64話・2019年10月12日放送）です。",
     "choices": [
       "ポラリス",
@@ -807,6 +857,7 @@
     "release": "2019年7月",
     "anime": "炎炎ノ消防隊",
     "animeStart": "2019年7月5日",
+    "seriesYear": 2019,
     "note": "アニメ『炎炎ノ消防隊』の初代オープニングテーマ。Mrs. GREEN APPLEの楽曲です。",
     "choices": [
       "インフェルノ",
@@ -823,6 +874,7 @@
     "release": "2019年8月21日",
     "anime": "Dr.STONE",
     "animeStart": "2019年7月5日",
+    "seriesYear": 2019,
     "note": "アニメ『Dr.STONE』の初代オープニングテーマ。BURNOUT SYNDROMESの楽曲です。",
     "choices": [
       "Good Morning World!",
@@ -839,6 +891,7 @@
     "release": "2019年8月2日",
     "anime": "ヴィンランド・サガ",
     "animeStart": "2019年7月7日",
+    "seriesYear": 2019,
     "note": "アニメ『ヴィンランド・サガ』の初代オープニングテーマ。Survive Said The Prophetの楽曲です。",
     "choices": [
       "MUKANJYO",
@@ -855,6 +908,7 @@
     "release": "2019年9月",
     "anime": "ギヴン",
     "animeStart": "2019年9月5日",
+    "seriesYear": 2019,
     "note": "アニメ『ギヴン』の劇中歌。第9話のライブシーンで、作中のバンド「ギヴン」が披露した楽曲です。初使用は第9話（2019年9月5日放送）です。",
     "choices": [
       "冬のはなし",
@@ -871,6 +925,7 @@
     "release": "2019年1月30日",
     "anime": "ドメスティックな彼女",
     "animeStart": "2019年1月11日",
+    "seriesYear": 2019,
     "note": "アニメ『ドメスティックな彼女』のオープニングテーマ。美波の代表曲です。",
     "choices": [
       "カワキヲアメク",
@@ -887,6 +942,7 @@
     "release": "2018年4月",
     "anime": "ブラッククローバー",
     "animeStart": "2018年4月17日",
+    "seriesYear": 2017,
     "note": "アニメ『ブラッククローバー』の第3代オープニングテーマ。ビッケブランカの楽曲です。初使用は第28話（2018年4月17日放送）です。",
     "choices": [
       "Black Rover",
@@ -903,6 +959,7 @@
     "release": "2013年1月30日",
     "anime": "ジョジョの奇妙な冒険",
     "animeStart": "2012年12月14日",
+    "seriesYear": 2012,
     "note": "アニメ『ジョジョの奇妙な冒険』第2部（戦闘潮流）のオープニングテーマ。Codaの楽曲です。初使用は第11話（2012年12月14日放送）です。",
     "choices": [
       "BLOODY STREAM",
@@ -919,6 +976,7 @@
     "release": "2011年10月",
     "anime": "HUNTER×HUNTER（2011年版）",
     "animeStart": "2011年10月2日",
+    "seriesYear": 2011,
     "note": "アニメ『HUNTER×HUNTER（2011年版）』のオープニングテーマ。小野正利の楽曲です。",
     "choices": [
       "Departure!",
@@ -935,6 +993,7 @@
     "release": "2012年7月",
     "anime": "HUNTER×HUNTER（2011年版）",
     "animeStart": "2012年4月8日",
+    "seriesYear": 2011,
     "note": "アニメ『HUNTER×HUNTER（2011年版）』のエンディングテーマ。GALNERYUSの楽曲です。初使用は第27話（2012年4月8日放送）です。",
     "choices": [
       "HUNTING FOR YOUR DREAM",
@@ -951,6 +1010,7 @@
     "release": "2022年12月14日",
     "anime": "BLEACH",
     "animeStart": "2022年10月10日",
+    "seriesYear": 2004,
     "note": "アニメ『BLEACH 千年血戦篇』第1話の挿入歌として使われた、「Number One」の2022年バージョン。作曲は鷺巣詩郎です。初使用は千年血戦篇第1話（2022年10月10日放送）です。",
     "choices": [
       "Number One - Bankai",
@@ -967,6 +1027,7 @@
     "release": "2020年11月",
     "anime": "呪術廻戦",
     "animeStart": "2020年10月2日",
+    "seriesYear": 2020,
     "note": "アニメ『呪術廻戦』第1クールのエンディングテーマ。ALIとAKLOの楽曲です。",
     "choices": [
       "LOST IN PARADISE",
@@ -983,6 +1044,7 @@
     "release": "2021年6月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2021年6月26日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第5期後半のオープニングテーマ。MAN WITH A MISSIONの楽曲です。初使用は第5期第2クール初回（通算第102話・2021年6月26日放送）です。",
     "choices": [
       "Merry-Go-Round",
@@ -999,6 +1061,7 @@
     "release": "2021年5月",
     "anime": "東京リベンジャーズ",
     "animeStart": "2021年4月10日",
+    "seriesYear": 2021,
     "note": "アニメ『東京リベンジャーズ』のオープニングテーマ。Official髭男dismの楽曲です。",
     "choices": [
       "Cry Baby",
@@ -1015,6 +1078,7 @@
     "release": "2021年1月",
     "anime": "BEASTARS",
     "animeStart": "2021年1月6日",
+    "seriesYear": 2019,
     "note": "アニメ『BEASTARS』第2期のオープニングテーマ。YOASOBIの楽曲です。初使用は第2期第1話（2021年1月6日放送）です。",
     "choices": [
       "怪物",
@@ -1031,6 +1095,7 @@
     "release": "2021年12月6日",
     "anime": "鬼滅の刃",
     "animeStart": "2021年12月5日",
+    "seriesYear": 2019,
     "note": "アニメ『鬼滅の刃 遊郭編』のオープニングテーマ。Aimerの楽曲です。初使用は『遊郭編』第1話（2021年12月5日放送）です。",
     "choices": [
       "残響散歌",
@@ -1047,6 +1112,7 @@
     "release": "2022年1月10日",
     "anime": "進撃の巨人 The Final Season Part 2",
     "animeStart": "2022年1月9日",
+    "seriesYear": 2022,
     "note": "アニメ『進撃の巨人 The Final Season Part 2』のエンディングテーマ。ヒグチアイの楽曲です。",
     "choices": [
       "悪魔の子",
@@ -1063,6 +1129,7 @@
     "release": "2022年4月15日",
     "anime": "SPY×FAMILY",
     "animeStart": "2022年4月9日",
+    "seriesYear": 2022,
     "note": "アニメ『SPY×FAMILY』の初代オープニングテーマ。Official髭男dismの楽曲です。",
     "choices": [
       "ミックスナッツ",
@@ -1079,6 +1146,7 @@
     "release": "2022年4月8日",
     "anime": "SPY×FAMILY",
     "animeStart": "2022年4月9日",
+    "seriesYear": 2022,
     "note": "アニメ『SPY×FAMILY』の初代エンディングテーマ。星野源の楽曲です。",
     "choices": [
       "喜劇",
@@ -1095,6 +1163,7 @@
     "release": "2022年10月12日",
     "anime": "チェンソーマン",
     "animeStart": "2022年10月11日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』のオープニングテーマ。米津玄師の楽曲です。",
     "choices": [
       "KICK BACK",
@@ -1111,6 +1180,7 @@
     "release": "2022年10月12日",
     "anime": "チェンソーマン",
     "animeStart": "2022年10月11日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』第1話のエンディングテーマ。Vaundyの楽曲です。",
     "choices": [
       "CHAINSAW BLOOD",
@@ -1127,6 +1197,7 @@
     "release": "2022年10月",
     "anime": "チェンソーマン",
     "animeStart": "2022年10月18日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』第2話のエンディングテーマ。ずっと真夜中でいいのに。の楽曲です。初使用は第2話（2022年10月18日放送）です。",
     "choices": [
       "残機",
@@ -1143,6 +1214,7 @@
     "release": "2022年10月",
     "anime": "チェンソーマン",
     "animeStart": "2022年10月25日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』第3話のエンディングテーマ。女王蜂の楽曲です。初使用は第3話（2022年10月25日放送）です。",
     "choices": [
       "バイオレンス",
@@ -1159,6 +1231,7 @@
     "release": "2022年12月",
     "anime": "チェンソーマン",
     "animeStart": "2022年12月27日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』最終話のエンディングテーマ。Eveの楽曲です。初使用は最終話（第12話・2022年12月27日放送）です。",
     "choices": [
       "ファイトソング",
@@ -1175,6 +1248,7 @@
     "release": "2022年11月",
     "anime": "チェンソーマン",
     "animeStart": "2022年11月1日",
+    "seriesYear": 2022,
     "note": "アニメ『チェンソーマン』第4話のエンディングテーマ。PEOPLE 1の楽曲です。初使用は第4話（2022年11月1日放送）です。",
     "choices": [
       "DOGLAND",
@@ -1191,6 +1265,7 @@
     "release": "2022年10月",
     "anime": "ぼっち・ざ・ろっく！",
     "animeStart": "2022年10月8日",
+    "seriesYear": 2022,
     "note": "アニメ『ぼっち・ざ・ろっく！』のオープニングテーマ。作中のバンド「結束バンド」の楽曲です。",
     "choices": [
       "青春コンプレックス",
@@ -1207,6 +1282,7 @@
     "release": "2022年11月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2022年10月1日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第6期前半のオープニングテーマ（第114話〜第126話）。SUPER BEAVERの楽曲です。初使用は第6期第1話（2022年10月1日放送）です。",
     "choices": [
       "ひたむき",
@@ -1223,6 +1299,7 @@
     "release": "2023年7月",
     "anime": "呪術廻戦（第2期）",
     "animeStart": "2023年7月6日",
+    "seriesYear": 2023,
     "note": "アニメ『呪術廻戦』第2期「懐玉・玉折」のオープニングテーマ。キタニタツヤの楽曲です。",
     "choices": [
       "青のすみか",
@@ -1239,6 +1316,7 @@
     "release": "2023年9月1日",
     "anime": "呪術廻戦（第2期）",
     "animeStart": "2023年8月31日",
+    "seriesYear": 2023,
     "note": "アニメ『呪術廻戦』第2期「渋谷事変」のオープニングテーマ。King Gnuの楽曲です。初使用は「渋谷事変」初回（通算第30話・2023年8月31日放送）です。",
     "choices": [
       "SPECIALZ",
@@ -1255,6 +1333,7 @@
     "release": "2022年9月29日",
     "anime": "SPY×FAMILY Season 2",
     "animeStart": "2023年10月7日",
+    "seriesYear": 2023,
     "note": "アニメ『SPY×FAMILY』Season 2のオープニングテーマ。BUMP OF CHICKENの楽曲です。",
     "choices": [
       "SOUVENIR",
@@ -1271,6 +1350,7 @@
     "release": "2023年4月10日",
     "anime": "鬼滅の刃",
     "animeStart": "2023年4月9日",
+    "seriesYear": 2019,
     "note": "アニメ『鬼滅の刃 刀鍛冶の里編』のオープニングテーマ。MAN WITH A MISSIONとmiletのコラボ曲です。初使用は『刀鍛冶の里編』第1話（2023年4月9日放送）です。",
     "choices": [
       "絆ノ奇跡",
@@ -1287,6 +1367,7 @@
     "release": "2023年5月",
     "anime": "機動戦士ガンダム 水星の魔女",
     "animeStart": "2023年4月9日",
+    "seriesYear": 2022,
     "note": "アニメ『機動戦士ガンダム 水星の魔女』Season2のエンディングテーマ。yamaの楽曲です。初使用はSeason2第1話（通算第13話・2023年4月9日放送）です。",
     "choices": [
       "slash",
@@ -1303,6 +1384,7 @@
     "release": "2023年7月",
     "anime": "ゾン100〜ゾンビになるまでにしたい100のこと〜",
     "animeStart": "2023年7月9日",
+    "seriesYear": 2023,
     "note": "アニメ『ゾン100』のオープニングテーマ。KANA-BOONの楽曲です。",
     "choices": [
       "ソングオブザデッド",
@@ -1319,6 +1401,7 @@
     "release": "2023年10月",
     "anime": "薬屋のひとりごと",
     "animeStart": "2023年10月21日",
+    "seriesYear": 2023,
     "note": "アニメ『薬屋のひとりごと』の初代オープニングテーマ。緑黄色社会の楽曲です。",
     "choices": [
       "花になって",
@@ -1335,6 +1418,7 @@
     "release": "2024年1月7日",
     "anime": "マッシュル-MASHLE-",
     "animeStart": "2024年1月6日",
+    "seriesYear": 2023,
     "note": "アニメ『マッシュル-MASHLE-』第2期のオープニングテーマ。Creepy Nutsの大ヒット曲です。初使用は第2期第1話（2024年1月6日放送）です。",
     "choices": [
       "Bling-Bang-Bang-Born",
@@ -1351,6 +1435,7 @@
     "release": "2024年10月4日",
     "anime": "ダンダダン",
     "animeStart": "2024年10月3日",
+    "seriesYear": 2024,
     "note": "アニメ『ダンダダン』のオープニングテーマ。Creepy Nutsの楽曲です。",
     "choices": [
       "オトノケ",
@@ -1367,6 +1452,7 @@
     "release": "2024年1月5日",
     "anime": "葬送のフリーレン",
     "animeStart": "2024年1月5日",
+    "seriesYear": 2023,
     "note": "アニメ『葬送のフリーレン』の第2クールオープニングテーマ。ヨルシカの楽曲です。初使用は第17話（2024年1月5日放送）です。",
     "choices": [
       "晴る",
@@ -1383,6 +1469,7 @@
     "release": "2024年5月13日",
     "anime": "鬼滅の刃",
     "animeStart": "2024年5月12日",
+    "seriesYear": 2019,
     "note": "アニメ『鬼滅の刃 柱稽古編』のオープニングテーマ。MY FIRST STORYとHYDEのコラボ曲です。初使用は『柱稽古編』第1話（2024年5月12日放送）です。",
     "choices": [
       "夢幻",
@@ -1399,6 +1486,7 @@
     "release": "2024年4月",
     "anime": "忘却バッテリー",
     "animeStart": "2024年4月9日",
+    "seriesYear": 2024,
     "note": "アニメ『忘却バッテリー』のオープニングテーマ。Mrs. GREEN APPLEの楽曲です。",
     "choices": [
       "ライラック",
@@ -1415,6 +1503,7 @@
     "release": "2023年3月4日",
     "anime": "進撃の巨人 The Final Season 完結編",
     "animeStart": "2023年3月3日",
+    "seriesYear": 2023,
     "note": "アニメ『進撃の巨人 The Final Season 完結編（前編）』の主題歌。SiMの楽曲です。",
     "choices": [
       "Under the Tree",
@@ -1431,6 +1520,7 @@
     "release": "2024年7月1日",
     "anime": "〈物語〉シリーズ オフ&モンスターシーズン",
     "animeStart": "2024年7月6日",
+    "seriesYear": 2024,
     "note": "『〈物語〉シリーズ オフ&モンスターシーズン』の主題歌。YOASOBIの楽曲です。",
     "choices": [
       "UNDEAD",
@@ -1447,6 +1537,7 @@
     "release": "2025年1月10日",
     "anime": "薬屋のひとりごと",
     "animeStart": "2025年1月10日",
+    "seriesYear": 2023,
     "note": "アニメ『薬屋のひとりごと』第2期のオープニングテーマ。幾田りらの楽曲です。初使用は第2期第1話（2025年1月10日放送）です。",
     "choices": [
       "百花繚乱",
@@ -1463,6 +1554,7 @@
     "release": "2025年7月2日",
     "anime": "ダンダダン",
     "animeStart": "2025年7月3日",
+    "seriesYear": 2024,
     "note": "アニメ『ダンダダン』第2期のオープニングテーマ。アイナ・ジ・エンドの楽曲です。初使用は第2期第1話（2025年7月3日放送）です。",
     "choices": [
       "革命道中",
@@ -1479,6 +1571,7 @@
     "release": "2025年1月12日",
     "anime": "SAKAMOTO DAYS",
     "animeStart": "2025年1月11日",
+    "seriesYear": 2025,
     "note": "アニメ『SAKAMOTO DAYS』のオープニングテーマ。Vaundyの楽曲です。",
     "choices": [
       "走れSAKAMOTO",
@@ -1495,6 +1588,7 @@
     "release": "2025年9月",
     "anime": "劇場版 チェンソーマン レゼ篇",
     "animeStart": "2025年9月19日公開",
+    "seriesYear": 2025,
     "note": "映画『劇場版 チェンソーマン レゼ篇』の主題歌。米津玄師の楽曲です。",
     "choices": [
       "IRIS OUT",
@@ -1511,6 +1605,7 @@
     "release": "2025年1月",
     "anime": "俺だけレベルアップな件",
     "animeStart": "2025年1月4日",
+    "seriesYear": 2024,
     "note": "アニメ『俺だけレベルアップな件 Season 2』のオープニングテーマ。LiSAの楽曲です。初使用はSeason 2第1話（2025年1月4日放送）です。",
     "choices": [
       "ReawakeR",
@@ -1527,6 +1622,7 @@
     "release": "2024年10月",
     "anime": "シャングリラ・フロンティア",
     "animeStart": "2024年10月13日",
+    "seriesYear": 2023,
     "note": "アニメ『シャングリラ・フロンティア』第2期のオープニングテーマ。LiSAの楽曲です。初使用は第2期第1話（通算第26話・2024年10月13日放送）です。",
     "choices": [
       "QUEEN",
@@ -1543,6 +1639,7 @@
     "release": "2024年3月20日",
     "anime": "デッドデッドデーモンズデデデデデストラクション",
     "animeStart": "2024年3月22日公開",
+    "seriesYear": 2024,
     "note": "映画『デッドデッドデーモンズデデデデデストラクション』の主題歌。anoと幾田りらのコラボ曲です。",
     "choices": [
       "絶絶絶絶対聖域",
@@ -1559,6 +1656,7 @@
     "release": "2023年4月1日",
     "anime": "地獄楽",
     "animeStart": "2023年4月1日",
+    "seriesYear": 2023,
     "note": "アニメ『地獄楽』のオープニングテーマ。millennium paradeと椎名林檎のコラボ曲です。",
     "choices": [
       "W●RK",
@@ -1575,6 +1673,7 @@
     "release": "2023年9月29日",
     "anime": "葬送のフリーレン",
     "animeStart": "2023年9月29日",
+    "seriesYear": 2023,
     "note": "アニメ『葬送のフリーレン』の初代オープニングテーマ。YOASOBIの楽曲です。",
     "choices": [
       "勇者",
@@ -1591,6 +1690,7 @@
     "release": "2021年12月10日",
     "anime": "劇場版 呪術廻戦 0",
     "animeStart": "2021年12月24日公開",
+    "seriesYear": 2021,
     "note": "映画『劇場版 呪術廻戦 0』の主題歌。King Gnuの楽曲です。",
     "choices": [
       "一途",
@@ -1607,6 +1707,7 @@
     "release": "1972年",
     "anime": "デビルマン",
     "animeStart": "1972年7月1日",
+    "seriesYear": 1972,
     "note": "アニメ『デビルマン』のオープニングテーマ。オリジナル歌唱は十田敬三で、こちらは水木一郎による歌唱バージョンです。",
     "choices": [
       "デビルマンのうた",
@@ -1623,6 +1724,7 @@
     "release": "1972年",
     "anime": "海のトリトン",
     "animeStart": "1972年4月1日",
+    "seriesYear": 1972,
     "note": "アニメ『海のトリトン』のオープニングテーマ。手塚治虫原作の海洋冒険アニメで、こちらは水木一郎による歌唱バージョンです。",
     "choices": [
       "海のトリトン",
@@ -1639,6 +1741,7 @@
     "release": "1974年",
     "anime": "グレートマジンガー",
     "animeStart": "1974年9月8日",
+    "seriesYear": 1974,
     "note": "アニメ『グレートマジンガー』のオープニングテーマ。水木一郎の力強い歌声で知られる1曲です。",
     "choices": [
       "おれはグレートマジンガー",
@@ -1655,6 +1758,7 @@
     "release": "1976年",
     "anime": "超電磁ロボ コン・バトラーV",
     "animeStart": "1976年4月17日",
+    "seriesYear": 1976,
     "note": "アニメ『超電磁ロボ コン・バトラーV』のオープニングテーマ。水木一郎とザ・ブレッスンフォーの歌唱です。",
     "choices": [
       "コン・バトラーVのテーマ",
@@ -1671,6 +1775,7 @@
     "release": "1977年",
     "anime": "超電磁マシーン ボルテスV",
     "animeStart": "1977年6月4日",
+    "seriesYear": 1977,
     "note": "アニメ『超電磁マシーン ボルテスV』のエンディングテーマ。父を探す兄弟の物語を歌ったバラードです。",
     "choices": [
       "父をもとめて",
@@ -1687,6 +1792,7 @@
     "release": "1983年",
     "anime": "スプーンおばさん",
     "animeStart": "1983年4月4日",
+    "seriesYear": 1983,
     "note": "アニメ『スプーンおばさん』のオープニングテーマ。歌うのは飯島真理です。",
     "choices": [
       "夢色のスプーン",
@@ -1703,6 +1809,7 @@
     "release": "1984年",
     "anime": "超時空要塞マクロス 愛・おぼえていますか",
     "animeStart": "1984年7月21日公開",
+    "seriesYear": 1984,
     "note": "映画『超時空要塞マクロス 愛・おぼえていますか』のエンディングテーマ。リン・ミンメイ役の飯島真理が歌いました。",
     "choices": [
       "天使の絵の具",
@@ -1719,6 +1826,7 @@
     "release": "1985年8月",
     "anime": "機動戦士Zガンダム",
     "animeStart": "1985年3月2日",
+    "seriesYear": 1985,
     "note": "アニメ『機動戦士Zガンダム』の後期オープニングテーマ。森口博子のデビュー曲です。初使用回の日付はシリーズ開始日で代表しています。",
     "choices": [
       "水の星へ愛をこめて",
@@ -1735,6 +1843,7 @@
     "release": "1988年",
     "anime": "聖闘士星矢",
     "animeStart": "1988年4月23日",
+    "seriesYear": 1986,
     "note": "アニメ『聖闘士星矢』の第2代オープニングテーマ。影山ヒロノブの楽曲です。初使用は第74話（1988年4月23日放送）です。",
     "choices": [
       "聖闘士神話 〜ソルジャー・ドリーム〜",
@@ -1751,6 +1860,7 @@
     "release": "1988年",
     "anime": "機動戦士ガンダム 逆襲のシャア",
     "animeStart": "1988年3月12日公開",
+    "seriesYear": 1988,
     "note": "映画『機動戦士ガンダム 逆襲のシャア』の主題歌。TM NETWORKの代表曲のひとつです。",
     "choices": [
       "BEYOND THE TIME (メビウスの宇宙を越えて)",
@@ -1767,6 +1877,7 @@
     "release": "1989年",
     "anime": "らんま1/2",
     "animeStart": "1989年4月15日",
+    "seriesYear": 1989,
     "note": "アニメ『らんま1/2』の初代オープニングテーマ。西尾えつ子の楽曲です。",
     "choices": [
       "じゃじゃ馬にさせないで",
@@ -1783,6 +1894,7 @@
     "release": "1990年",
     "anime": "ふしぎの海のナディア",
     "animeStart": "1990年4月13日",
+    "seriesYear": 1990,
     "note": "アニメ『ふしぎの海のナディア』のオープニングテーマ。森川美穂の楽曲です。",
     "choices": [
       "ブルーウォーター",
@@ -1799,6 +1911,7 @@
     "release": "1992年",
     "anime": "幽☆遊☆白書",
     "animeStart": "1992年10月10日",
+    "seriesYear": 1992,
     "note": "アニメ『幽☆遊☆白書』のオープニングテーマ。馬渡松子の代表曲です。",
     "choices": [
       "微笑みの爆弾",
@@ -1815,6 +1928,7 @@
     "release": "1993年",
     "anime": "美少女戦士セーラームーンR",
     "animeStart": "1993年3月6日",
+    "seriesYear": 1993,
     "note": "アニメ『美少女戦士セーラームーンR』のエンディングテーマ。石田燿子のデビュー曲です。",
     "choices": [
       "乙女のポリシー",
@@ -1831,6 +1945,7 @@
     "release": "1993年",
     "anime": "SLAM DUNK",
     "animeStart": "1993年10月16日",
+    "seriesYear": 1993,
     "note": "アニメ『SLAM DUNK』の初代エンディングテーマ。大黒摩季の楽曲です。",
     "choices": [
       "あなただけ見つめてる",
@@ -1847,6 +1962,7 @@
     "release": "1994年",
     "anime": "魔法騎士レイアース",
     "animeStart": "1994年10月17日",
+    "seriesYear": 1994,
     "note": "アニメ『魔法騎士レイアース』の初代オープニングテーマ。田村直美の代表曲です。",
     "choices": [
       "ゆずれない願い",
@@ -1863,6 +1979,7 @@
     "release": "1995年",
     "anime": "新機動戦記ガンダムW",
     "animeStart": "1995年4月7日",
+    "seriesYear": 1995,
     "note": "アニメ『新機動戦記ガンダムW』の初代オープニングテーマ。TWO-MIXのデビュー曲です。",
     "choices": [
       "JUST COMMUNICATION",
@@ -1879,6 +1996,7 @@
     "release": "1995年",
     "anime": "ふしぎ遊戯",
     "animeStart": "1995年4月6日",
+    "seriesYear": 1995,
     "note": "アニメ『ふしぎ遊戯』のオープニングテーマ。佐藤朱美の楽曲です。",
     "choices": [
       "いとおしい人のために",
@@ -1895,6 +2013,7 @@
     "release": "1996年4月",
     "anime": "天空のエスカフローネ",
     "animeStart": "1996年4月2日",
+    "seriesYear": 1996,
     "note": "アニメ『天空のエスカフローネ』のオープニングテーマ。坂本真綾のデビュー曲で、作曲は菅野よう子です。",
     "choices": [
       "約束はいらない",
@@ -1911,6 +2030,7 @@
     "release": "1996年2月",
     "anime": "るろうに剣心 -明治剣客浪漫譚-",
     "animeStart": "1996年1月10日",
+    "seriesYear": 1996,
     "note": "アニメ『るろうに剣心』の初代オープニングテーマ。JUDY AND MARYの代表曲です。",
     "choices": [
       "そばかす",
@@ -1927,6 +2047,7 @@
     "release": "1996年4月",
     "anime": "スレイヤーズNEXT",
     "animeStart": "1996年4月5日",
+    "seriesYear": 1996,
     "note": "アニメ『スレイヤーズNEXT』のオープニングテーマ。林原めぐみの代表曲です。",
     "choices": [
       "Give a reason",
@@ -1943,6 +2064,7 @@
     "release": "1996年",
     "anime": "セイバーマリオネットJ",
     "animeStart": "1996年10月1日",
+    "seriesYear": 1996,
     "note": "アニメ『セイバーマリオネットJ』のオープニングテーマ。林原めぐみの楽曲です。",
     "choices": [
       "Successful Mission",
@@ -1959,6 +2081,7 @@
     "release": "1996年",
     "anime": "機動新世紀ガンダムX",
     "animeStart": "1996年4月5日",
+    "seriesYear": 1996,
     "note": "アニメ『機動新世紀ガンダムX』の初代オープニングテーマ。Romantic Modeの楽曲です。",
     "choices": [
       "DREAMS",
@@ -1975,6 +2098,7 @@
     "release": "1996年",
     "anime": "ドラゴンボールGT",
     "animeStart": "1996年2月7日",
+    "seriesYear": 1996,
     "note": "アニメ『ドラゴンボールGT』の初代エンディングテーマ。DEENの楽曲です。",
     "choices": [
       "ひとりじゃない",
@@ -1991,6 +2115,7 @@
     "release": "1993年",
     "anime": "ドラゴンボールZ",
     "animeStart": "1993年9月8日",
+    "seriesYear": 1989,
     "note": "アニメ『ドラゴンボールZ』の第2代オープニングテーマ。影山ヒロノブの楽曲です（音源は2005年バージョン）。初使用は第200話（1993年9月8日放送）です。",
     "choices": [
       "WE GOTTA POWER",
@@ -2007,6 +2132,7 @@
     "release": "1997年2月",
     "anime": "新世紀エヴァンゲリオン劇場版 シト新生",
     "animeStart": "1997年3月15日公開",
+    "seriesYear": 1997,
     "note": "映画『新世紀エヴァンゲリオン劇場版 シト新生』の主題歌。高橋洋子の楽曲です。",
     "choices": [
       "魂のルフラン",
@@ -2023,6 +2149,7 @@
     "release": "1997年",
     "anime": "新世紀エヴァンゲリオン劇場版 Air/まごころを、君に",
     "animeStart": "1997年7月19日公開",
+    "seriesYear": 1997,
     "note": "映画『新世紀エヴァンゲリオン劇場版 Air/まごころを、君に』の挿入歌。劇中のクライマックスで流れる1曲です。",
     "choices": [
       "Komm, süsser Tod",
@@ -2039,6 +2166,7 @@
     "release": "1998年",
     "anime": "カウボーイビバップ",
     "animeStart": "1998年4月3日",
+    "seriesYear": 1998,
     "note": "アニメ『カウボーイビバップ』のエンディングテーマ。音楽は菅野よう子率いるシートベルツ、歌は山根麻衣です。",
     "choices": [
       "THE REAL FOLK BLUES",
@@ -2055,6 +2183,7 @@
     "release": "1998年",
     "anime": "ロードス島戦記-英雄騎士伝-",
     "animeStart": "1998年4月1日",
+    "seriesYear": 1998,
     "note": "アニメ『ロードス島戦記-英雄騎士伝-』のオープニングテーマ。坂本真綾の楽曲で、作曲は菅野よう子です。",
     "choices": [
       "奇跡の海",
@@ -2071,6 +2200,7 @@
     "release": "1997年11月",
     "anime": "るろうに剣心 -明治剣客浪漫譚-",
     "animeStart": "1998年1月14日",
+    "seriesYear": 1996,
     "note": "アニメ『るろうに剣心』のエンディングテーマ。SIAM SHADEの代表曲です。初使用は第83話（1998年1月14日放送）です。",
     "choices": [
       "1/3の純情な感情",
@@ -2087,6 +2217,7 @@
     "release": "1998年",
     "anime": "銀河鉄道999 エターナル・ファンタジー",
     "animeStart": "1998年3月7日公開",
+    "seriesYear": 1998,
     "note": "映画『銀河鉄道999 エターナル・ファンタジー』の主題歌。THE ALFEEの楽曲です。",
     "choices": [
       "Brave Love ～ Galaxy Express 999",
@@ -2103,6 +2234,7 @@
     "release": "1998年",
     "anime": "カードキャプターさくら",
     "animeStart": "1998年4月7日",
+    "seriesYear": 1998,
     "note": "アニメ『カードキャプターさくら』の初代オープニングテーマ。グミの楽曲です。",
     "choices": [
       "Catch You Catch Me",
@@ -2119,6 +2251,7 @@
     "release": "1998年",
     "anime": "カードキャプターさくら",
     "animeStart": "1998年4月7日",
+    "seriesYear": 1998,
     "note": "アニメ『カードキャプターさくら』の初代エンディングテーマ。広瀬香美の楽曲です。",
     "choices": [
       "Groovy!",
@@ -2135,6 +2268,7 @@
     "release": "1999年",
     "anime": "∀ガンダム",
     "animeStart": "1999年4月9日",
+    "seriesYear": 1999,
     "note": "アニメ『∀ガンダム』の初代オープニングテーマ。西城秀樹の楽曲です。",
     "choices": [
       "ターンAターン",
@@ -2151,6 +2285,7 @@
     "release": "1999年3月",
     "anime": "GTO",
     "animeStart": "1999年6月30日",
+    "seriesYear": 1999,
     "note": "アニメ『GTO』の初代オープニングテーマ。L'Arc-en-Cielの楽曲です。",
     "choices": [
       "Driver's High",
@@ -2167,6 +2302,7 @@
     "release": "2000年",
     "anime": "ONE PIECE",
     "animeStart": "2000年11月12日",
+    "seriesYear": 1999,
     "note": "アニメ『ONE PIECE』の第2代オープニングテーマ。Folder5の楽曲です。初使用は第48話（2000年11月12日放送）です。",
     "choices": [
       "Believe",
@@ -2183,6 +2319,7 @@
     "release": "2002年10月",
     "anime": "機動戦士ガンダムSEED",
     "animeStart": "2002年10月5日",
+    "seriesYear": 2002,
     "note": "アニメ『機動戦士ガンダムSEED』の初代オープニングテーマ。T.M.Revolutionの楽曲です。",
     "choices": [
       "INVOKE -インヴォーク-",
@@ -2199,6 +2336,7 @@
     "release": "2002年10月",
     "anime": "機動戦士ガンダムSEED",
     "animeStart": "2002年10月5日",
+    "seriesYear": 2002,
     "note": "アニメ『機動戦士ガンダムSEED』の初代エンディングテーマ。See-Sawの楽曲で、作曲は梶浦由記です。",
     "choices": [
       "あんなに一緒だったのに",
@@ -2215,6 +2353,7 @@
     "release": "2004年11月",
     "anime": "機動戦士ガンダムSEED DESTINY",
     "animeStart": "2004年10月9日",
+    "seriesYear": 2004,
     "note": "アニメ『機動戦士ガンダムSEED DESTINY』の初代オープニングテーマ。T.M.Revolutionの楽曲です。",
     "choices": [
       "ignited -イグナイテッド-",
@@ -2231,6 +2370,7 @@
     "release": "2004年11月",
     "anime": "機動戦士ガンダムSEED DESTINY",
     "animeStart": "2004年10月9日",
+    "seriesYear": 2004,
     "note": "アニメ『機動戦士ガンダムSEED DESTINY』の初代エンディングテーマ。玉置成実の楽曲です。",
     "choices": [
       "Reason",
@@ -2247,6 +2387,7 @@
     "release": "2004年8月",
     "anime": "鋼の錬金術師",
     "animeStart": "2004年7月24日",
+    "seriesYear": 2003,
     "note": "アニメ『鋼の錬金術師』の第4代オープニングテーマ。ASIAN KUNG-FU GENERATIONの代表曲です。初使用は第42話（2004年7月24日放送）です。",
     "choices": [
       "リライト",
@@ -2263,6 +2404,7 @@
     "release": "2005年7月",
     "anime": "BLEACH",
     "animeStart": "2005年4月6日",
+    "seriesYear": 2004,
     "note": "アニメ『BLEACH』の第2代オープニングテーマ。UVERworldのデビュー曲です。初使用は第26話（2005年4月6日放送）です。",
     "choices": [
       "D-tecnoLife",
@@ -2279,6 +2421,7 @@
     "release": "2005年8月",
     "anime": "交響詩篇エウレカセブン",
     "animeStart": "2005年4月17日",
+    "seriesYear": 2005,
     "note": "アニメ『交響詩篇エウレカセブン』の初代オープニングテーマ。FLOWの楽曲です（音源はアルバムバージョン）。",
     "choices": [
       "DAYS",
@@ -2295,6 +2438,7 @@
     "release": "2006年",
     "anime": "DEATH NOTE",
     "animeStart": "2006年10月3日",
+    "seriesYear": 2006,
     "note": "アニメ『DEATH NOTE』の初代エンディングテーマ。NIGHTMAREの楽曲です。",
     "choices": [
       "Alumina",
@@ -2311,6 +2455,7 @@
     "release": "2007年1月",
     "anime": "BLEACH",
     "animeStart": "2006年11月1日",
+    "seriesYear": 2004,
     "note": "アニメ『BLEACH』の第5代オープニングテーマ。YUIの楽曲です。初使用は第98話（2006年11月1日放送）です。",
     "choices": [
       "Rolling star",
@@ -2327,6 +2472,7 @@
     "release": "2007年11月",
     "anime": "BLEACH",
     "animeStart": "2007年10月3日",
+    "seriesYear": 2004,
     "note": "アニメ『BLEACH』の第7代オープニングテーマ。ASIAN KUNG-FU GENERATIONの楽曲です。初使用は第144話（2007年10月3日放送）です。",
     "choices": [
       "アフターダーク",
@@ -2343,6 +2489,7 @@
     "release": "2006年5月",
     "anime": "NARUTO -ナルト-",
     "animeStart": "2006年3月29日",
+    "seriesYear": 2002,
     "note": "アニメ『NARUTO -ナルト-』の第8代オープニングテーマ。FLOWの楽曲です（音源はアルバムバージョン）。初使用は第179話（2006年3月29日放送）です。",
     "choices": [
       "Re:member",
@@ -2359,6 +2506,7 @@
     "release": "2008年8月",
     "anime": "コードギアス 反逆のルルーシュ R2",
     "animeStart": "2008年7月6日",
+    "seriesYear": 2008,
     "note": "アニメ『コードギアス 反逆のルルーシュ R2』の後期オープニングテーマ。FLOWの楽曲です。初使用は第13話（2008年7月6日放送）です。",
     "choices": [
       "WORLD END",
@@ -2375,6 +2523,7 @@
     "release": "2008年11月",
     "anime": "機動戦士ガンダム00",
     "animeStart": "2008年10月5日",
+    "seriesYear": 2007,
     "note": "アニメ『機動戦士ガンダム00』セカンドシーズンの初代オープニングテーマ。UVERworldの楽曲です。",
     "choices": [
       "儚くも永久のカナシ",
@@ -2391,6 +2540,7 @@
     "release": "2010年10月",
     "anime": "俺の妹がこんなに可愛いわけがない",
     "animeStart": "2010年10月3日",
+    "seriesYear": 2010,
     "note": "アニメ『俺の妹がこんなに可愛いわけがない』のオープニングテーマ。ClariSのデビュー曲です。",
     "choices": [
       "irony",
@@ -2407,6 +2557,7 @@
     "release": "2011年11月",
     "anime": "Fate/Zero",
     "animeStart": "2011年10月1日",
+    "seriesYear": 2011,
     "note": "アニメ『Fate/Zero』の初代オープニングテーマ。LiSAの楽曲です。",
     "choices": [
       "oath sign",
@@ -2423,6 +2574,7 @@
     "release": "2011年5月",
     "anime": "青の祓魔師",
     "animeStart": "2011年4月17日",
+    "seriesYear": 2011,
     "note": "アニメ『青の祓魔師』の初代オープニングテーマ。UVERworldの楽曲です。",
     "choices": [
       "CORE PRIDE",
@@ -2439,6 +2591,7 @@
     "release": "2011年",
     "anime": "逆境無頼カイジ 破戒録篇",
     "animeStart": "2011年4月6日",
+    "seriesYear": 2011,
     "note": "アニメ『逆境無頼カイジ 破戒録篇』のオープニングテーマ。Fear, and Loathing in Las Vegasの楽曲です。",
     "choices": [
       "Chase the Light!",
@@ -2455,6 +2608,7 @@
     "release": "2012年2月",
     "anime": "HUNTER×HUNTER（2011年版）",
     "animeStart": "2011年10月2日",
+    "seriesYear": 2011,
     "note": "アニメ『HUNTER×HUNTER（2011年版）』の初代エンディングテーマ。Fear, and Loathing in Las Vegasの楽曲です。",
     "choices": [
       "Just Awake",
@@ -2471,6 +2625,7 @@
     "release": "2011年11月",
     "anime": "ONE PIECE",
     "animeStart": "2011年10月2日",
+    "seriesYear": 1999,
     "note": "アニメ『ONE PIECE』の第15代オープニングテーマ。きただにひろしの楽曲です。初使用は第516話（2011年10月2日放送）です。",
     "choices": [
       "ウィーゴー!",
@@ -2487,6 +2642,7 @@
     "release": "2012年10月",
     "anime": "劇場版 魔法少女まどか☆マギカ [前編] 始まりの物語",
     "animeStart": "2012年10月6日公開",
+    "seriesYear": 2012,
     "note": "映画『劇場版 魔法少女まどか☆マギカ [前編] 始まりの物語』の主題歌。ClariSの楽曲です。",
     "choices": [
       "ルミナス",
@@ -2503,6 +2659,7 @@
     "release": "2013年10月",
     "anime": "ログ・ホライズン",
     "animeStart": "2013年10月5日",
+    "seriesYear": 2013,
     "note": "アニメ『ログ・ホライズン』のオープニングテーマ。MAN WITH A MISSIONと10-FEETのTakumaのコラボ曲です。",
     "choices": [
       "database",
@@ -2519,6 +2676,7 @@
     "release": "2013年",
     "anime": "ドラゴンボールZ 神と神",
     "animeStart": "2013年3月30日公開",
+    "seriesYear": 2013,
     "note": "映画『ドラゴンボールZ 神と神』の主題歌。FLOWの楽曲です。",
     "choices": [
       "HERO 〜希望の歌〜",
@@ -2535,6 +2693,7 @@
     "release": "2014年1月",
     "anime": "ニセコイ",
     "animeStart": "2014年1月11日",
+    "seriesYear": 2014,
     "note": "アニメ『ニセコイ』の初代オープニングテーマ。ClariSの楽曲です。",
     "choices": [
       "CLICK",
@@ -2551,6 +2710,7 @@
     "release": "2014年10月",
     "anime": "七つの大罪",
     "animeStart": "2014年10月5日",
+    "seriesYear": 2014,
     "note": "アニメ『七つの大罪』の初代オープニングテーマ。いきものがかりの楽曲です。",
     "choices": [
       "熱情のスペクトラム",
@@ -2567,6 +2727,7 @@
     "release": "2015年4月",
     "anime": "血界戦線",
     "animeStart": "2015年4月5日",
+    "seriesYear": 2015,
     "note": "アニメ『血界戦線』のオープニングテーマ。BUMP OF CHICKENの楽曲です。",
     "choices": [
       "Hello,world!",
@@ -2583,6 +2744,7 @@
     "release": "2015年6月",
     "anime": "Fate/stay night [Unlimited Blade Works]",
     "animeStart": "2015年4月4日",
+    "seriesYear": 2014,
     "note": "アニメ『Fate/stay night [Unlimited Blade Works]』第2クールのオープニングテーマ。Aimerの楽曲です。初使用は第13話（2015年4月4日放送）です。",
     "choices": [
       "Brave Shine",
@@ -2599,6 +2761,7 @@
     "release": "2015年10月",
     "anime": "機動戦士ガンダム 鉄血のオルフェンズ",
     "animeStart": "2015年10月4日",
+    "seriesYear": 2015,
     "note": "アニメ『機動戦士ガンダム 鉄血のオルフェンズ』の初代オープニングテーマ。MAN WITH A MISSIONの楽曲です。",
     "choices": [
       "Raise your flag",
@@ -2615,6 +2778,7 @@
     "release": "2016年3月",
     "anime": "機動戦士ガンダム 鉄血のオルフェンズ",
     "animeStart": "2015年10月4日",
+    "seriesYear": 2015,
     "note": "アニメ『機動戦士ガンダム 鉄血のオルフェンズ』の初代エンディングテーマ。BLUE ENCOUNTの楽曲です。",
     "choices": [
       "Survivor",
@@ -2631,6 +2795,7 @@
     "release": "2015年2月",
     "anime": "東京喰種トーキョーグール√A",
     "animeStart": "2015年1月8日",
+    "seriesYear": 2015,
     "note": "アニメ『東京喰種トーキョーグール√A』のエンディングテーマ。amazarashiの代表曲です。",
     "choices": [
       "季節は次々死んでいく",
@@ -2647,6 +2812,7 @@
     "release": "2016年3月",
     "anime": "僕だけがいない街",
     "animeStart": "2016年1月8日",
+    "seriesYear": 2016,
     "note": "アニメ『僕だけがいない街』のオープニングテーマ。ASIAN KUNG-FU GENERATIONの楽曲です。",
     "choices": [
       "Re:Re:",
@@ -2663,6 +2829,7 @@
     "release": "2017年",
     "anime": "BORUTO -ボルト- NARUTO NEXT GENERATIONS",
     "animeStart": "2017年4月5日",
+    "seriesYear": 2017,
     "note": "アニメ『BORUTO -ボルト-』の初代オープニングテーマ。KANA-BOONの楽曲です。",
     "choices": [
       "バトンロード",
@@ -2679,6 +2846,7 @@
     "release": "2018年2月",
     "anime": "七つの大罪 戒めの復活",
     "animeStart": "2018年1月13日",
+    "seriesYear": 2018,
     "note": "アニメ『七つの大罪 戒めの復活』の初代オープニングテーマ。FLOWとGRANRODEOのコラボ曲です。",
     "choices": [
       "Howling",
@@ -2695,6 +2863,7 @@
     "release": "2018年",
     "anime": "BANANA FISH",
     "animeStart": "2018年7月5日",
+    "seriesYear": 2018,
     "note": "アニメ『BANANA FISH』の初代オープニングテーマ。Survive Said The Prophetの楽曲です。",
     "choices": [
       "found & lost",
@@ -2711,6 +2880,7 @@
     "release": "2018年4月",
     "anime": "東京喰種トーキョーグール:re",
     "animeStart": "2018年4月3日",
+    "seriesYear": 2018,
     "note": "アニメ『東京喰種トーキョーグール:re』の初代エンディングテーマ。女王蜂の楽曲です。",
     "choices": [
       "HALF",
@@ -2727,6 +2897,7 @@
     "release": "2018年11月",
     "anime": "東京喰種トーキョーグール:re",
     "animeStart": "2018年10月9日",
+    "seriesYear": 2018,
     "note": "アニメ『東京喰種トーキョーグール:re』第2期のオープニングテーマ。TK from 凛として時雨の楽曲です。初使用は第2期第1話（2018年10月9日放送）です。",
     "choices": [
       "katharsis",
@@ -2743,6 +2914,7 @@
     "release": "2018年11月",
     "anime": "ジョジョの奇妙な冒険 黄金の風",
     "animeStart": "2018年10月6日",
+    "seriesYear": 2018,
     "note": "アニメ『ジョジョの奇妙な冒険 黄金の風』の初代オープニングテーマ。Codaの楽曲です。",
     "choices": [
       "Fighting Gold",
@@ -2759,6 +2931,7 @@
     "release": "2018年10月",
     "anime": "ソードアート・オンライン アリシゼーション",
     "animeStart": "2018年10月6日",
+    "seriesYear": 2018,
     "note": "アニメ『ソードアート・オンライン アリシゼーション』の初代オープニングテーマ。LiSAの楽曲です。",
     "choices": [
       "ADAMAS",
@@ -2775,6 +2948,7 @@
     "release": "2018年",
     "anime": "約束のネバーランド",
     "animeStart": "2019年1月10日",
+    "seriesYear": 2019,
     "note": "アニメ『約束のネバーランド』の初代エンディングテーマ。Cö shu Nieの楽曲です。",
     "choices": [
       "絶体絶命",
@@ -2791,6 +2965,7 @@
     "release": "2019年5月",
     "anime": "どろろ",
     "animeStart": "2019年1月7日",
+    "seriesYear": 2019,
     "note": "アニメ『どろろ』の初代オープニングテーマ。女王蜂の楽曲です。",
     "choices": [
       "火炎",
@@ -2807,6 +2982,7 @@
     "release": "2019年",
     "anime": "どろろ",
     "animeStart": "2019年1月7日",
+    "seriesYear": 2019,
     "note": "アニメ『どろろ』の初代エンディングテーマ。amazarashiの楽曲です。",
     "choices": [
       "さよならごっこ",
@@ -2823,6 +2999,7 @@
     "release": "2019年",
     "anime": "ONE PIECE",
     "animeStart": "2019年7月7日",
+    "seriesYear": 1999,
     "note": "アニメ『ONE PIECE』の第22代オープニングテーマ。きただにひろしの楽曲です。初使用はワノ国編初回（第891話・2019年7月7日放送）です。",
     "choices": [
       "OVER THE TOP",
@@ -2839,6 +3016,7 @@
     "release": "2019年",
     "anime": "BEASTARS",
     "animeStart": "2019年10月9日",
+    "seriesYear": 2019,
     "note": "アニメ『BEASTARS』のオープニングテーマ。ALIの代表曲です。",
     "choices": [
       "Wild Side",
@@ -2855,6 +3033,7 @@
     "release": "2020年10月",
     "anime": "劇場版 鬼滅の刃 無限列車編",
     "animeStart": "2020年10月16日公開",
+    "seriesYear": 2020,
     "note": "映画『劇場版 鬼滅の刃 無限列車編』の主題歌。LiSAの楽曲で、日本レコード大賞を受賞しました。",
     "choices": [
       "炎",
@@ -2871,6 +3050,7 @@
     "release": "2020年2月",
     "anime": "ハイキュー!! TO THE TOP",
     "animeStart": "2020年1月11日",
+    "seriesYear": 2020,
     "note": "アニメ『ハイキュー!! TO THE TOP』の初代オープニングテーマ。BURNOUT SYNDROMESの楽曲です。",
     "choices": [
       "PHOENIX",
@@ -2887,6 +3067,7 @@
     "release": "2020年3月",
     "anime": "僕のヒーローアカデミア",
     "animeStart": "2020年1月25日",
+    "seriesYear": 2016,
     "note": "アニメ『僕のヒーローアカデミア』第4期の後期オープニングテーマ。KANA-BOONの楽曲です（音源はアルバムバージョン）。初使用は第77話（2020年1月25日放送）です。",
     "choices": [
       "スターマーカー",
@@ -2903,6 +3084,7 @@
     "release": "2021年",
     "anime": "呪術廻戦",
     "animeStart": "2021年1月16日",
+    "seriesYear": 2020,
     "note": "アニメ『呪術廻戦』第1クールの後期エンディングテーマ。Cö shu Nieの楽曲です。初使用は第14話（2021年1月16日放送）です。",
     "choices": [
       "give it back",
@@ -2919,6 +3101,7 @@
     "release": "2021年12月",
     "anime": "劇場版 呪術廻戦 0",
     "animeStart": "2021年12月24日公開",
+    "seriesYear": 2021,
     "note": "映画『劇場版 呪術廻戦 0』のエンディングテーマ。King Gnuの楽曲です。",
     "choices": [
       "逆夢",
@@ -2935,6 +3118,7 @@
     "release": "2022年",
     "anime": "王様ランキング",
     "animeStart": "2022年1月7日",
+    "seriesYear": 2021,
     "note": "アニメ『王様ランキング』の第2代オープニングテーマ。Vaundyの楽曲です。初使用は第12話（2022年1月7日放送）です。",
     "choices": [
       "裸の勇者",
@@ -2951,6 +3135,7 @@
     "release": "2022年2月",
     "anime": "進撃の巨人 The Final Season Part 2",
     "animeStart": "2022年1月9日",
+    "seriesYear": 2022,
     "note": "アニメ『進撃の巨人 The Final Season Part 2』のオープニングテーマ。SiMの楽曲です。",
     "choices": [
       "The Rumbling",
@@ -2967,6 +3152,7 @@
     "release": "2022年10月",
     "anime": "機動戦士ガンダム 水星の魔女",
     "animeStart": "2022年10月2日",
+    "seriesYear": 2022,
     "note": "アニメ『機動戦士ガンダム 水星の魔女』の初代オープニングテーマ。YOASOBIの楽曲です。",
     "choices": [
       "祝福",
@@ -2983,6 +3169,7 @@
     "release": "2022年",
     "anime": "機動戦士ガンダム 水星の魔女",
     "animeStart": "2022年10月2日",
+    "seriesYear": 2022,
     "note": "アニメ『機動戦士ガンダム 水星の魔女』の初代エンディングテーマ。シユイの楽曲です。",
     "choices": [
       "君よ 気高くあれ",
@@ -2999,6 +3186,7 @@
     "release": "2022年10月",
     "anime": "BLEACH 千年血戦篇",
     "animeStart": "2022年10月10日",
+    "seriesYear": 2022,
     "note": "アニメ『BLEACH 千年血戦篇』のオープニングテーマ。キタニタツヤの楽曲です。",
     "choices": [
       "スカー",
@@ -3015,6 +3203,7 @@
     "release": "2022年12月",
     "anime": "ぼっち・ざ・ろっく！",
     "animeStart": "2022年12月24日",
+    "seriesYear": 2022,
     "note": "アニメ『ぼっち・ざ・ろっく！』最終話の劇中歌。作中のバンド「結束バンド」が文化祭ライブで披露した楽曲です。初使用は第12話（2022年12月24日放送）です。",
     "choices": [
       "星座になれたら",
@@ -3031,6 +3220,7 @@
     "release": "2022年7月",
     "anime": "よふかしのうた",
     "animeStart": "2022年7月8日",
+    "seriesYear": 2022,
     "note": "アニメ『よふかしのうた』のオープニングテーマ。Creepy Nutsの楽曲です。",
     "choices": [
       "堕天",
@@ -3047,6 +3237,7 @@
     "release": "2022年",
     "anime": "リコリス・リコイル",
     "animeStart": "2022年7月2日",
+    "seriesYear": 2022,
     "note": "アニメ『リコリス・リコイル』のオープニングテーマ。ClariSの楽曲です。",
     "choices": [
       "ALIVE",
@@ -3063,6 +3254,7 @@
     "release": "2023年5月",
     "anime": "【推しの子】",
     "animeStart": "2023年4月12日",
+    "seriesYear": 2023,
     "note": "アニメ『【推しの子】』のエンディングテーマ。女王蜂の楽曲です。",
     "choices": [
       "メフィスト",
@@ -3079,6 +3271,7 @@
     "release": "2023年",
     "anime": "薬屋のひとりごと",
     "animeStart": "2023年10月21日",
+    "seriesYear": 2023,
     "note": "アニメ『薬屋のひとりごと』の初代エンディングテーマ。アイナ・ジ・エンドの楽曲です。",
     "choices": [
       "アイコトバ",
@@ -3095,6 +3288,7 @@
     "release": "2023年9月",
     "anime": "葬送のフリーレン",
     "animeStart": "2023年9月29日",
+    "seriesYear": 2023,
     "note": "アニメ『葬送のフリーレン』のエンディングテーマ。miletの楽曲です。",
     "choices": [
       "Anytime Anywhere",
@@ -3111,6 +3305,7 @@
     "release": "2024年",
     "anime": "ダンジョン飯",
     "animeStart": "2024年1月4日",
+    "seriesYear": 2024,
     "note": "アニメ『ダンジョン飯』の初代オープニングテーマ。BUMP OF CHICKENの楽曲です。",
     "choices": [
       "Sleep Walking Orchestra",
@@ -3127,6 +3322,7 @@
     "release": "2024年7月",
     "anime": "【推しの子】",
     "animeStart": "2024年7月3日",
+    "seriesYear": 2023,
     "note": "アニメ『【推しの子】』第2期のオープニングテーマ。中島健人とキタニタツヤのユニット、GEMNの楽曲です。初使用は第2期第1話（2024年7月3日放送）です。",
     "choices": [
       "ファタール",
@@ -3143,6 +3339,7 @@
     "release": "2024年1月",
     "anime": "俺だけレベルアップな件",
     "animeStart": "2024年1月7日",
+    "seriesYear": 2024,
     "note": "アニメ『俺だけレベルアップな件』のオープニングテーマ。澤野弘之とTOMORROW X TOGETHERの楽曲です。",
     "choices": [
       "LEveL",
@@ -3159,6 +3356,7 @@
     "release": "2024年1月",
     "anime": "機動戦士ガンダムSEED FREEDOM",
     "animeStart": "2024年1月26日公開",
+    "seriesYear": 2024,
     "note": "映画『機動戦士ガンダムSEED FREEDOM』の主題歌。西川貴教と小室哲哉の楽曲です。",
     "choices": [
       "FREEDOM",
@@ -3175,6 +3373,7 @@
     "release": "2024年",
     "anime": "らんま1/2（2024年版）",
     "animeStart": "2024年10月6日",
+    "seriesYear": 2024,
     "note": "アニメ『らんま1/2』（2024年版）のオープニングテーマ。anoの楽曲です。",
     "choices": [
       "許婚っきゅん",
@@ -3191,6 +3390,7 @@
     "release": "2025年",
     "anime": "機動戦士Gundam GQuuuuuuX",
     "animeStart": "2025年4月9日",
+    "seriesYear": 2025,
     "note": "アニメ『機動戦士Gundam GQuuuuuuX』のオープニングテーマ。米津玄師の楽曲です。",
     "choices": [
       "Plazma",
