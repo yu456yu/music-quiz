@@ -275,13 +275,12 @@
       .tl-instruction { font-weight: 700; margin: 0 0 14px; }
       .tl-current {
         border: 2px solid var(--green); border-radius: 14px;
-        padding: 16px; margin-bottom: 18px; text-align: left;
+        padding: 20px 16px; margin-bottom: 18px; text-align: center;
         background: color-mix(in srgb, var(--green-bright) 8%, var(--surface));
       }
-      .tl-current-label { font-size: .78rem; font-weight: 700; color: var(--green-ink); margin: 0 0 4px; }
-      .tl-current-title { font-size: 1.3rem; font-weight: 900; margin: 0; line-height: 1.4; }
-      .tl-current-artist { margin: 0; color: var(--ink-2); font-weight: 700; }
-      .tl-current-anime { margin: 6px 0 12px; font-weight: 700; }
+      .tl-current-label { font-size: .78rem; font-weight: 700; color: var(--green-ink); margin: 0 0 6px; }
+      .tl-current-hint { margin: 0 0 14px; color: var(--ink-2); font-size: .9rem; font-weight: 700; }
+      .tl-current .ghost-btn { min-height: 56px; padding: 12px 22px; font-size: 1rem; border-color: var(--green); background: var(--surface); }
       .tl-list { display: grid; gap: 8px; text-align: left; }
       .tl-panel {
         display: flex; gap: 14px; align-items: center;
@@ -325,7 +324,7 @@
           <p class="setting-label" id="mode-label">モードを選ぶ</p>
           <div class="mode-group" role="group" aria-labelledby="mode-label" id="mode-group">
             <button type="button" data-mode="intro" aria-pressed="true"><b>イントロクイズ（曲名当て）</b><small>曲名もアーティストもジャケットも伏せたまま、Spotifyの無料プレビューだけを流します。聴こえた曲がどれか、4つの選択肢から選んでください。</small></button>
-            <button type="button" data-mode="timeline" aria-pressed="false"><b>年代並べ替えクイズ</b><small>年表には最初「2000年」の基準パネルだけ。出てきた曲のパネルを、そのアニメが始まった年に合う場所へ置いていきます。</small></button>
+            <button type="button" data-mode="timeline" aria-pressed="false"><b>年代並べ替えクイズ</b><small>年表には最初「2000年」の基準パネルだけ。出題中の曲はプレビューだけが手がかりです。聴いた印象で、そのアニメが始まった年に合う場所へ置いていきます。</small></button>
           </div>
         </div>
 
@@ -345,8 +344,9 @@
           <h2>遊び方（年代並べ替えクイズ）</h2>
           <ol class="howto">
             <li>年表には最初、<strong>「2000年」の基準パネル</strong>だけが置いてあります（上ほど古い年です）</li>
-            <li>曲のパネルが1枚出てきます。<strong>曲名・アーティスト名・アニメ名</strong>は見えますが、年は伏せてあります</li>
-            <li>その<strong>アニメが始まった年</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
+            <li>出題中の曲は、<strong>Spotifyプレビューの再生ボタンだけ</strong>が表示されます。曲名・アーティスト名・アニメ名・年は一切見えません</li>
+            <li>プレビューを聴いた印象で、その<strong>アニメが始まった年</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
+            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名とアニメ放送開始年</strong>が初めて表示されます</li>
             <li><strong>正解</strong>ならパネルが年付きで年表に残り、次の曲は置ける場所が増えていきます</li>
             <li><strong>不正解</strong>なら、正しい年と置き場所を教えて、その曲はそこで終了です</li>
             <li>基準の年は<strong>アニメシリーズが始まった年</strong>です。続編として独立したシリーズはその作品の開始年、劇場版は公開年になります（曲が使われた年ではありません）</li>
@@ -435,12 +435,10 @@
         <div class="segments" id="tl-segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <div class="stage">
-          <p class="tl-instruction">この曲の<strong>アニメが始まった年</strong>を考えて、年表の置き場所をタップしてください（上ほど古い年）。</p>
+          <p class="tl-instruction">プレビューを聴いて、この曲の<strong>アニメが始まった年</strong>を考えて、年表の置き場所をタップしてください（上ほど古い年）。</p>
           <div class="tl-current">
-            <p class="tl-current-label">出題パネル（年はヒミツ）</p>
-            <p class="tl-current-title" id="tl-title"></p>
-            <p class="tl-current-artist" id="tl-artist"></p>
-            <p class="tl-current-anime">アニメ：<span id="tl-anime"></span></p>
+            <p class="tl-current-label">出題中の曲</p>
+            <p class="tl-current-hint">手がかりはプレビューだけです。曲の情報は、置き場所に答えたあとに表示されます。</p>
             <button type="button" class="ghost-btn" id="tl-play-btn">▶ プレビューを聴く</button>
           </div>
 
@@ -3312,9 +3310,6 @@
         } catch (e) {}
         el("tl-now").textContent = tl.idx + 1;
         el("tl-score").textContent = tl.score;
-        el("tl-title").textContent = "「" + q.title + "」";
-        el("tl-artist").textContent = q.artist;
-        el("tl-anime").textContent = q.anime;
         el("tl-feedback").classList.add("hidden");
         renderTlSegments();
         renderTimeline(null);
