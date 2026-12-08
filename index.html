@@ -347,7 +347,7 @@
             <li>年表には最初、<strong>「2000年」の基準パネル</strong>だけが置いてあります（上ほど古い日付です。基準パネルは判定では2000年1月1日として扱います）</li>
             <li>出題中の曲は、<strong>Spotifyプレビューの再生ボタンだけ</strong>が表示されます。曲名・アーティスト名・アニメ名・日付は一切見えません</li>
             <li>プレビューを聴いた印象で、その<strong>曲が初めて使われた回の放送日</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
-            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名と初使用回の放送日</strong>が初めて表示されます</li>
+            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名と初使用回の放送日</strong>が初めて表示されます（参考情報として<strong>リリース日</strong>も表示されます）</li>
             <li><strong>正解</strong>ならパネルが放送日付きで年表に残り、次の曲は置ける場所が増えていきます</li>
             <li><strong>不正解</strong>なら、正しい放送日と置き場所を教えて、その曲はそこで終了です</li>
             <li>並べ替えの基準は<strong>その曲が初めて使われた回の放送日（初使用回の放送日）</strong>です。同じ年の中でも月日まで比べて判定します。劇場版の曲は、映画の公開日が基準になります</li>
@@ -452,6 +452,7 @@
             <p class="answer-artist" id="tl-answer-artist"></p>
             <dl class="answer-meta">
               <div><dt>初使用回の放送日</dt><dd id="tl-answer-date"></dd></div>
+              <div><dt>リリース日</dt><dd id="tl-answer-release"></dd></div>
               <div><dt>タイアップ</dt><dd id="tl-answer-anime"></dd></div>
             </dl>
             <p class="answer-note" id="tl-answer-note"></p>
@@ -3280,6 +3281,11 @@
           a.textContent = entry.q.artist + " ・ " + entry.q.anime;
         }
         info.appendChild(t); info.appendChild(a);
+        if (!entry.base && entry.q && entry.q.release) {
+          var r = document.createElement("span"); r.className = "a";
+          r.textContent = "リリース日：" + entry.q.release;
+          info.appendChild(r);
+        }
         d.appendChild(y); d.appendChild(info);
         if (typeof entry.ok === "boolean") {
           var badge = document.createElement("span");
@@ -3361,6 +3367,7 @@
         el("tl-answer-title").textContent = "「" + q.title + "」";
         el("tl-answer-artist").textContent = q.artist;
         el("tl-answer-date").textContent = q.animeStart;
+        el("tl-answer-release").textContent = q.release;
         el("tl-answer-anime").textContent = q.anime;
         el("tl-answer-note").textContent = q.note;
         el("tl-next-btn").textContent = tl.idx === tl.order.length - 1 ? "結果を見る" : "次の問題へ";
