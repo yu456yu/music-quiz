@@ -225,7 +225,7 @@
       .answer-meta { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
       .answer-meta > div { display: flex; gap: 10px; padding: 8px 12px; font-size: .9rem; }
       .answer-meta > div + div { border-top: 1px solid var(--line); }
-      .answer-meta dt { flex: none; width: 7.5em; color: var(--ink-2); font-weight: 700; }
+      .answer-meta dt { flex: none; width: 8.6em; color: var(--ink-2); font-weight: 700; }
       .answer-meta dd { margin: 0; font-weight: 700; }
       .answer-note { color: var(--ink-2); font-size: .92rem; margin: 0 0 14px; }
       .reveal iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
@@ -273,7 +273,7 @@
             <li><strong>▶ を押す</strong>と、選んだ秒数だけ曲が流れます（もう一度押すと止まります）</li>
             <li>足りなければ<strong>「もう5秒聴く」</strong>や<strong>「もう一度」</strong>も使えます</li>
             <li><strong>4択</strong>から曲名を選ぶと、その場で正解が分かります</li>
-            <li>正解発表では、曲名と一緒に<strong>リリース日・タイアップアニメ・放送開始日</strong>も分かります</li>
+            <li>正解発表では、曲名と一緒に<strong>リリース日・タイアップアニメ・その曲が初めて使われた回の放送日</strong>も分かります</li>
             <li>正解発表のあとは、答えの曲をSpotifyプレーヤーでそのまま聴けます</li>
           </ol>
           <p class="note"><strong>試作版の注意：</strong>無料プレビューはSpotify側が選んだ<strong>30秒</strong>で、曲の途中（サビ前後）から始まることが多く、必ずしも「イントロ」ではありません。また、Spotifyにログインしている環境では再生範囲が変わる場合があります。この試作では、その30秒の先頭から設定秒数だけを流して遊びます。</p>
@@ -327,7 +327,7 @@
             <dl class="answer-meta">
               <div><dt>リリース日</dt><dd id="answer-release"></dd></div>
               <div><dt>タイアップ</dt><dd id="answer-anime"></dd></div>
-              <div><dt>アニメ放送開始日</dt><dd id="answer-anime-start"></dd></div>
+              <div><dt>初使用回の放送日</dt><dd id="answer-anime-start"></dd></div>
             </dl>
             <p class="answer-note" id="answer-note"></p>
             <div id="reveal-player"></div>
@@ -357,7 +357,7 @@
       "use strict";
 
       /* 問題バンク：1曲ごとに 曲名 title／アーティスト artist／リリース日 release／
-         タイアップアニメ anime／アニメ放送開始日 animeStart／SpotifyトラックID trackId／
+         タイアップアニメ anime／初使用回の放送日 animeStart（その曲が初めて使われた回の放送日。劇場版は公開日）／SpotifyトラックID trackId／
          プレビューURL preview を持つ。ゲームではここからランダムに10問出題する。
          曲を増やすときは、この配列に1曲分を追加するだけでよい */
       var QUESTIONS = [
@@ -500,8 +500,8 @@
           artist: "尾崎亜美",
           release: "1988年",
           anime: "陽あたり良好！",
-          animeStart: "1987年3月",
-          note: "アニメ『陽あたり良好！』の後期エンディングテーマ。尾崎亜美の穏やかな歌声が印象的な1曲です。",
+          animeStart: "1988年1月10日",
+          note: "アニメ『陽あたり良好！』の後期エンディングテーマ。尾崎亜美の穏やかな歌声が印象的な1曲です。初使用は第38話（1988年1月10日放送）です。",
           choices: ["世界中の羊数えさせないで", "オリビアを聴きながら", "マイ・ピュア・レディ", "初恋の通り雨"]
         },
         {
@@ -522,8 +522,8 @@
           artist: "ゆず",
           release: "2002年",
           anime: "ドラえもん",
-          animeStart: "1979年4月2日",
-          note: "アニメ『ドラえもん』のエンディングテーマとして使われた、ゆずの楽曲です。",
+          animeStart: "2002年10月4日",
+          note: "アニメ『ドラえもん』のエンディングテーマとして使われた、ゆずの楽曲です。初使用は2002年10月4日放送回です。",
           choices: ["またあえる日まで", "夏色", "栄光の架橋", "雨のち晴レルヤ"]
         },
         {
@@ -533,8 +533,8 @@
           artist: "THE ALFEE",
           release: "2003年",
           anime: "ドラえもん",
-          animeStart: "1979年4月2日",
-          note: "アニメ『ドラえもん』のエンディングテーマ。THE ALFEEの3人のコーラスが響く1曲です。",
+          animeStart: "2003年4月18日",
+          note: "アニメ『ドラえもん』のエンディングテーマ。THE ALFEEの3人のコーラスが響く1曲です。初使用は2003年4月18日放送回です。",
           choices: ["タンポポの詩", "メリーアン", "星空のディスタンス", "木枯しに抱かれて"]
         },
         {
@@ -544,8 +544,8 @@
           artist: "ASIAN KUNG-FU GENERATION",
           release: "2003年",
           anime: "NARUTO -ナルト-",
-          animeStart: "2002年10月3日",
-          note: "アニメ『NARUTO -ナルト-』の第2代オープニングテーマ。ASIAN KUNG-FU GENERATIONの初期の代表曲です。",
+          animeStart: "2003年4月2日",
+          note: "アニメ『NARUTO -ナルト-』の第2代オープニングテーマ。ASIAN KUNG-FU GENERATIONの初期の代表曲です。初使用は第26話（2003年4月2日放送）です。",
           choices: ["遥か彼方", "リライト", "アフターダーク", "転がる岩、君に朝が降る"]
         },
         {
@@ -555,8 +555,8 @@
           artist: "FLOW",
           release: "2004年4月",
           anime: "NARUTO -ナルト-",
-          animeStart: "2002年10月3日",
-          note: "アニメ『NARUTO -ナルト-』の第4代オープニングテーマ。FLOWの代表曲のひとつです。",
+          animeStart: "2004年4月7日",
+          note: "アニメ『NARUTO -ナルト-』の第4代オープニングテーマ。FLOWの代表曲のひとつです。初使用は第78話（2004年4月7日放送）です。",
           choices: ["GO!!!", "Sign", "COLORS", "DAYS"]
         },
         {
@@ -610,8 +610,8 @@
           artist: "いきものがかり",
           release: "2008年7月",
           anime: "NARUTO -ナルト- 疾風伝",
-          animeStart: "2007年2月15日",
-          note: "アニメ『NARUTO -ナルト- 疾風伝』の第3代オープニングテーマ。いきものがかりの代表曲です。",
+          animeStart: "2008年4月3日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第3代オープニングテーマ。いきものがかりの代表曲です。初使用は疾風伝第54話（2008年4月3日放送）です。",
           choices: ["ブルーバード", "ホタルノヒカリ", "ありがとう", "風が吹いている"]
         },
         {
@@ -621,8 +621,8 @@
           artist: "いきものがかり",
           release: "2009年7月",
           anime: "NARUTO -ナルト- 疾風伝",
-          animeStart: "2007年2月15日",
-          note: "アニメ『NARUTO -ナルト- 疾風伝』のエンディングテーマ。いきものがかりの楽曲です。",
+          animeStart: "2009年4月9日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第5代オープニングテーマ（第103話〜第128話）。いきものがかりの楽曲です。初使用は第103話（2009年4月9日放送）です。",
           choices: ["ホタルノヒカリ", "ブルーバード", "気まぐれロマンティック", "YELL"]
         },
         {
@@ -632,8 +632,8 @@
           artist: "LiSA",
           release: "2012年8月",
           anime: "ソードアート・オンライン",
-          animeStart: "2012年7月7日",
-          note: "アニメ『ソードアート・オンライン』の初代オープニングテーマ。LiSAの代表曲です。",
+          animeStart: "2012年7月14日",
+          note: "アニメ『ソードアート・オンライン』の初代オープニングテーマ。LiSAの代表曲です。オープニング映像の初使用は第2話（2012年7月14日放送）です。",
           choices: ["crossing field", "oath sign", "Rising Hope", "ADAMAS"]
         },
         {
@@ -654,8 +654,8 @@
           artist: "Linked Horizon",
           release: "2017年5月",
           anime: "進撃の巨人",
-          animeStart: "2013年4月6日",
-          note: "アニメ『進撃の巨人』Season 2のオープニングテーマ。Linked Horizonの楽曲です（音源はTVサイズ）。",
+          animeStart: "2017年4月1日",
+          note: "アニメ『進撃の巨人』Season 2のオープニングテーマ。Linked Horizonの楽曲です（音源はTVサイズ）。初使用はSeason 2第1話（2017年4月1日放送）です。",
           choices: ["心臓を捧げよ！", "紅蓮の弓矢", "自由の翼", "紅蓮の座標"]
         },
         {
@@ -665,8 +665,8 @@
           artist: "澤野弘之",
           release: "2013年6月",
           anime: "進撃の巨人",
-          animeStart: "2013年4月6日",
-          note: "アニメ『進撃の巨人』の挿入歌。澤野弘之のサウンドトラックを代表する1曲です。",
+          animeStart: "2013年4月20日",
+          note: "アニメ『進撃の巨人』の挿入歌。澤野弘之のサウンドトラックを代表する1曲です。初使用は第3話（2013年4月20日放送）の訓練シーンで、第9話のリヴァイの戦闘シーンでも大きく使われました。",
           choices: ["The Reluctant Heroes", "aLIEz", "Call of Silence", "Vogel im Käfig"]
         },
         {
@@ -709,8 +709,8 @@
           artist: "MAN WITH A MISSION",
           release: "2015年2月",
           anime: "七つの大罪",
-          animeStart: "2014年10月5日",
-          note: "アニメ『七つの大罪』の第2代オープニングテーマ。MAN WITH A MISSIONの楽曲です。",
+          animeStart: "2015年1月11日",
+          note: "アニメ『七つの大罪』の第2代オープニングテーマ。MAN WITH A MISSIONの楽曲です。初使用は第13話（2015年1月11日放送）です。",
           choices: ["Seven Deadly Sins", "database", "Raise your flag", "FLY AGAIN"]
         },
         {
@@ -731,8 +731,8 @@
           artist: "BURNOUT SYNDROMES",
           release: "2016年3月",
           anime: "ハイキュー!!",
-          animeStart: "2014年4月6日",
-          note: "アニメ『ハイキュー!! セカンドシーズン』の後期オープニングテーマ。BURNOUT SYNDROMESの楽曲です。",
+          animeStart: "2016年1月9日",
+          note: "アニメ『ハイキュー!! セカンドシーズン』の後期オープニングテーマ。BURNOUT SYNDROMESの楽曲です。初使用はセカンドシーズン第14話（2016年1月9日放送）です。",
           choices: ["FLY HIGH!!", "PHOENIX", "Good Morning World!", "花一匁"]
         },
         {
@@ -742,8 +742,8 @@
           artist: "3年E組うた担",
           release: "2016年5月25日",
           anime: "暗殺教室",
-          animeStart: "2015年1月9日",
-          note: "アニメ『暗殺教室』第2期のオープニングテーマ。作中の生徒役声優によるユニットが歌いました。",
+          animeStart: "2016年4月14日",
+          note: "アニメ『暗殺教室』第2期のオープニングテーマ。作中の生徒役声優によるユニットが歌いました。初使用は第2期第15話（2016年4月14日放送）です。",
           choices: ["バイバイ YESTERDAY", "青春サツバツ論", "自力本願レボリューション", "旅立ちのうた"]
         },
         {
@@ -753,8 +753,8 @@
           artist: "ASIAN KUNG-FU GENERATION",
           release: "2016年",
           anime: "NARUTO -ナルト- 疾風伝",
-          animeStart: "2007年2月15日",
-          note: "アニメ『NARUTO -ナルト- 疾風伝』の後期オープニングテーマ。ASIAN KUNG-FU GENERATIONの楽曲です。",
+          animeStart: "2016年5月5日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第19代オープニングテーマ（第459話〜第479話）。ASIAN KUNG-FU GENERATIONの楽曲です。初使用は第459話（2016年5月5日放送）です。",
           choices: ["ブラッドサーキュレーター", "遥か彼方", "リライト", "ソラニン"]
         },
         {
@@ -764,8 +764,8 @@
           artist: "FLOW",
           release: "2010年1月",
           anime: "NARUTO -ナルト- 疾風伝",
-          animeStart: "2007年2月15日",
-          note: "アニメ『NARUTO -ナルト- 疾風伝』の第6代オープニングテーマ。FLOWの楽曲です。",
+          animeStart: "2009年10月8日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第6代オープニングテーマ。FLOWの楽曲です。初使用は疾風伝第129話（2009年10月8日放送）です。",
           choices: ["Sign", "GO!!!", "COLORS", "WORLD END"]
         },
         {
@@ -786,8 +786,8 @@
           artist: "米津玄師",
           release: "2017年6月21日",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第2期のオープニングテーマ。米津玄師の楽曲です。",
+          animeStart: "2017年4月1日",
+          note: "アニメ『僕のヒーローアカデミア』第2期のオープニングテーマ。米津玄師の楽曲です。初使用は第2期第1話（通算第14話・2017年4月1日放送）です。",
           choices: ["ピースサイン", "LOSER", "アイネクライネ", "馬と鹿"]
         },
         {
@@ -797,8 +797,8 @@
           artist: "LiSA",
           release: "2017年8月",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第2期のエンディングテーマ。LiSAの楽曲です。",
+          animeStart: "2017年7月8日",
+          note: "アニメ『僕のヒーローアカデミア』第2期後半のエンディングテーマ（第27話〜第37話）。LiSAの楽曲です。初使用は第27話（2017年7月8日放送）です。",
           choices: ["だってアタシのヒーロー。", "紅蓮華", "Catch the Moment", "Brave Freak Out"]
         },
         {
@@ -808,8 +808,8 @@
           artist: "amazarashi",
           release: "2017年9月",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第2期後半のエンディングテーマ。amazarashiの楽曲です。",
+          animeStart: "2017年7月8日",
+          note: "アニメ『僕のヒーローアカデミア』第2期後半のオープニングテーマ（第27話〜第38話）。amazarashiの楽曲です。初使用は第27話（2017年7月8日放送）です。",
           choices: ["空に歌えば", "季節は次々死んでいく", "スピードと摩擦", "命にふさわしい"]
         },
         {
@@ -853,7 +853,7 @@
           release: "2018年3月",
           anime: "ダーリン・イン・ザ・フランキス",
           animeStart: "2018年1月13日",
-          note: "アニメ『ダーリン・イン・ザ・フランキス』のエンディングテーマ。HYDEプロデュース、中島美嘉の楽曲です。",
+          note: "アニメ『ダーリン・イン・ザ・フランキス』のオープニングテーマ。HYDEプロデュース、中島美嘉の楽曲です。",
           choices: ["KISS OF DEATH", "FIND THE WAY", "雪の華", "GLAMOROUS SKY"]
         },
         {
@@ -874,8 +874,8 @@
           artist: "UVERworld",
           release: "2018年5月",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第3期のオープニングテーマ。UVERworldの楽曲です。",
+          animeStart: "2018年4月7日",
+          note: "アニメ『僕のヒーローアカデミア』第3期のオープニングテーマ。UVERworldの楽曲です。初使用は第3期第1話（通算第39話・2018年4月7日放送）です。",
           choices: ["ODD FUTURE", "D-tecnoLife", "CORE PRIDE", "激動"]
         },
         {
@@ -885,8 +885,8 @@
           artist: "KANA-BOON",
           release: "2014年11月",
           anime: "NARUTO -ナルト- 疾風伝",
-          animeStart: "2007年2月15日",
-          note: "アニメ『NARUTO -ナルト- 疾風伝』の第16代オープニングテーマ。KANA-BOONの代表曲です。",
+          animeStart: "2014年10月2日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第16代オープニングテーマ。KANA-BOONの代表曲です。初使用は疾風伝第380話（2014年10月2日放送）です。",
           choices: ["シルエット", "ないものねだり", "フルドライブ", "スターマーカー"]
         },
         {
@@ -907,8 +907,8 @@
           artist: "BLUE ENCOUNT",
           release: "2019年11月20日",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第4期のオープニングテーマ。BLUE ENCOUNTの楽曲です。",
+          animeStart: "2019年10月12日",
+          note: "アニメ『僕のヒーローアカデミア』第4期のオープニングテーマ。BLUE ENCOUNTの楽曲です。初使用は第4期第1話（通算第64話・2019年10月12日放送）です。",
           choices: ["ポラリス", "もっと光を", "DAY×DAY", "Survivor"]
         },
         {
@@ -951,8 +951,8 @@
           artist: "ギヴン",
           release: "2019年9月",
           anime: "ギヴン",
-          animeStart: "2019年7月11日",
-          note: "アニメ『ギヴン』のオープニングテーマ。作中のバンド「ギヴン」が歌う楽曲です。",
+          animeStart: "2019年9月5日",
+          note: "アニメ『ギヴン』の劇中歌。第9話のライブシーンで、作中のバンド「ギヴン」が披露した楽曲です。初使用は第9話（2019年9月5日放送）です。",
           choices: ["冬のはなし", "夜が明ける", "まるつけ", "へたくそ"]
         },
         {
@@ -973,8 +973,8 @@
           artist: "ビッケブランカ",
           release: "2018年4月",
           anime: "ブラッククローバー",
-          animeStart: "2017年10月3日",
-          note: "アニメ『ブラッククローバー』の第3代オープニングテーマ。ビッケブランカの楽曲です。",
+          animeStart: "2018年4月17日",
+          note: "アニメ『ブラッククローバー』の第3代オープニングテーマ。ビッケブランカの楽曲です。初使用は第28話（2018年4月17日放送）です。",
           choices: ["Black Rover", "Ca Va?", "まっしろ", "ウララ"]
         },
         {
@@ -984,8 +984,8 @@
           artist: "Coda",
           release: "2013年1月30日",
           anime: "ジョジョの奇妙な冒険",
-          animeStart: "2012年10月5日",
-          note: "アニメ『ジョジョの奇妙な冒険』第2部（戦闘潮流）のオープニングテーマ。Codaの楽曲です。",
+          animeStart: "2012年12月14日",
+          note: "アニメ『ジョジョの奇妙な冒険』第2部（戦闘潮流）のオープニングテーマ。Codaの楽曲です。初使用は第11話（2012年12月14日放送）です。",
           choices: ["BLOODY STREAM", "STAND PROUD", "Crazy Noisy Bizarre Town", "chase"]
         },
         {
@@ -1006,8 +1006,8 @@
           artist: "GALNERYUS",
           release: "2012年7月",
           anime: "HUNTER×HUNTER（2011年版）",
-          animeStart: "2011年10月2日",
-          note: "アニメ『HUNTER×HUNTER（2011年版）』のエンディングテーマ。GALNERYUSの楽曲です。",
+          animeStart: "2012年4月8日",
+          note: "アニメ『HUNTER×HUNTER（2011年版）』のエンディングテーマ。GALNERYUSの楽曲です。初使用は第27話（2012年4月8日放送）です。",
           choices: ["HUNTING FOR YOUR DREAM", "REASON", "ALSACE", "DESTINATION"]
         },
         {
@@ -1017,8 +1017,8 @@
           artist: "鷺巣詩郎",
           release: "2022年12月14日",
           anime: "BLEACH",
-          animeStart: "2004年10月5日",
-          note: "アニメ『BLEACH』を象徴する挿入歌「Number One」の2022年バージョン。作曲は鷺巣詩郎です。",
+          animeStart: "2022年10月10日",
+          note: "アニメ『BLEACH 千年血戦篇』第1話の挿入歌として使われた、「Number One」の2022年バージョン。作曲は鷺巣詩郎です。初使用は千年血戦篇第1話（2022年10月10日放送）です。",
           choices: ["Number One - Bankai", "千の夜をこえて", "一輪の花", "D-tecnoLife"]
         },
         {
@@ -1039,8 +1039,8 @@
           artist: "MAN WITH A MISSION",
           release: "2021年6月",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第5期後半のオープニングテーマ。MAN WITH A MISSIONの楽曲です。",
+          animeStart: "2021年6月26日",
+          note: "アニメ『僕のヒーローアカデミア』第5期後半のオープニングテーマ。MAN WITH A MISSIONの楽曲です。初使用は第5期第2クール初回（通算第102話・2021年6月26日放送）です。",
           choices: ["Merry-Go-Round", "My Hero", "Dead End in Tokyo", "Winding Road"]
         },
         {
@@ -1061,8 +1061,8 @@
           artist: "YOASOBI",
           release: "2021年1月",
           anime: "BEASTARS",
-          animeStart: "2019年10月8日",
-          note: "アニメ『BEASTARS』第2期のオープニングテーマ。YOASOBIの楽曲です。",
+          animeStart: "2021年1月6日",
+          note: "アニメ『BEASTARS』第2期のオープニングテーマ。YOASOBIの楽曲です。初使用は第2期第1話（2021年1月6日放送）です。",
           choices: ["怪物", "夜に駆ける", "祝福", "群青"]
         },
         {
@@ -1072,8 +1072,8 @@
           artist: "Aimer",
           release: "2021年12月6日",
           anime: "鬼滅の刃",
-          animeStart: "2019年4月6日",
-          note: "アニメ『鬼滅の刃 遊郭編』のオープニングテーマ。Aimerの楽曲です。",
+          animeStart: "2021年12月5日",
+          note: "アニメ『鬼滅の刃 遊郭編』のオープニングテーマ。Aimerの楽曲です。初使用は『遊郭編』第1話（2021年12月5日放送）です。",
           choices: ["残響散歌", "星屑ビーナス", "カタオモイ", "六等星の夜"]
         },
         {
@@ -1138,8 +1138,8 @@
           artist: "ずっと真夜中でいいのに。",
           release: "2022年10月",
           anime: "チェンソーマン",
-          animeStart: "2022年10月11日",
-          note: "アニメ『チェンソーマン』第2話のエンディングテーマ。ずっと真夜中でいいのに。の楽曲です。",
+          animeStart: "2022年10月18日",
+          note: "アニメ『チェンソーマン』第2話のエンディングテーマ。ずっと真夜中でいいのに。の楽曲です。初使用は第2話（2022年10月18日放送）です。",
           choices: ["残機", "秒針を噛む", "あいつら全員同窓会", "お勉強しといてよ"]
         },
         {
@@ -1149,8 +1149,8 @@
           artist: "女王蜂",
           release: "2022年10月",
           anime: "チェンソーマン",
-          animeStart: "2022年10月11日",
-          note: "アニメ『チェンソーマン』第3話のエンディングテーマ。女王蜂の楽曲です。",
+          animeStart: "2022年10月25日",
+          note: "アニメ『チェンソーマン』第3話のエンディングテーマ。女王蜂の楽曲です。初使用は第3話（2022年10月25日放送）です。",
           choices: ["バイオレンス", "火炎", "HALF", "メフィスト"]
         },
         {
@@ -1160,8 +1160,8 @@
           artist: "Eve",
           release: "2022年12月",
           anime: "チェンソーマン",
-          animeStart: "2022年10月11日",
-          note: "アニメ『チェンソーマン』最終話のエンディングテーマ。Eveの楽曲です。",
+          animeStart: "2022年12月27日",
+          note: "アニメ『チェンソーマン』最終話のエンディングテーマ。Eveの楽曲です。初使用は最終話（第12話・2022年12月27日放送）です。",
           choices: ["ファイトソング", "ドラマツルギー", "お気に召すまま", "心海"]
         },
         {
@@ -1171,8 +1171,8 @@
           artist: "PEOPLE 1",
           release: "2022年11月",
           anime: "チェンソーマン",
-          animeStart: "2022年10月11日",
-          note: "アニメ『チェンソーマン』第4話のエンディングテーマ。PEOPLE 1の楽曲です。",
+          animeStart: "2022年11月1日",
+          note: "アニメ『チェンソーマン』第4話のエンディングテーマ。PEOPLE 1の楽曲です。初使用は第4話（2022年11月1日放送）です。",
           choices: ["DOGLAND", "常夜燈", "スラップスティック・ガール", "高円寺"]
         },
         {
@@ -1193,8 +1193,8 @@
           artist: "SUPER BEAVER",
           release: "2022年11月",
           anime: "僕のヒーローアカデミア",
-          animeStart: "2016年4月3日",
-          note: "アニメ『僕のヒーローアカデミア』第6期後半のオープニングテーマ。SUPER BEAVERの楽曲です。",
+          animeStart: "2022年10月1日",
+          note: "アニメ『僕のヒーローアカデミア』第6期前半のオープニングテーマ（第114話〜第126話）。SUPER BEAVERの楽曲です。初使用は第6期第1話（2022年10月1日放送）です。",
           choices: ["ひたむき", "名前を呼ぶよ", "突破口", "美しい日"]
         },
         {
@@ -1215,8 +1215,8 @@
           artist: "King Gnu",
           release: "2023年9月1日",
           anime: "呪術廻戦（第2期）",
-          animeStart: "2023年7月6日",
-          note: "アニメ『呪術廻戦』第2期「渋谷事変」のオープニングテーマ。King Gnuの楽曲です。",
+          animeStart: "2023年8月31日",
+          note: "アニメ『呪術廻戦』第2期「渋谷事変」のオープニングテーマ。King Gnuの楽曲です。初使用は「渋谷事変」初回（通算第30話・2023年8月31日放送）です。",
           choices: ["SPECIALZ", "白日", "三文小説", "逆夢"]
         },
         {
@@ -1237,8 +1237,8 @@
           artist: "MAN WITH A MISSION×milet",
           release: "2023年4月10日",
           anime: "鬼滅の刃",
-          animeStart: "2019年4月6日",
-          note: "アニメ『鬼滅の刃 刀鍛冶の里編』のオープニングテーマ。MAN WITH A MISSIONとmiletのコラボ曲です。",
+          animeStart: "2023年4月9日",
+          note: "アニメ『鬼滅の刃 刀鍛冶の里編』のオープニングテーマ。MAN WITH A MISSIONとmiletのコラボ曲です。初使用は『刀鍛冶の里編』第1話（2023年4月9日放送）です。",
           choices: ["絆ノ奇跡", "コイコガレ", "database", "Raise your flag"]
         },
         {
@@ -1248,8 +1248,8 @@
           artist: "yama",
           release: "2023年5月",
           anime: "機動戦士ガンダム 水星の魔女",
-          animeStart: "2022年10月2日",
-          note: "アニメ『機動戦士ガンダム 水星の魔女』Season2のエンディングテーマ。yamaの楽曲です。",
+          animeStart: "2023年4月9日",
+          note: "アニメ『機動戦士ガンダム 水星の魔女』Season2のエンディングテーマ。yamaの楽曲です。初使用はSeason2第1話（通算第13話・2023年4月9日放送）です。",
           choices: ["slash", "春を告げる", "色彩", "麻痺"]
         },
         {
@@ -1281,8 +1281,8 @@
           artist: "Creepy Nuts",
           release: "2024年1月7日",
           anime: "マッシュル-MASHLE-",
-          animeStart: "2023年4月7日",
-          note: "アニメ『マッシュル-MASHLE-』第2期のオープニングテーマ。Creepy Nutsの大ヒット曲です。",
+          animeStart: "2024年1月6日",
+          note: "アニメ『マッシュル-MASHLE-』第2期のオープニングテーマ。Creepy Nutsの大ヒット曲です。初使用は第2期第1話（2024年1月6日放送）です。",
           choices: ["Bling-Bang-Bang-Born", "オトノケ", "二度寝", "かつて天才だった俺たちへ"]
         },
         {
@@ -1303,8 +1303,8 @@
           artist: "ヨルシカ",
           release: "2024年1月5日",
           anime: "葬送のフリーレン",
-          animeStart: "2023年9月29日",
-          note: "アニメ『葬送のフリーレン』の第2クールオープニングテーマ。ヨルシカの楽曲です。",
+          animeStart: "2024年1月5日",
+          note: "アニメ『葬送のフリーレン』の第2クールオープニングテーマ。ヨルシカの楽曲です。初使用は第17話（2024年1月5日放送）です。",
           choices: ["晴る", "春泥棒", "ただ君に晴れ", "だから僕は音楽を辞めた"]
         },
         {
@@ -1314,8 +1314,8 @@
           artist: "MY FIRST STORY×HYDE",
           release: "2024年5月13日",
           anime: "鬼滅の刃",
-          animeStart: "2019年4月6日",
-          note: "アニメ『鬼滅の刃 柱稽古編』のオープニングテーマ。MY FIRST STORYとHYDEのコラボ曲です。",
+          animeStart: "2024年5月12日",
+          note: "アニメ『鬼滅の刃 柱稽古編』のオープニングテーマ。MY FIRST STORYとHYDEのコラボ曲です。初使用は『柱稽古編』第1話（2024年5月12日放送）です。",
           choices: ["夢幻", "不可逆リプレイス", "ALONE", "Missing You"]
         },
         {
@@ -1358,8 +1358,8 @@
           artist: "幾田りら",
           release: "2025年1月10日",
           anime: "薬屋のひとりごと",
-          animeStart: "2023年10月21日",
-          note: "アニメ『薬屋のひとりごと』第2期のオープニングテーマ。幾田りらの楽曲です。",
+          animeStart: "2025年1月10日",
+          note: "アニメ『薬屋のひとりごと』第2期のオープニングテーマ。幾田りらの楽曲です。初使用は第2期第1話（2025年1月10日放送）です。",
           choices: ["百花繚乱", "レンズ", "スパークル", "Answer"]
         },
         {
@@ -1369,8 +1369,8 @@
           artist: "アイナ・ジ・エンド",
           release: "2025年7月2日",
           anime: "ダンダダン",
-          animeStart: "2024年10月3日",
-          note: "アニメ『ダンダダン』第2期のオープニングテーマ。アイナ・ジ・エンドの楽曲です。",
+          animeStart: "2025年7月3日",
+          note: "アニメ『ダンダダン』第2期のオープニングテーマ。アイナ・ジ・エンドの楽曲です。初使用は第2期第1話（2025年7月3日放送）です。",
           choices: ["革命道中", "アイコトバ", "金木犀", "ZOKINGDOG"]
         },
         {
@@ -1381,7 +1381,7 @@
           release: "2025年1月12日",
           anime: "SAKAMOTO DAYS",
           animeStart: "2025年1月11日",
-          note: "アニメ『SAKAMOTO DAYS』のエンディングテーマ。Vaundyの楽曲です。",
+          note: "アニメ『SAKAMOTO DAYS』のオープニングテーマ。Vaundyの楽曲です。",
           choices: ["走れSAKAMOTO", "恋風邪にのせて", "不可幸力", "裸の勇者"]
         },
         {
@@ -1402,8 +1402,8 @@
           artist: "LiSA",
           release: "2025年1月",
           anime: "俺だけレベルアップな件",
-          animeStart: "2024年1月6日",
-          note: "アニメ『俺だけレベルアップな件 Season 2』のオープニングテーマ。LiSAの楽曲です。",
+          animeStart: "2025年1月4日",
+          note: "アニメ『俺だけレベルアップな件 Season 2』のオープニングテーマ。LiSAの楽曲です。初使用はSeason 2第1話（2025年1月4日放送）です。",
           choices: ["ReawakeR", "紅蓮華", "炎", "一斉ノ喝采"]
         },
         {
@@ -1413,8 +1413,8 @@
           artist: "LiSA",
           release: "2024年10月",
           anime: "シャングリラ・フロンティア",
-          animeStart: "2023年10月1日",
-          note: "アニメ『シャングリラ・フロンティア』第2期のオープニングテーマ。LiSAの楽曲です。",
+          animeStart: "2024年10月13日",
+          note: "アニメ『シャングリラ・フロンティア』第2期のオープニングテーマ。LiSAの楽曲です。初使用は第2期第1話（通算第26話・2024年10月13日放送）です。",
           choices: ["QUEEN", "ADAMAS", "明け星", "oath sign"]
         },
         {
