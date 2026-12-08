@@ -222,6 +222,11 @@
       .verdict.ng { color: var(--red); }
       .answer-title { font-size: 1.45rem; font-weight: 900; margin: 2px 0 0; line-height: 1.35; }
       .answer-artist { color: var(--ink-2); margin: 0 0 8px; font-weight: 700; }
+      .answer-meta { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .answer-meta > div { display: flex; gap: 10px; padding: 8px 12px; font-size: .9rem; }
+      .answer-meta > div + div { border-top: 1px solid var(--line); }
+      .answer-meta dt { flex: none; width: 7.5em; color: var(--ink-2); font-weight: 700; }
+      .answer-meta dd { margin: 0; font-weight: 700; }
       .answer-note { color: var(--ink-2); font-size: .92rem; margin: 0 0 14px; }
       .reveal iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
       .next-btn {
@@ -260,7 +265,7 @@
       <!-- スタート -->
       <section id="screen-start">
         <h1 class="lead">聴いて、<em>当てる。</em><br />イントロクイズ</h1>
-        <p class="sub">曲名もアーティストもジャケットも伏せたまま、Spotifyの無料プレビューだけを流します。聴こえた曲がどれか、4つの選択肢から選んでください。今回は1972年から2023年まで、時代を超えたアニソン全10問です。</p>
+        <p class="sub">曲名もアーティストもジャケットも伏せたまま、Spotifyの無料プレビューだけを流します。聴こえた曲がどれか、4つの選択肢から選んでください。問題バンクには1972年から2025年まで、時代を超えたアニソン100曲を用意しました。1回のゲームでは、その中からランダムで10問を出題します。</p>
 
         <div class="card">
           <h2>遊び方</h2>
@@ -268,6 +273,7 @@
             <li><strong>▶ を押す</strong>と、選んだ秒数だけ曲が流れます（もう一度押すと止まります）</li>
             <li>足りなければ<strong>「もう5秒聴く」</strong>や<strong>「もう一度」</strong>も使えます</li>
             <li><strong>4択</strong>から曲名を選ぶと、その場で正解が分かります</li>
+            <li>正解発表では、曲名と一緒に<strong>リリース日・タイアップアニメ・放送開始日</strong>も分かります</li>
             <li>正解発表のあとは、答えの曲をSpotifyプレーヤーでそのまま聴けます</li>
           </ol>
           <p class="note"><strong>試作版の注意：</strong>無料プレビューはSpotify側が選んだ<strong>30秒</strong>で、曲の途中（サビ前後）から始まることが多く、必ずしも「イントロ」ではありません。また、Spotifyにログインしている環境では再生範囲が変わる場合があります。この試作では、その30秒の先頭から設定秒数だけを流して遊びます。</p>
@@ -282,7 +288,7 @@
             <button type="button" data-sec="30" aria-pressed="false">30秒<small>プレビュー全長</small></button>
           </div>
           <button type="button" class="cta" id="start-btn">クイズをはじめる</button>
-          <p class="meta-line">出題：アニソン 10曲（1972〜2023年） ・ 1問100点 ／ 合計1000点</p>
+          <p class="meta-line">出題：アニソン100曲のバンクからランダム10問 ・ 1問100点 ／ 合計1000点</p>
         </div>
       </section>
 
@@ -318,6 +324,11 @@
             <p class="verdict" id="verdict"></p>
             <p class="answer-title" id="answer-title"></p>
             <p class="answer-artist" id="answer-artist"></p>
+            <dl class="answer-meta">
+              <div><dt>リリース日</dt><dd id="answer-release"></dd></div>
+              <div><dt>タイアップ</dt><dd id="answer-anime"></dd></div>
+              <div><dt>アニメ放送開始日</dt><dd id="answer-anime-start"></dd></div>
+            </dl>
             <p class="answer-note" id="answer-note"></p>
             <div id="reveal-player"></div>
             <button type="button" class="next-btn" id="next-btn">次の問題へ</button>
@@ -345,15 +356,19 @@
     <script>
       "use strict";
 
-      /* 出題データ：trackId は Spotify の曲ID。preview は Spotify 公式の30秒プレビューMP3
-         （埋め込みプレーヤーの公開ページから取得）。choices は同アーティストの曲で統一 */
+      /* 問題バンク：1曲ごとに 曲名 title／アーティスト artist／リリース日 release／
+         タイアップアニメ anime／アニメ放送開始日 animeStart／SpotifyトラックID trackId／
+         プレビューURL preview を持つ。ゲームではここからランダムに10問出題する。
+         曲を増やすときは、この配列に1曲分を追加するだけでよい */
       var QUESTIONS = [
         {
           trackId: "7FAGiXXkRtLJepkotsiO2x",
           preview: "https://p.scdn.co/mp3-preview/71af054d88182491ed4cec5d669371bb62ffe513",
           title: "マジンガーZ",
           artist: "水木一郎",
-          year: "1972年",
+          release: "1972年",
+          anime: "マジンガーZ",
+          animeStart: "1972年12月3日",
           note: "アニメ『マジンガーZ』のオープニングテーマ。「アニキ」の愛称で知られる水木一郎の代表曲です。",
           choices: ["マジンガーZ", "おれはグレートマジンガー", "コン・バトラーVのテーマ", "バビル2世"]
         },
@@ -362,7 +377,9 @@
           preview: "https://p.scdn.co/mp3-preview/98deaa72e73704c813e29ca277426207e358278a",
           title: "CHA-LA HEAD-CHA-LA",
           artist: "影山ヒロノブ",
-          year: "1989年",
+          release: "1989年5月",
+          anime: "ドラゴンボールZ",
+          animeStart: "1989年4月26日",
           note: "アニメ『ドラゴンボールZ』の初代オープニングテーマ。影山ヒロノブの代表曲です（音源は2005年バージョン）。",
           choices: ["CHA-LA HEAD-CHA-LA", "WE GOTTA POWER", "僕達は天使だった", "聖闘士神話 〜ソルジャー・ドリーム〜"]
         },
@@ -371,7 +388,9 @@
           preview: "https://p.scdn.co/mp3-preview/0ea9c5e9c3802364ad6298da331b982e428e2a8c",
           title: "残酷な天使のテーゼ",
           artist: "高橋洋子",
-          year: "1995年",
+          release: "1995年10月25日",
+          anime: "新世紀エヴァンゲリオン",
+          animeStart: "1995年10月4日",
           note: "アニメ『新世紀エヴァンゲリオン』のオープニングテーマ。高橋洋子の代表曲です。",
           choices: ["残酷な天使のテーゼ", "魂のルフラン", "FLY ME TO THE MOON", "心よ原始に戻れ"]
         },
@@ -380,7 +399,9 @@
           preview: "https://p.scdn.co/mp3-preview/b7d345e9fde7f7671a5f83979e1b32f9fd23e292",
           title: "ウィーアー!",
           artist: "きただにひろし",
-          year: "1999年",
+          release: "1999年11月",
+          anime: "ONE PIECE",
+          animeStart: "1999年10月20日",
           note: "アニメ『ONE PIECE』の初代オープニングテーマ。きただにひろしの代表曲です。",
           choices: ["ウィーアー!", "ウィーゴー!", "ウィーキャン!", "あーーっす！"]
         },
@@ -389,7 +410,9 @@
           preview: "https://p.scdn.co/mp3-preview/47f841902f2284afc0e387492bbe35a3469a75d6",
           title: "コネクト",
           artist: "ClariS",
-          year: "2011年",
+          release: "2011年2月",
+          anime: "魔法少女まどか☆マギカ",
+          animeStart: "2011年1月6日",
           note: "アニメ『魔法少女まどか☆マギカ』のオープニングテーマ。ClariSの代表曲です。",
           choices: ["コネクト", "irony", "ルミナス", "カラフル"]
         },
@@ -398,7 +421,9 @@
           preview: "https://p.scdn.co/mp3-preview/d32886e7be0adc7749dcfc834dc778ae86d1dca9",
           title: "前前前世",
           artist: "RADWIMPS",
-          year: "2016年",
+          release: "2016年8月",
+          anime: "君の名は。",
+          animeStart: "2016年8月26日公開",
           note: "映画『君の名は。』の主題歌。RADWIMPSが映画の音楽を丸ごと手がけました（音源は movie ver.）。",
           choices: ["前前前世", "なんでもないや", "スパークル", "夢灯籠"]
         },
@@ -407,7 +432,9 @@
           preview: "https://p.scdn.co/mp3-preview/369cf403cc093daa8e332af6a5563f1441fd5387",
           title: "紅蓮華",
           artist: "LiSA",
-          year: "2019年",
+          release: "2019年7月",
+          anime: "鬼滅の刃",
+          animeStart: "2019年4月6日",
           note: "アニメ『鬼滅の刃』のオープニングテーマ。LiSAの代表曲です。",
           choices: ["紅蓮華", "炎", "crossing field", "oath sign"]
         },
@@ -416,7 +443,9 @@
           preview: "https://p.scdn.co/mp3-preview/f8d3e24ffde4ff834976fd45a1f25970b3078cf4",
           title: "廻廻奇譚",
           artist: "Eve",
-          year: "2020年",
+          release: "2020年10月",
+          anime: "呪術廻戦",
+          animeStart: "2020年10月2日",
           note: "アニメ『呪術廻戦』第1クールのオープニングテーマ。Eveの代表曲です。",
           choices: ["廻廻奇譚", "ドラマツルギー", "お気に召すまま", "心海"]
         },
@@ -425,7 +454,9 @@
           preview: "https://p.scdn.co/mp3-preview/296247f664faff17e818f6333a021371f06b9f38",
           title: "新時代",
           artist: "Ado",
-          year: "2022年",
+          release: "2022年6月",
+          anime: "ONE PIECE FILM RED",
+          animeStart: "2022年8月6日公開",
           note: "映画『ONE PIECE FILM RED』の主題歌。Adoが作中の歌姫ウタの歌唱を担当しました。",
           choices: ["新時代", "私は最強", "逆光", "ウタカタララバイ"]
         },
@@ -434,9 +465,1001 @@
           preview: "https://p.scdn.co/mp3-preview/f784b0420a1c76265f69912f43fd454164141e6e",
           title: "アイドル",
           artist: "YOASOBI",
-          year: "2023年",
+          release: "2023年4月",
+          anime: "【推しの子】",
+          animeStart: "2023年4月12日",
           note: "アニメ『【推しの子】』のオープニングテーマ。YOASOBIの大ヒット曲です。",
           choices: ["アイドル", "祝福", "怪物", "勇者"]
+        },
+        {
+          trackId: "5dMVq6CZzXUutcaE89fS9P",
+          preview: "https://p.scdn.co/mp3-preview/12dd0648b9c51b918cfa57843e59b15986d208c0",
+          title: "やつらの足音のバラード",
+          artist: "ちのはじめ",
+          release: "1974年",
+          anime: "はじめ人間ギャートルズ",
+          animeStart: "1974年10月5日",
+          note: "アニメ『はじめ人間ギャートルズ』のエンディングテーマ。作曲はかまやつひろし、歌はちのはじめです。",
+          choices: ["やつらの足音のバラード", "キャンディ キャンディ", "ひみつのアッコちゃん", "魔女っ子メグちゃん"]
+        },
+        {
+          trackId: "6rfiZvgzmHoohZs5OCo3D7",
+          preview: "https://p.scdn.co/mp3-preview/fce94ad2f65ed275f5aada68ec50cf9ad0ff055e",
+          title: "愛・おぼえていますか",
+          artist: "飯島真理",
+          release: "1984年6月",
+          anime: "超時空要塞マクロス 愛・おぼえていますか",
+          animeStart: "1984年7月21日公開",
+          note: "映画『超時空要塞マクロス 愛・おぼえていますか』の主題歌。リン・ミンメイ役の飯島真理が歌いました。",
+          choices: ["愛・おぼえていますか", "私の彼はパイロット", "天使の絵の具", "小白竜"]
+        },
+        {
+          trackId: "17ODToylPQdx4aJKIpPjo4",
+          preview: "https://p.scdn.co/mp3-preview/813a15669c948b1e1856630799811dad4d209936",
+          title: "世界中の羊数えさせないで",
+          artist: "尾崎亜美",
+          release: "1988年",
+          anime: "陽あたり良好！",
+          animeStart: "1987年3月",
+          note: "アニメ『陽あたり良好！』の後期エンディングテーマ。尾崎亜美の穏やかな歌声が印象的な1曲です。",
+          choices: ["世界中の羊数えさせないで", "オリビアを聴きながら", "マイ・ピュア・レディ", "初恋の通り雨"]
+        },
+        {
+          trackId: "42qNWdLKCI41S4uzfamhFM",
+          preview: "https://p.scdn.co/mp3-preview/6ba327351d5201323195c91d26a25a71ef9a0b63",
+          title: "Duvet",
+          artist: "bôa",
+          release: "1998年",
+          anime: "serial experiments lain",
+          animeStart: "1998年7月6日",
+          note: "アニメ『serial experiments lain』のオープニングテーマ。イギリスのバンド、bôaの楽曲です。",
+          choices: ["Duvet", "Twilight", "Deep", "Elephant"]
+        },
+        {
+          trackId: "4pPnHbZ5jUVdr7SaDi7mPc",
+          preview: "https://p.scdn.co/mp3-preview/74e8fc8da382d999b34fa3ed09413d16eb4c9b64",
+          title: "またあえる日まで",
+          artist: "ゆず",
+          release: "2002年",
+          anime: "ドラえもん",
+          animeStart: "1979年4月2日",
+          note: "アニメ『ドラえもん』のエンディングテーマとして使われた、ゆずの楽曲です。",
+          choices: ["またあえる日まで", "夏色", "栄光の架橋", "雨のち晴レルヤ"]
+        },
+        {
+          trackId: "2hpxwJgSSlMU5xUyAa1ZEm",
+          preview: "https://p.scdn.co/mp3-preview/7bfa536f299a4485e4413d0a37e9ceb4c81dc4b6",
+          title: "タンポポの詩",
+          artist: "THE ALFEE",
+          release: "2003年",
+          anime: "ドラえもん",
+          animeStart: "1979年4月2日",
+          note: "アニメ『ドラえもん』のエンディングテーマ。THE ALFEEの3人のコーラスが響く1曲です。",
+          choices: ["タンポポの詩", "メリーアン", "星空のディスタンス", "木枯しに抱かれて"]
+        },
+        {
+          trackId: "052C0m9kD30nZqcPWPPRqm",
+          preview: "https://p.scdn.co/mp3-preview/67575e6b4344aff6ceed41d114b23b1f51c8befa",
+          title: "遥か彼方",
+          artist: "ASIAN KUNG-FU GENERATION",
+          release: "2003年",
+          anime: "NARUTO -ナルト-",
+          animeStart: "2002年10月3日",
+          note: "アニメ『NARUTO -ナルト-』の第2代オープニングテーマ。ASIAN KUNG-FU GENERATIONの初期の代表曲です。",
+          choices: ["遥か彼方", "リライト", "アフターダーク", "転がる岩、君に朝が降る"]
+        },
+        {
+          trackId: "0GSs0GV34KX7KCpLw9tWjk",
+          preview: "https://p.scdn.co/mp3-preview/2616986f46a4e54c3ee15508a97ee5ae7c026b79",
+          title: "GO!!!",
+          artist: "FLOW",
+          release: "2004年4月",
+          anime: "NARUTO -ナルト-",
+          animeStart: "2002年10月3日",
+          note: "アニメ『NARUTO -ナルト-』の第4代オープニングテーマ。FLOWの代表曲のひとつです。",
+          choices: ["GO!!!", "Sign", "COLORS", "DAYS"]
+        },
+        {
+          trackId: "0ggHt5jwwtMsWME2PDB6a0",
+          preview: "https://p.scdn.co/mp3-preview/12f4fe208575fc63dada8e2f283a80df175be62d",
+          title: "COLORS",
+          artist: "FLOW",
+          release: "2006年11月",
+          anime: "コードギアス 反逆のルルーシュ",
+          animeStart: "2006年10月5日",
+          note: "アニメ『コードギアス 反逆のルルーシュ』の初代オープニングテーマ。FLOWの楽曲です。",
+          choices: ["COLORS", "GO!!!", "Sign", "Re:member"]
+        },
+        {
+          trackId: "1g0SlTCGN9j3OicWHfSKEn",
+          preview: "https://p.scdn.co/mp3-preview/2ca88143f71ab98be0bbe9743d421751b20d3fd8",
+          title: "the WORLD",
+          artist: "NIGHTMARE",
+          release: "2006年10月",
+          anime: "DEATH NOTE",
+          animeStart: "2006年10月3日",
+          note: "アニメ『DEATH NOTE』の初代オープニングテーマ。NIGHTMAREの代表曲です。",
+          choices: ["the WORLD", "Alumina", "Raison d'être", "Livid"]
+        },
+        {
+          trackId: "6LgJvl0Xdtc73RJ1mmpotq",
+          preview: "https://p.scdn.co/mp3-preview/07d9353359ee8973b28d81788f2f4f2657b178af",
+          title: "Paranoid Android",
+          artist: "Radiohead",
+          release: "1997年5月",
+          anime: "Ergo Proxy",
+          animeStart: "2006年2月25日",
+          note: "アニメ『Ergo Proxy』のエンディングテーマ。Radioheadの名曲が起用されました。",
+          choices: ["Paranoid Android", "Creep", "Karma Police", "No Surprises"]
+        },
+        {
+          trackId: "7EUSByOz1UUx78lLDxfxRQ",
+          preview: "https://p.scdn.co/mp3-preview/b98da6954f42946ee7878455e43918c36362aac8",
+          title: "again",
+          artist: "YUI",
+          release: "2009年6月3日",
+          anime: "鋼の錬金術師 FULLMETAL ALCHEMIST",
+          animeStart: "2009年4月5日",
+          note: "アニメ『鋼の錬金術師 FULLMETAL ALCHEMIST』の初代オープニングテーマ。YUIの楽曲です。",
+          choices: ["again", "Rolling star", "LIFE", "CHE.R.RY"]
+        },
+        {
+          trackId: "2XpV9sHBexcNrz0Gyf3l18",
+          preview: "https://p.scdn.co/mp3-preview/5f600840d23f40b9581ba0fefdedc607d5436ef4",
+          title: "ブルーバード",
+          artist: "いきものがかり",
+          release: "2008年7月",
+          anime: "NARUTO -ナルト- 疾風伝",
+          animeStart: "2007年2月15日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第3代オープニングテーマ。いきものがかりの代表曲です。",
+          choices: ["ブルーバード", "ホタルノヒカリ", "ありがとう", "風が吹いている"]
+        },
+        {
+          trackId: "7HAkrW8JUYoVR9dXwb6Uku",
+          preview: "https://p.scdn.co/mp3-preview/f5db0ce2a84e933cfd15266f452282093399789e",
+          title: "ホタルノヒカリ",
+          artist: "いきものがかり",
+          release: "2009年7月",
+          anime: "NARUTO -ナルト- 疾風伝",
+          animeStart: "2007年2月15日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』のエンディングテーマ。いきものがかりの楽曲です。",
+          choices: ["ホタルノヒカリ", "ブルーバード", "気まぐれロマンティック", "YELL"]
+        },
+        {
+          trackId: "3mScGCzxiXA9OaHdBeuk7O",
+          preview: "https://p.scdn.co/mp3-preview/b7f7aaea5125e2034f065b9a02dcd859a8a3d0aa",
+          title: "crossing field",
+          artist: "LiSA",
+          release: "2012年8月",
+          anime: "ソードアート・オンライン",
+          animeStart: "2012年7月7日",
+          note: "アニメ『ソードアート・オンライン』の初代オープニングテーマ。LiSAの代表曲です。",
+          choices: ["crossing field", "oath sign", "Rising Hope", "ADAMAS"]
+        },
+        {
+          trackId: "0F8psXXh2oxE5BGdkKaoIs",
+          preview: "https://p.scdn.co/mp3-preview/2a0b1a04a65847699a44a283fdefda034b738f0f",
+          title: "紅蓮の弓矢",
+          artist: "Linked Horizon",
+          release: "2013年7月10日",
+          anime: "進撃の巨人",
+          animeStart: "2013年4月6日",
+          note: "アニメ『進撃の巨人』第1期のオープニングテーマ。Linked Horizonの代表曲です。",
+          choices: ["紅蓮の弓矢", "心臓を捧げよ！", "自由の翼", "暁の鎮魂歌"]
+        },
+        {
+          trackId: "27iksNpaur1CcH0w8703by",
+          preview: "https://p.scdn.co/mp3-preview/c10e15d546876e42bf63401c878f9a409abeec4b",
+          title: "心臓を捧げよ！",
+          artist: "Linked Horizon",
+          release: "2017年5月",
+          anime: "進撃の巨人",
+          animeStart: "2013年4月6日",
+          note: "アニメ『進撃の巨人』Season 2のオープニングテーマ。Linked Horizonの楽曲です（音源はTVサイズ）。",
+          choices: ["心臓を捧げよ！", "紅蓮の弓矢", "自由の翼", "紅蓮の座標"]
+        },
+        {
+          trackId: "6zSXcvXQ8T74fXm72OpSOb",
+          preview: "https://p.scdn.co/mp3-preview/26c34d68a19f5d23fc77c048743ce40911be4f25",
+          title: "The Reluctant Heroes",
+          artist: "澤野弘之",
+          release: "2013年6月",
+          anime: "進撃の巨人",
+          animeStart: "2013年4月6日",
+          note: "アニメ『進撃の巨人』の挿入歌。澤野弘之のサウンドトラックを代表する1曲です。",
+          choices: ["The Reluctant Heroes", "aLIEz", "Call of Silence", "Vogel im Käfig"]
+        },
+        {
+          trackId: "5orAKrVdrk1kPtTa7zNvYL",
+          preview: "https://p.scdn.co/mp3-preview/63d4aacff92bb8f275ec03e92505b3d315d63327",
+          title: "unravel",
+          artist: "TK from 凛として時雨",
+          release: "2014年12月",
+          anime: "東京喰種トーキョーグール",
+          animeStart: "2014年7月3日",
+          note: "アニメ『東京喰種トーキョーグール』のオープニングテーマ。TK from 凛として時雨のソロ名義の代表曲です。",
+          choices: ["unravel", "katharsis", "first death", "Signal"]
+        },
+        {
+          trackId: "5s0AxcVJJD2YYPstMb61ro",
+          preview: "https://p.scdn.co/mp3-preview/b757d72787ef5f1b703eab5103a66688e5c05654",
+          title: "午夜の待ち合わせ",
+          artist: "Hello Sleepwalkers",
+          release: "2014年2月19日",
+          anime: "ノラガミ",
+          animeStart: "2014年1月5日",
+          note: "アニメ『ノラガミ』のオープニングテーマ。Hello Sleepwalkersの代表曲です。",
+          choices: ["午夜の待ち合わせ", "円盤飛来", "新世界", "猿は木から何処へ落ちる"]
+        },
+        {
+          trackId: "5sqkarfxe7UejHTlCtHCLS",
+          preview: "https://p.scdn.co/mp3-preview/75d26ad12784ab3d41a29ce1e8c71b4af3f30af2",
+          title: "Let Me Hear",
+          artist: "Fear, and Loathing in Las Vegas",
+          release: "2015年9月",
+          anime: "寄生獣 セイの格率",
+          animeStart: "2014年10月8日",
+          note: "アニメ『寄生獣 セイの格率』のオープニングテーマ。Fear, and Loathing in Las Vegasの楽曲です。",
+          choices: ["Let Me Hear", "Just Awake", "Chase the Light", "Virtue and Vice"]
+        },
+        {
+          trackId: "2NSTW0OgQoTG3wnshWErKM",
+          preview: "https://p.scdn.co/mp3-preview/fc1518ab6c1293a21cf1822c5bb4805f24487c8d",
+          title: "Seven Deadly Sins",
+          artist: "MAN WITH A MISSION",
+          release: "2015年2月",
+          anime: "七つの大罪",
+          animeStart: "2014年10月5日",
+          note: "アニメ『七つの大罪』の第2代オープニングテーマ。MAN WITH A MISSIONの楽曲です。",
+          choices: ["Seven Deadly Sins", "database", "Raise your flag", "FLY AGAIN"]
+        },
+        {
+          trackId: "38kcwx5znepLWCIBID0Bwm",
+          preview: "https://p.scdn.co/mp3-preview/20ee6c9abe604f92779b306d803d2cbf9d0e1637",
+          title: "狂乱 Hey Kids!!",
+          artist: "THE ORAL CIGARETTES",
+          release: "2015年11月",
+          anime: "ノラガミ ARAGOTO",
+          animeStart: "2015年10月2日",
+          note: "アニメ『ノラガミ ARAGOTO』のオープニングテーマ。THE ORAL CIGARETTESの代表曲です。",
+          choices: ["狂乱 Hey Kids!!", "起死回生STORY", "ブラックメモリー", "トナリアウ"]
+        },
+        {
+          trackId: "1y3Ml1b1c4v3ZdpbWLKD1F",
+          preview: "https://p.scdn.co/mp3-preview/685295c5a2e6bd1a86ffdb020a5bd1cf6d54c80f",
+          title: "FLY HIGH!!",
+          artist: "BURNOUT SYNDROMES",
+          release: "2016年3月",
+          anime: "ハイキュー!!",
+          animeStart: "2014年4月6日",
+          note: "アニメ『ハイキュー!! セカンドシーズン』の後期オープニングテーマ。BURNOUT SYNDROMESの楽曲です。",
+          choices: ["FLY HIGH!!", "PHOENIX", "Good Morning World!", "花一匁"]
+        },
+        {
+          trackId: "66lF1QWtLZXJofJ3x388RV",
+          preview: "https://p.scdn.co/mp3-preview/e3d5ad0c27212758128457051cb93b6848f7e350",
+          title: "バイバイ YESTERDAY",
+          artist: "3年E組うた担",
+          release: "2016年5月25日",
+          anime: "暗殺教室",
+          animeStart: "2015年1月9日",
+          note: "アニメ『暗殺教室』第2期のオープニングテーマ。作中の生徒役声優によるユニットが歌いました。",
+          choices: ["バイバイ YESTERDAY", "青春サツバツ論", "自力本願レボリューション", "旅立ちのうた"]
+        },
+        {
+          trackId: "3xQBvKxm8mdy9OBLiJDcwB",
+          preview: "https://p.scdn.co/mp3-preview/d538755ad9f1f52ae4178330f588e32abd1876f8",
+          title: "ブラッドサーキュレーター",
+          artist: "ASIAN KUNG-FU GENERATION",
+          release: "2016年",
+          anime: "NARUTO -ナルト- 疾風伝",
+          animeStart: "2007年2月15日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の後期オープニングテーマ。ASIAN KUNG-FU GENERATIONの楽曲です。",
+          choices: ["ブラッドサーキュレーター", "遥か彼方", "リライト", "ソラニン"]
+        },
+        {
+          trackId: "1hi0P1Y2he1p09xnUccuAN",
+          preview: "https://p.scdn.co/mp3-preview/0a1b7f28b94ddd12ff7ec7254378a0175d365514",
+          title: "Sign",
+          artist: "FLOW",
+          release: "2010年1月",
+          anime: "NARUTO -ナルト- 疾風伝",
+          animeStart: "2007年2月15日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第6代オープニングテーマ。FLOWの楽曲です。",
+          choices: ["Sign", "GO!!!", "COLORS", "WORLD END"]
+        },
+        {
+          trackId: "1tjOClAkdMxDfYPO0xvGbG",
+          preview: "https://p.scdn.co/mp3-preview/e7e0e050fdea62deca1aafadbdb1c7a21b8cdda9",
+          title: "THE DAY",
+          artist: "ポルノグラフィティ",
+          release: "2016年5月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』の初代オープニングテーマ。ポルノグラフィティの楽曲です。",
+          choices: ["THE DAY", "メリッサ", "アゲハ蝶", "サウダージ"]
+        },
+        {
+          trackId: "5d0vOwEXKjlcb0RWy0EIt6",
+          preview: "https://p.scdn.co/mp3-preview/ce08320140eb3a812d992de5103ad7d30ab8497d",
+          title: "ピースサイン",
+          artist: "米津玄師",
+          release: "2017年6月21日",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第2期のオープニングテーマ。米津玄師の楽曲です。",
+          choices: ["ピースサイン", "LOSER", "アイネクライネ", "馬と鹿"]
+        },
+        {
+          trackId: "1htJGL473Dub5QGKecXi9R",
+          preview: "https://p.scdn.co/mp3-preview/d754d014171c71037137e0debacd026b7e06a4bc",
+          title: "だってアタシのヒーロー。",
+          artist: "LiSA",
+          release: "2017年8月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第2期のエンディングテーマ。LiSAの楽曲です。",
+          choices: ["だってアタシのヒーロー。", "紅蓮華", "Catch the Moment", "Brave Freak Out"]
+        },
+        {
+          trackId: "6wZcefZGc6vrd3zLCQoOYe",
+          preview: "https://p.scdn.co/mp3-preview/1f2470dc8c9ff8fbe93a0feff336561a124af2f2",
+          title: "空に歌えば",
+          artist: "amazarashi",
+          release: "2017年9月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第2期後半のエンディングテーマ。amazarashiの楽曲です。",
+          choices: ["空に歌えば", "季節は次々死んでいく", "スピードと摩擦", "命にふさわしい"]
+        },
+        {
+          trackId: "13sxKGMd5RDQYavHyZ8Flw",
+          preview: "https://p.scdn.co/mp3-preview/ff24d62f2e90a909063d3125b0254bb6c7336d7a",
+          title: "Catch the Moment",
+          artist: "LiSA",
+          release: "2017年2月",
+          anime: "劇場版 ソードアート・オンライン -オーディナル・スケール-",
+          animeStart: "2017年2月18日公開",
+          note: "劇場版『ソードアート・オンライン -オーディナル・スケール-』の主題歌。LiSAの楽曲です。",
+          choices: ["Catch the Moment", "crossing field", "明け星", "白銀"]
+        },
+        {
+          trackId: "7pcTLUekZJQnzDOUDuExVJ",
+          preview: "https://p.scdn.co/mp3-preview/7c17e1224d7eb6a6c071db61e6e3841526e938ed",
+          title: "打上花火",
+          artist: "DAOKO×米津玄師",
+          release: "2017年8月16日",
+          anime: "打ち上げ花火、下から見るか？横から見るか？",
+          animeStart: "2017年8月18日公開",
+          note: "映画『打ち上げ花火、下から見るか？横から見るか？』の主題歌。DAOKOと米津玄師のコラボ曲です。",
+          choices: ["打上花火", "Lemon", "馬と鹿", "感電"]
+        },
+        {
+          trackId: "2qEIVphvwMEkE35CXxdWAT",
+          preview: "https://p.scdn.co/mp3-preview/19bf40a3931c6e69230578a3e5f4678dce93a579",
+          title: "Deal with the devil",
+          artist: "Tia",
+          release: "2017年8月23日",
+          anime: "賭ケグルイ",
+          animeStart: "2017年7月1日",
+          note: "アニメ『賭ケグルイ』のオープニングテーマ。Tiaの代表曲です。",
+          choices: ["Deal with the devil", "ニルギリ", "ハートアタック", "The Glory Days"]
+        },
+        {
+          trackId: "0ekGJQiqn1DzeZ3w5AsBoH",
+          preview: "https://p.scdn.co/mp3-preview/87c1cda9c03c290de9626b6d4abf66cbb746d597",
+          title: "KISS OF DEATH",
+          artist: "中島美嘉",
+          release: "2018年3月",
+          anime: "ダーリン・イン・ザ・フランキス",
+          animeStart: "2018年1月13日",
+          note: "アニメ『ダーリン・イン・ザ・フランキス』のエンディングテーマ。HYDEプロデュース、中島美嘉の楽曲です。",
+          choices: ["KISS OF DEATH", "FIND THE WAY", "雪の華", "GLAMOROUS SKY"]
+        },
+        {
+          trackId: "49u6NxoLP5S6kfTYLmUfkQ",
+          preview: "https://p.scdn.co/mp3-preview/b92e7bfd802222e519164bc42e083205c8aab96e",
+          title: "asphyxia",
+          artist: "Cö shu Nie",
+          release: "2018年6月",
+          anime: "東京喰種:re",
+          animeStart: "2018年4月3日",
+          note: "アニメ『東京喰種:re』のオープニングテーマ。Cö shu Nieの代表曲です。",
+          choices: ["asphyxia", "絶体絶命", "give it back", "Lamp"]
+        },
+        {
+          trackId: "7CFwSQV0rl9oGcvOfEDJCa",
+          preview: "https://p.scdn.co/mp3-preview/a0b553f7ab4092036ffa5e332a1b2090fc1b0138",
+          title: "ODD FUTURE",
+          artist: "UVERworld",
+          release: "2018年5月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第3期のオープニングテーマ。UVERworldの楽曲です。",
+          choices: ["ODD FUTURE", "D-tecnoLife", "CORE PRIDE", "激動"]
+        },
+        {
+          trackId: "21z1GxeHjfD3qkaF5CgCTO",
+          preview: "https://p.scdn.co/mp3-preview/06336c34ed01a09541821f1ffab227cb2e0d5bb2",
+          title: "シルエット",
+          artist: "KANA-BOON",
+          release: "2014年11月",
+          anime: "NARUTO -ナルト- 疾風伝",
+          animeStart: "2007年2月15日",
+          note: "アニメ『NARUTO -ナルト- 疾風伝』の第16代オープニングテーマ。KANA-BOONの代表曲です。",
+          choices: ["シルエット", "ないものねだり", "フルドライブ", "スターマーカー"]
+        },
+        {
+          trackId: "2iscENxaM7EI43TVSyNUjz",
+          preview: "https://p.scdn.co/mp3-preview/821d040894d62ea4f41ebd559913f9b2c42236d3",
+          title: "Touch off",
+          artist: "UVERworld",
+          release: "2019年2月",
+          anime: "約束のネバーランド",
+          animeStart: "2019年1月10日",
+          note: "アニメ『約束のネバーランド』のオープニングテーマ。UVERworldの楽曲です。",
+          choices: ["Touch off", "ODD FUTURE", "一滴の影響", "儚くも永久のカナシ"]
+        },
+        {
+          trackId: "1f6HC5dTviPmopQjYi4uVT",
+          preview: "https://p.scdn.co/mp3-preview/948f2532fd89629ace7bd7319c929235ba760198",
+          title: "ポラリス",
+          artist: "BLUE ENCOUNT",
+          release: "2019年11月20日",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第4期のオープニングテーマ。BLUE ENCOUNTの楽曲です。",
+          choices: ["ポラリス", "もっと光を", "DAY×DAY", "Survivor"]
+        },
+        {
+          trackId: "64yajM6CxtLghmgB53VeXT",
+          preview: "https://p.scdn.co/mp3-preview/0da8f5f4b78bed4c8c7df10784e5289c9673f741",
+          title: "インフェルノ",
+          artist: "Mrs. GREEN APPLE",
+          release: "2019年7月",
+          anime: "炎炎ノ消防隊",
+          animeStart: "2019年7月5日",
+          note: "アニメ『炎炎ノ消防隊』の初代オープニングテーマ。Mrs. GREEN APPLEの楽曲です。",
+          choices: ["インフェルノ", "青と夏", "点描の唄", "ダンスホール"]
+        },
+        {
+          trackId: "5p0T8499UG6lKHzXjLnckz",
+          preview: "https://p.scdn.co/mp3-preview/bf0cb2433f9abd74a8f8898d798373447554a69a",
+          title: "Good Morning World!",
+          artist: "BURNOUT SYNDROMES",
+          release: "2019年8月21日",
+          anime: "Dr.STONE",
+          animeStart: "2019年7月5日",
+          note: "アニメ『Dr.STONE』の初代オープニングテーマ。BURNOUT SYNDROMESの楽曲です。",
+          choices: ["Good Morning World!", "FLY HIGH!!", "PHOENIX", "ハコボウヤ"]
+        },
+        {
+          trackId: "4MTgIH5OZQHAbdBWgbKSAb",
+          preview: "https://p.scdn.co/mp3-preview/baca48eb7f7f174f60c4e3c9ce5cb70bb46101a5",
+          title: "MUKANJYO",
+          artist: "Survive Said The Prophet",
+          release: "2019年8月2日",
+          anime: "ヴィンランド・サガ",
+          animeStart: "2019年7月7日",
+          note: "アニメ『ヴィンランド・サガ』の初代オープニングテーマ。Survive Said The Prophetの楽曲です。",
+          choices: ["MUKANJYO", "found & lost", "RED", "Right and Left"]
+        },
+        {
+          trackId: "0bgujdpFkvd6vmQpqmT2pz",
+          preview: "https://p.scdn.co/mp3-preview/af340800a752f50270184b010e036e8d31a1cbd5",
+          title: "冬のはなし",
+          artist: "ギヴン",
+          release: "2019年9月",
+          anime: "ギヴン",
+          animeStart: "2019年7月11日",
+          note: "アニメ『ギヴン』のオープニングテーマ。作中のバンド「ギヴン」が歌う楽曲です。",
+          choices: ["冬のはなし", "夜が明ける", "まるつけ", "へたくそ"]
+        },
+        {
+          trackId: "1gUAX2ImxDsB3YDcyxMXlB",
+          preview: "https://p.scdn.co/mp3-preview/8d3cc6f130654730d1056781c7811d97062d2df0",
+          title: "カワキヲアメク",
+          artist: "美波",
+          release: "2019年1月30日",
+          anime: "ドメスティックな彼女",
+          animeStart: "2019年1月11日",
+          note: "アニメ『ドメスティックな彼女』のオープニングテーマ。美波の代表曲です。",
+          choices: ["カワキヲアメク", "アメヲマツ、", "ホロネス", "ライラック"]
+        },
+        {
+          trackId: "0OGw7V8wAI6OsZIQ12JkTP",
+          preview: "https://p.scdn.co/mp3-preview/b26935daf718d67941b7e141f1afe829e3fdf2e2",
+          title: "Black Rover",
+          artist: "ビッケブランカ",
+          release: "2018年4月",
+          anime: "ブラッククローバー",
+          animeStart: "2017年10月3日",
+          note: "アニメ『ブラッククローバー』の第3代オープニングテーマ。ビッケブランカの楽曲です。",
+          choices: ["Black Rover", "Ca Va?", "まっしろ", "ウララ"]
+        },
+        {
+          trackId: "3BSPKTravgBDjmuG1rIXvw",
+          preview: "https://p.scdn.co/mp3-preview/aa8bdab997c966a68ba39e0260e535cc55f4b946",
+          title: "BLOODY STREAM",
+          artist: "Coda",
+          release: "2013年1月30日",
+          anime: "ジョジョの奇妙な冒険",
+          animeStart: "2012年10月5日",
+          note: "アニメ『ジョジョの奇妙な冒険』第2部（戦闘潮流）のオープニングテーマ。Codaの楽曲です。",
+          choices: ["BLOODY STREAM", "STAND PROUD", "Crazy Noisy Bizarre Town", "chase"]
+        },
+        {
+          trackId: "5sjoJa0YmBCCPMrBPsBMge",
+          preview: "https://p.scdn.co/mp3-preview/07850abae7b66fddc650f042f702a541b2ae8120",
+          title: "Departure!",
+          artist: "小野正利",
+          release: "2011年10月",
+          anime: "HUNTER×HUNTER（2011年版）",
+          animeStart: "2011年10月2日",
+          note: "アニメ『HUNTER×HUNTER（2011年版）』のオープニングテーマ。小野正利の楽曲です。",
+          choices: ["Departure!", "You're the Only...", "おはよう。", "風のうた"]
+        },
+        {
+          trackId: "0jXK4Xy4LAEKFgRiTr3M7w",
+          preview: "https://p.scdn.co/mp3-preview/bbdeec4a947fca4cb977d6d6c068ddd03cea8e23",
+          title: "HUNTING FOR YOUR DREAM",
+          artist: "GALNERYUS",
+          release: "2012年7月",
+          anime: "HUNTER×HUNTER（2011年版）",
+          animeStart: "2011年10月2日",
+          note: "アニメ『HUNTER×HUNTER（2011年版）』のエンディングテーマ。GALNERYUSの楽曲です。",
+          choices: ["HUNTING FOR YOUR DREAM", "REASON", "ALSACE", "DESTINATION"]
+        },
+        {
+          trackId: "1nThz7yEG2vbyI4UmInj5z",
+          preview: "https://p.scdn.co/mp3-preview/442a1a1f89c2a56df0b8041ee750626643a40a88",
+          title: "Number One - Bankai",
+          artist: "鷺巣詩郎",
+          release: "2022年12月14日",
+          anime: "BLEACH",
+          animeStart: "2004年10月5日",
+          note: "アニメ『BLEACH』を象徴する挿入歌「Number One」の2022年バージョン。作曲は鷺巣詩郎です。",
+          choices: ["Number One - Bankai", "千の夜をこえて", "一輪の花", "D-tecnoLife"]
+        },
+        {
+          trackId: "7ywfu5Bo7wKZW2WMwLpSOg",
+          preview: "https://p.scdn.co/mp3-preview/ef8d315283b3463a09b16607827fb36fc597e23c",
+          title: "LOST IN PARADISE",
+          artist: "ALI feat. AKLO",
+          release: "2020年11月",
+          anime: "呪術廻戦",
+          animeStart: "2020年10月2日",
+          note: "アニメ『呪術廻戦』第1クールのエンディングテーマ。ALIとAKLOの楽曲です。",
+          choices: ["LOST IN PARADISE", "Wild Side", "STEALER", "FEELIN' GOOD"]
+        },
+        {
+          trackId: "3tGXnGvZpT4fzua650wrRh",
+          preview: "https://p.scdn.co/mp3-preview/c78fab2d064e05daa1e10766467f4e0452750852",
+          title: "Merry-Go-Round",
+          artist: "MAN WITH A MISSION",
+          release: "2021年6月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第5期後半のオープニングテーマ。MAN WITH A MISSIONの楽曲です。",
+          choices: ["Merry-Go-Round", "My Hero", "Dead End in Tokyo", "Winding Road"]
+        },
+        {
+          trackId: "7nF9c1EmRF3BNAtKDCwUAK",
+          preview: "https://p.scdn.co/mp3-preview/1e99ee1de31e642abf9ee2f843240163501bd7bb",
+          title: "Cry Baby",
+          artist: "Official髭男dism",
+          release: "2021年5月",
+          anime: "東京リベンジャーズ",
+          animeStart: "2021年4月10日",
+          note: "アニメ『東京リベンジャーズ』のオープニングテーマ。Official髭男dismの楽曲です。",
+          choices: ["Cry Baby", "Pretender", "イエスタデイ", "宿命"]
+        },
+        {
+          trackId: "2vjY3jGKElvqXoaGNEuYef",
+          preview: "https://p.scdn.co/mp3-preview/b568677cdd3a4ad568250642c2b69ec64af6c362",
+          title: "怪物",
+          artist: "YOASOBI",
+          release: "2021年1月",
+          anime: "BEASTARS",
+          animeStart: "2019年10月8日",
+          note: "アニメ『BEASTARS』第2期のオープニングテーマ。YOASOBIの楽曲です。",
+          choices: ["怪物", "夜に駆ける", "祝福", "群青"]
+        },
+        {
+          trackId: "7v8wKvNQQIxkugCFFjrkaO",
+          preview: "https://p.scdn.co/mp3-preview/a28b90093f1177a14e657f337dba1e1ead53fd3f",
+          title: "残響散歌",
+          artist: "Aimer",
+          release: "2021年12月6日",
+          anime: "鬼滅の刃",
+          animeStart: "2019年4月6日",
+          note: "アニメ『鬼滅の刃 遊郭編』のオープニングテーマ。Aimerの楽曲です。",
+          choices: ["残響散歌", "星屑ビーナス", "カタオモイ", "六等星の夜"]
+        },
+        {
+          trackId: "2TVFbLCdzrX0RdhWNWJmdp",
+          preview: "https://p.scdn.co/mp3-preview/c879abb1c7ba892f54422cb89fb8c6882138d90e",
+          title: "悪魔の子",
+          artist: "ヒグチアイ",
+          release: "2022年1月10日",
+          anime: "進撃の巨人 The Final Season Part 2",
+          animeStart: "2022年1月9日",
+          note: "アニメ『進撃の巨人 The Final Season Part 2』のエンディングテーマ。ヒグチアイの楽曲です。",
+          choices: ["悪魔の子", "いってらっしゃい", "誰かの心臓になれたら", "悲しい歌がある理由"]
+        },
+        {
+          trackId: "60ReNXcPcsVFd7nUuQw5HZ",
+          preview: "https://p.scdn.co/mp3-preview/3844d81ea81352855250795b930e71e35a545e33",
+          title: "ミックスナッツ",
+          artist: "Official髭男dism",
+          release: "2022年4月15日",
+          anime: "SPY×FAMILY",
+          animeStart: "2022年4月9日",
+          note: "アニメ『SPY×FAMILY』の初代オープニングテーマ。Official髭男dismの楽曲です。",
+          choices: ["ミックスナッツ", "Subtitle", "I LOVE...", "アポトーシス"]
+        },
+        {
+          trackId: "5SuOikwiRyPMVoIQDJUgSV",
+          preview: "https://p.scdn.co/mp3-preview/3ff56360de277b2cc32d713e0798d1ff63b8e8a8",
+          title: "喜劇",
+          artist: "星野源",
+          release: "2022年4月8日",
+          anime: "SPY×FAMILY",
+          animeStart: "2022年4月9日",
+          note: "アニメ『SPY×FAMILY』の初代エンディングテーマ。星野源の楽曲です。",
+          choices: ["喜劇", "恋", "アイデア", "ドラえもん"]
+        },
+        {
+          trackId: "3khEEPRyBeOUabbmOPJzAG",
+          preview: "https://p.scdn.co/mp3-preview/6defdcaf8e240db7f60d30ea1c67ec19b73de4c4",
+          title: "KICK BACK",
+          artist: "米津玄師",
+          release: "2022年10月12日",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』のオープニングテーマ。米津玄師の楽曲です。",
+          choices: ["KICK BACK", "ピースサイン", "感電", "Pale Blue"]
+        },
+        {
+          trackId: "3lUOzabhWYyRImRszpJGOU",
+          preview: "https://p.scdn.co/mp3-preview/e5113d47604b98a2fc6e2f66692b109d104a865b",
+          title: "CHAINSAW BLOOD",
+          artist: "Vaundy",
+          release: "2022年10月12日",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』第1話のエンディングテーマ。Vaundyの楽曲です。",
+          choices: ["CHAINSAW BLOOD", "怪獣の花唄", "踊り子", "東京フラッシュ"]
+        },
+        {
+          trackId: "1XeOqgzh2fZhmgxnmyiIJ8",
+          preview: "https://p.scdn.co/mp3-preview/0479f7372e28f2c48be025805f7f2b1e9a2ba536",
+          title: "残機",
+          artist: "ずっと真夜中でいいのに。",
+          release: "2022年10月",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』第2話のエンディングテーマ。ずっと真夜中でいいのに。の楽曲です。",
+          choices: ["残機", "秒針を噛む", "あいつら全員同窓会", "お勉強しといてよ"]
+        },
+        {
+          trackId: "5UIFfwovmONqXqzHmscIj5",
+          preview: "https://p.scdn.co/mp3-preview/5b44d2694f25baacde16f113228a6552d714d021",
+          title: "バイオレンス",
+          artist: "女王蜂",
+          release: "2022年10月",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』第3話のエンディングテーマ。女王蜂の楽曲です。",
+          choices: ["バイオレンス", "火炎", "HALF", "メフィスト"]
+        },
+        {
+          trackId: "05UFNH7Htp7Odg9XGhxtxQ",
+          preview: "https://p.scdn.co/mp3-preview/656480011cf7f440ef8b6403d93862347cde788a",
+          title: "ファイトソング",
+          artist: "Eve",
+          release: "2022年12月",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』最終話のエンディングテーマ。Eveの楽曲です。",
+          choices: ["ファイトソング", "ドラマツルギー", "お気に召すまま", "心海"]
+        },
+        {
+          trackId: "6CMjaUiyl7WLPop2AoLbn6",
+          preview: "https://p.scdn.co/mp3-preview/3e1edd1ffc1a5d5c26df9e02b0d260f8ab3b41b3",
+          title: "DOGLAND",
+          artist: "PEOPLE 1",
+          release: "2022年11月",
+          anime: "チェンソーマン",
+          animeStart: "2022年10月11日",
+          note: "アニメ『チェンソーマン』第4話のエンディングテーマ。PEOPLE 1の楽曲です。",
+          choices: ["DOGLAND", "常夜燈", "スラップスティック・ガール", "高円寺"]
+        },
+        {
+          trackId: "60nwK1iMgnFCznF6FiNfts",
+          preview: "https://p.scdn.co/mp3-preview/76531684f721e7da89da2d56ec615c2e877df4bf",
+          title: "青春コンプレックス",
+          artist: "結束バンド",
+          release: "2022年10月",
+          anime: "ぼっち・ざ・ろっく！",
+          animeStart: "2022年10月8日",
+          note: "アニメ『ぼっち・ざ・ろっく！』のオープニングテーマ。作中のバンド「結束バンド」の楽曲です。",
+          choices: ["青春コンプレックス", "星座になれたら", "あのバンド", "ギターと孤独と蒼い惑星"]
+        },
+        {
+          trackId: "0JtDUkqOV5cRxTdHMXGP3t",
+          preview: "https://p.scdn.co/mp3-preview/945e22f49e1e1ed8d172519eba7289f107b44990",
+          title: "ひたむき",
+          artist: "SUPER BEAVER",
+          release: "2022年11月",
+          anime: "僕のヒーローアカデミア",
+          animeStart: "2016年4月3日",
+          note: "アニメ『僕のヒーローアカデミア』第6期後半のオープニングテーマ。SUPER BEAVERの楽曲です。",
+          choices: ["ひたむき", "名前を呼ぶよ", "突破口", "美しい日"]
+        },
+        {
+          trackId: "12usPU2WnqgCHAW1EK2dfd",
+          preview: "https://p.scdn.co/mp3-preview/551d81e46a0d8cee29f90944b9e31443470068da",
+          title: "青のすみか",
+          artist: "キタニタツヤ",
+          release: "2023年7月",
+          anime: "呪術廻戦（第2期）",
+          animeStart: "2023年7月6日",
+          note: "アニメ『呪術廻戦』第2期「懐玉・玉折」のオープニングテーマ。キタニタツヤの楽曲です。",
+          choices: ["青のすみか", "スカー", "聖者の行進", "悪魔の踊り方"]
+        },
+        {
+          trackId: "0GWNtMohuYUEHVZ40tcnHF",
+          preview: "https://p.scdn.co/mp3-preview/0b3a34f6d7c780b88b9f1becbf1769fc726d3c38",
+          title: "SPECIALZ",
+          artist: "King Gnu",
+          release: "2023年9月1日",
+          anime: "呪術廻戦（第2期）",
+          animeStart: "2023年7月6日",
+          note: "アニメ『呪術廻戦』第2期「渋谷事変」のオープニングテーマ。King Gnuの楽曲です。",
+          choices: ["SPECIALZ", "白日", "三文小説", "逆夢"]
+        },
+        {
+          trackId: "7qOsSOpiL3R8RKyiBtIYNQ",
+          preview: "https://p.scdn.co/mp3-preview/c91ce72283a69491d13289ab34251e57733fe06f",
+          title: "SOUVENIR",
+          artist: "BUMP OF CHICKEN",
+          release: "2022年9月29日",
+          anime: "SPY×FAMILY Season 2",
+          animeStart: "2023年10月7日",
+          note: "アニメ『SPY×FAMILY』Season 2のオープニングテーマ。BUMP OF CHICKENの楽曲です。",
+          choices: ["SOUVENIR", "天体観測", "カルマ", "なないろ"]
+        },
+        {
+          trackId: "2VBLFxCUyFp5BfmsZpxcis",
+          preview: "https://p.scdn.co/mp3-preview/32b634aeb9dccc652ee96555e87402d4c3e4cedd",
+          title: "絆ノ奇跡",
+          artist: "MAN WITH A MISSION×milet",
+          release: "2023年4月10日",
+          anime: "鬼滅の刃",
+          animeStart: "2019年4月6日",
+          note: "アニメ『鬼滅の刃 刀鍛冶の里編』のオープニングテーマ。MAN WITH A MISSIONとmiletのコラボ曲です。",
+          choices: ["絆ノ奇跡", "コイコガレ", "database", "Raise your flag"]
+        },
+        {
+          trackId: "3iGUQea5KWgltmtxnygnAL",
+          preview: "https://p.scdn.co/mp3-preview/8e222f2ae29ca87534912239dcd2207cf5f9d333",
+          title: "slash",
+          artist: "yama",
+          release: "2023年5月",
+          anime: "機動戦士ガンダム 水星の魔女",
+          animeStart: "2022年10月2日",
+          note: "アニメ『機動戦士ガンダム 水星の魔女』Season2のエンディングテーマ。yamaの楽曲です。",
+          choices: ["slash", "春を告げる", "色彩", "麻痺"]
+        },
+        {
+          trackId: "48sA84eSu3NA4iwGTARt6C",
+          preview: "https://p.scdn.co/mp3-preview/9d241e2eb9621ec2c2c6fdc71686242e0623f55d",
+          title: "ソングオブザデッド",
+          artist: "KANA-BOON",
+          release: "2023年7月",
+          anime: "ゾン100〜ゾンビになるまでにしたい100のこと〜",
+          animeStart: "2023年7月9日",
+          note: "アニメ『ゾン100』のオープニングテーマ。KANA-BOONの楽曲です。",
+          choices: ["ソングオブザデッド", "シルエット", "まっさら", "ぐらでーしょん"]
+        },
+        {
+          trackId: "0rtlVeGmIPNoz6ztPuM329",
+          preview: "https://p.scdn.co/mp3-preview/a437b304c108f7e23955a57a199457c687918c34",
+          title: "花になって",
+          artist: "緑黄色社会",
+          release: "2023年10月",
+          anime: "薬屋のひとりごと",
+          animeStart: "2023年10月21日",
+          note: "アニメ『薬屋のひとりごと』の初代オープニングテーマ。緑黄色社会の楽曲です。",
+          choices: ["花になって", "Mela!", "キャラクター", "sabotage"]
+        },
+        {
+          trackId: "0kdqcbwei4MDWFEX5f33yG",
+          preview: "https://p.scdn.co/mp3-preview/71939eac740ecb63a0dff47eec3d057337f9e8e0",
+          title: "Bling-Bang-Bang-Born",
+          artist: "Creepy Nuts",
+          release: "2024年1月7日",
+          anime: "マッシュル-MASHLE-",
+          animeStart: "2023年4月7日",
+          note: "アニメ『マッシュル-MASHLE-』第2期のオープニングテーマ。Creepy Nutsの大ヒット曲です。",
+          choices: ["Bling-Bang-Bang-Born", "オトノケ", "二度寝", "かつて天才だった俺たちへ"]
+        },
+        {
+          trackId: "6KYOlIwDHbrbeBbJEtQ0Fj",
+          preview: "https://p.scdn.co/mp3-preview/6f330ef353be572cf5dd9abe3718f2fc3bfb49b2",
+          title: "オトノケ",
+          artist: "Creepy Nuts",
+          release: "2024年10月4日",
+          anime: "ダンダダン",
+          animeStart: "2024年10月3日",
+          note: "アニメ『ダンダダン』のオープニングテーマ。Creepy Nutsの楽曲です。",
+          choices: ["オトノケ", "Bling-Bang-Bang-Born", "よふかしのうた", "合法的トビ方ノススメ"]
+        },
+        {
+          trackId: "5eY7692tmgHB9dbmq6wa2M",
+          preview: "https://p.scdn.co/mp3-preview/f7d89b3a4516027dedf66bc58ba051802ee899bc",
+          title: "晴る",
+          artist: "ヨルシカ",
+          release: "2024年1月5日",
+          anime: "葬送のフリーレン",
+          animeStart: "2023年9月29日",
+          note: "アニメ『葬送のフリーレン』の第2クールオープニングテーマ。ヨルシカの楽曲です。",
+          choices: ["晴る", "春泥棒", "ただ君に晴れ", "だから僕は音楽を辞めた"]
+        },
+        {
+          trackId: "2otdcgLtoowuQzlU0Cx827",
+          preview: "https://p.scdn.co/mp3-preview/488453240f8401c06885bccd40b0d117faccf332",
+          title: "夢幻",
+          artist: "MY FIRST STORY×HYDE",
+          release: "2024年5月13日",
+          anime: "鬼滅の刃",
+          animeStart: "2019年4月6日",
+          note: "アニメ『鬼滅の刃 柱稽古編』のオープニングテーマ。MY FIRST STORYとHYDEのコラボ曲です。",
+          choices: ["夢幻", "不可逆リプレイス", "ALONE", "Missing You"]
+        },
+        {
+          trackId: "21VsLvoE7elUmJZLSawaMh",
+          preview: "https://p.scdn.co/mp3-preview/eb6f7d809eabbc83fa906a73eab50e419e79f7bf",
+          title: "ライラック",
+          artist: "Mrs. GREEN APPLE",
+          release: "2024年4月",
+          anime: "忘却バッテリー",
+          animeStart: "2024年4月9日",
+          note: "アニメ『忘却バッテリー』のオープニングテーマ。Mrs. GREEN APPLEの楽曲です。",
+          choices: ["ライラック", "ケセラセラ", "Soranji", "青と夏"]
+        },
+        {
+          trackId: "7qKXSF8MilgyiL52oq1AA0",
+          preview: "https://p.scdn.co/mp3-preview/0ea6f34e0906bf5f566d8a398200ff6427b4a7ef",
+          title: "Under the Tree",
+          artist: "SiM",
+          release: "2023年3月4日",
+          anime: "進撃の巨人 The Final Season 完結編",
+          animeStart: "2023年3月3日",
+          note: "アニメ『進撃の巨人 The Final Season 完結編（前編）』の主題歌。SiMの楽曲です。",
+          choices: ["Under the Tree", "The Rumbling", "KiLLiNG ME", "GUNSHOTS"]
+        },
+        {
+          trackId: "5NxmDq0yXBYGfCbMqvIXuv",
+          preview: "https://p.scdn.co/mp3-preview/9ad800e1c3224b93dc4ce05d8420905e09dcf04a",
+          title: "UNDEAD",
+          artist: "YOASOBI",
+          release: "2024年7月1日",
+          anime: "〈物語〉シリーズ オフ&モンスターシーズン",
+          animeStart: "2024年7月6日",
+          note: "『〈物語〉シリーズ オフ&モンスターシーズン』の主題歌。YOASOBIの楽曲です。",
+          choices: ["UNDEAD", "アイドル", "勇者", "ハルジオン"]
+        },
+        {
+          trackId: "79zgdvnTPyWSuTrd48Ik5O",
+          preview: "https://p.scdn.co/mp3-preview/dbe7a7f3b65b4d3500e8cc7d0d5b12c079fc83cb",
+          title: "百花繚乱",
+          artist: "幾田りら",
+          release: "2025年1月10日",
+          anime: "薬屋のひとりごと",
+          animeStart: "2023年10月21日",
+          note: "アニメ『薬屋のひとりごと』第2期のオープニングテーマ。幾田りらの楽曲です。",
+          choices: ["百花繚乱", "レンズ", "スパークル", "Answer"]
+        },
+        {
+          trackId: "1oFqKeepmT5S8BCGqJl7Ar",
+          preview: "https://p.scdn.co/mp3-preview/b6a5809daa4b36eaa349991f993e203d124ae0e3",
+          title: "革命道中",
+          artist: "アイナ・ジ・エンド",
+          release: "2025年7月2日",
+          anime: "ダンダダン",
+          animeStart: "2024年10月3日",
+          note: "アニメ『ダンダダン』第2期のオープニングテーマ。アイナ・ジ・エンドの楽曲です。",
+          choices: ["革命道中", "アイコトバ", "金木犀", "ZOKINGDOG"]
+        },
+        {
+          trackId: "4XObDlhGp6sREJoZj2lFv2",
+          preview: "https://p.scdn.co/mp3-preview/d003010ad8a28678f8431b09d6e8ffd7e6289d10",
+          title: "走れSAKAMOTO",
+          artist: "Vaundy",
+          release: "2025年1月12日",
+          anime: "SAKAMOTO DAYS",
+          animeStart: "2025年1月11日",
+          note: "アニメ『SAKAMOTO DAYS』のエンディングテーマ。Vaundyの楽曲です。",
+          choices: ["走れSAKAMOTO", "恋風邪にのせて", "不可幸力", "裸の勇者"]
+        },
+        {
+          trackId: "59hVbgr8rfYkDbHfr8RcGI",
+          preview: "https://p.scdn.co/mp3-preview/df11066cf5809af53b1324af49f68a225eaa1416",
+          title: "IRIS OUT",
+          artist: "米津玄師",
+          release: "2025年9月",
+          anime: "劇場版 チェンソーマン レゼ篇",
+          animeStart: "2025年9月19日公開",
+          note: "映画『劇場版 チェンソーマン レゼ篇』の主題歌。米津玄師の楽曲です。",
+          choices: ["IRIS OUT", "KICK BACK", "Lemon", "アイネクライネ"]
+        },
+        {
+          trackId: "2rOUaQ1TGj7wZdHdn9UgTL",
+          preview: "https://p.scdn.co/mp3-preview/819e9ca6256d5dfa99d6d2fa05da46e1796315f2",
+          title: "ReawakeR",
+          artist: "LiSA",
+          release: "2025年1月",
+          anime: "俺だけレベルアップな件",
+          animeStart: "2024年1月6日",
+          note: "アニメ『俺だけレベルアップな件 Season 2』のオープニングテーマ。LiSAの楽曲です。",
+          choices: ["ReawakeR", "紅蓮華", "炎", "一斉ノ喝采"]
+        },
+        {
+          trackId: "0ifl6VeDZkAhEQtC1J1QBk",
+          preview: "https://p.scdn.co/mp3-preview/96c3911e2634366d6d321b8cc39297e103676f42",
+          title: "QUEEN",
+          artist: "LiSA",
+          release: "2024年10月",
+          anime: "シャングリラ・フロンティア",
+          animeStart: "2023年10月1日",
+          note: "アニメ『シャングリラ・フロンティア』第2期のオープニングテーマ。LiSAの楽曲です。",
+          choices: ["QUEEN", "ADAMAS", "明け星", "oath sign"]
+        },
+        {
+          trackId: "3n4p9wJEgt4szBc92wPwmu",
+          preview: "https://p.scdn.co/mp3-preview/1c2649992bf6f3257a5bcd08a6e820a5b24af82a",
+          title: "絶絶絶絶対聖域",
+          artist: "ano feat. 幾田りら",
+          release: "2024年3月20日",
+          anime: "デッドデッドデーモンズデデデデデストラクション",
+          animeStart: "2024年3月22日公開",
+          note: "映画『デッドデッドデーモンズデデデデデストラクション』の主題歌。anoと幾田りらのコラボ曲です。",
+          choices: ["絶絶絶絶対聖域", "ちゅ、多様性。", "普変", "デリート"]
+        },
+        {
+          trackId: "7lx9ahLiuVTK1ArFp9yAmL",
+          preview: "https://p.scdn.co/mp3-preview/d5f4f249c833d60a5661746faf3b45c2de695e9f",
+          title: "W●RK",
+          artist: "millennium parade×椎名林檎",
+          release: "2023年4月1日",
+          anime: "地獄楽",
+          animeStart: "2023年4月1日",
+          note: "アニメ『地獄楽』のオープニングテーマ。millennium paradeと椎名林檎のコラボ曲です。",
+          choices: ["W●RK", "FAMILIA", "Fly with me", "U"]
+        },
+        {
+          trackId: "4LjIQmt1t6NjpM0tpttzjo",
+          preview: "https://p.scdn.co/mp3-preview/a826b8afa08d7aefe2fa33936591936e507e248e",
+          title: "勇者",
+          artist: "YOASOBI",
+          release: "2023年9月29日",
+          anime: "葬送のフリーレン",
+          animeStart: "2023年9月29日",
+          note: "アニメ『葬送のフリーレン』の初代オープニングテーマ。YOASOBIの楽曲です。",
+          choices: ["勇者", "祝福", "三原色", "怪物"]
+        },
+        {
+          trackId: "7ncPjJBktLEOpstY5JOUMK",
+          preview: "https://p.scdn.co/mp3-preview/5fcad4c7a10c0c9ff5419b66cf81f1a817aeb790",
+          title: "一途",
+          artist: "King Gnu",
+          release: "2021年12月10日",
+          anime: "劇場版 呪術廻戦 0",
+          animeStart: "2021年12月24日公開",
+          note: "映画『劇場版 呪術廻戦 0』の主題歌。King Gnuの楽曲です。",
+          choices: ["一途", "逆夢", "白日", "千両役者"]
         }
       ];
 
@@ -681,7 +1704,10 @@
         el("verdict").textContent = ok ? "正解！ ＋100点" : "残念… 正解はこっちでした";
         el("verdict").className = "verdict " + (ok ? "ok" : "ng");
         el("answer-title").textContent = "「" + q.title + "」";
-        el("answer-artist").textContent = q.artist + " ・ " + q.year;
+        el("answer-artist").textContent = q.artist;
+        el("answer-release").textContent = q.release;
+        el("answer-anime").textContent = q.anime;
+        el("answer-anime-start").textContent = q.animeStart;
         el("answer-note").textContent = q.note;
         el("next-btn").textContent = state.idx === state.order.length - 1 ? "結果を見る" : "次の問題へ";
 
@@ -723,7 +1749,7 @@
           badge.textContent = state.results[i] ? "正解" : "不正解";
           var mid = document.createElement("span");
           var t = document.createElement("span"); t.className = "t"; t.textContent = "「" + q.title + "」";
-          var a = document.createElement("span"); a.className = "a"; a.textContent = q.artist + " ・ " + q.year;
+          var a = document.createElement("span"); a.className = "a"; a.textContent = q.artist + " ・ " + q.anime;
           mid.appendChild(t); mid.appendChild(a);
           var link = document.createElement("a");
           link.href = trackUrl(q); link.target = "_blank"; link.rel = "noopener";
@@ -734,8 +1760,10 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      var QUESTIONS_PER_GAME = 10;
+
       function startQuiz() {
-        state.order = shuffle(QUESTIONS);
+        state.order = shuffle(QUESTIONS).slice(0, QUESTIONS_PER_GAME);
         state.idx = 0;
         state.score = 0;
         state.results = [];
