@@ -287,7 +287,8 @@
         border: 1px solid var(--line); border-radius: 12px;
         padding: 10px 14px; background: var(--surface);
       }
-      .tl-panel .tl-year { flex: none; font-family: "Zen Old Mincho", serif; font-size: 1.3rem; font-weight: 700; min-width: 4.4em; }
+      .tl-panel .tl-year { flex: none; font-family: "Zen Old Mincho", serif; font-size: 1.02rem; font-weight: 700; min-width: 7.6em; max-width: 7.6em; line-height: 1.45; }
+      .tl-panel.base .tl-year { font-size: 1.3rem; min-width: 4.4em; max-width: none; }
       .tl-panel .tl-info { min-width: 0; }
       .tl-panel .tl-info .t { font-weight: 700; display: block; }
       .tl-panel .tl-info .a { color: var(--ink-2); font-size: .82rem; display: block; }
@@ -297,7 +298,7 @@
       .tl-panel.ng-final { border-style: dashed; border-color: var(--red); }
       .tl-panel .badge { flex: none; margin-left: auto; }
       .tl-gap {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         width: 100%; padding: 10px 14px; min-height: 48px;
         border: 1.5px dashed var(--line); border-radius: 12px;
         background: transparent; color: var(--ink-2);
@@ -318,13 +319,13 @@
       <!-- スタート -->
       <section id="screen-start">
         <h1 class="lead">聴いて、<em>当てる。</em><br />イントロクイズ</h1>
-        <p class="sub">問題バンクには1972年から2025年まで、時代を超えたアニソン200曲を用意しました。遊び方は2つ。聴いて曲名を当てる「イントロクイズ」と、アニメが始まった年を考えて年表に並べる「年代並べ替えクイズ」です。どちらも1回のゲームで、バンクからランダムで10問を出題します。</p>
+        <p class="sub">問題バンクには1972年から2025年まで、時代を超えたアニソン200曲を用意しました。遊び方は2つ。聴いて曲名を当てる「イントロクイズ」と、その曲が初めて使われた回の放送日を考えて年表に並べる「年代並べ替えクイズ」です。どちらも1回のゲームで、バンクからランダムで10問を出題します。</p>
 
         <div class="card">
           <p class="setting-label" id="mode-label">モードを選ぶ</p>
           <div class="mode-group" role="group" aria-labelledby="mode-label" id="mode-group">
             <button type="button" data-mode="intro" aria-pressed="true"><b>イントロクイズ（曲名当て）</b><small>曲名もアーティストもジャケットも伏せたまま、Spotifyの無料プレビューだけを流します。聴こえた曲がどれか、4つの選択肢から選んでください。</small></button>
-            <button type="button" data-mode="timeline" aria-pressed="false"><b>年代並べ替えクイズ</b><small>年表には最初「2000年」の基準パネルだけ。出題中の曲はプレビューだけが手がかりです。聴いた印象で、そのアニメが始まった年に合う場所へ置いていきます。</small></button>
+            <button type="button" data-mode="timeline" aria-pressed="false"><b>年代並べ替えクイズ</b><small>年表には最初「2000年」の基準パネルだけ。出題中の曲はプレビューだけが手がかりです。聴いた印象で、その曲が初めて使われた回の放送日に合う場所へ置いていきます。</small></button>
           </div>
         </div>
 
@@ -343,13 +344,13 @@
         <div class="card hidden" id="howto-timeline">
           <h2>遊び方（年代並べ替えクイズ）</h2>
           <ol class="howto">
-            <li>年表には最初、<strong>「2000年」の基準パネル</strong>だけが置いてあります（上ほど古い年です）</li>
-            <li>出題中の曲は、<strong>Spotifyプレビューの再生ボタンだけ</strong>が表示されます。曲名・アーティスト名・アニメ名・年は一切見えません</li>
-            <li>プレビューを聴いた印象で、その<strong>アニメが始まった年</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
-            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名とアニメ放送開始年</strong>が初めて表示されます</li>
-            <li><strong>正解</strong>ならパネルが年付きで年表に残り、次の曲は置ける場所が増えていきます</li>
-            <li><strong>不正解</strong>なら、正しい年と置き場所を教えて、その曲はそこで終了です</li>
-            <li>基準の年は<strong>アニメシリーズが始まった年</strong>です。続編として独立したシリーズはその作品の開始年、劇場版は公開年になります（曲が使われた年ではありません）</li>
+            <li>年表には最初、<strong>「2000年」の基準パネル</strong>だけが置いてあります（上ほど古い日付です。基準パネルは判定では2000年1月1日として扱います）</li>
+            <li>出題中の曲は、<strong>Spotifyプレビューの再生ボタンだけ</strong>が表示されます。曲名・アーティスト名・アニメ名・日付は一切見えません</li>
+            <li>プレビューを聴いた印象で、その<strong>曲が初めて使われた回の放送日</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
+            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名と初使用回の放送日</strong>が初めて表示されます</li>
+            <li><strong>正解</strong>ならパネルが放送日付きで年表に残り、次の曲は置ける場所が増えていきます</li>
+            <li><strong>不正解</strong>なら、正しい放送日と置き場所を教えて、その曲はそこで終了です</li>
+            <li>並べ替えの基準は<strong>その曲が初めて使われた回の放送日（初使用回の放送日）</strong>です。同じ年の中でも月日まで比べて判定します。劇場版の曲は、映画の公開日が基準になります</li>
           </ol>
         </div>
 
@@ -435,7 +436,7 @@
         <div class="segments" id="tl-segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <div class="stage">
-          <p class="tl-instruction">プレビューを聴いて、この曲の<strong>アニメが始まった年</strong>を考えて、年表の置き場所をタップしてください（上ほど古い年）。</p>
+          <p class="tl-instruction">プレビューを聴いて、この曲が<strong>初めて使われた回の放送日</strong>を考えて、年表の置き場所をタップしてください（上ほど古い日付）。</p>
           <div class="tl-current">
             <p class="tl-current-label">出題中の曲</p>
             <p class="tl-current-hint">手がかりはプレビューだけです。曲の情報は、置き場所に答えたあとに表示されます。</p>
@@ -450,9 +451,8 @@
             <p class="answer-title" id="tl-answer-title"></p>
             <p class="answer-artist" id="tl-answer-artist"></p>
             <dl class="answer-meta">
-              <div><dt>アニメ放送開始年</dt><dd id="tl-answer-year"></dd></div>
+              <div><dt>初使用回の放送日</dt><dd id="tl-answer-date"></dd></div>
               <div><dt>タイアップ</dt><dd id="tl-answer-anime"></dd></div>
-              <div><dt>初使用回の放送日</dt><dd id="tl-answer-first"></dd></div>
             </dl>
             <p class="answer-note" id="tl-answer-note"></p>
             <button type="button" class="next-btn" id="tl-next-btn">次の問題へ</button>
@@ -484,9 +484,9 @@
       "use strict";
 
       /* 問題バンク：1曲ごとに 曲名 title／アーティスト artist／リリース日 release／
-         タイアップアニメ anime／初使用回の放送日 animeStart（その曲が初めて使われた回の放送日。劇場版は公開日）／
-         アニメ放送開始年 seriesYear（年代並べ替えクイズの基準。そのアニメシリーズが始まった年で、
-         続編として独立したシリーズはその作品自身の開始年、劇場版は公開年。例：「心臓を捧げよ！」は進撃の巨人の2013年）／
+         タイアップアニメ anime／初使用回の放送日 animeStart（その曲が初めて使われた回の放送日。劇場版は公開日。
+         年代並べ替えクイズの判定基準はこの animeStart を年月日で比較する）／
+         アニメ放送開始年 seriesYear（そのアニメシリーズが始まった年。参考情報として保持し、並べ替えの判定には使わない）／
          SpotifyトラックID trackId／プレビューURL preview を持つ。ゲームではここからランダムに10問出題する。
          曲を増やすときは、この配列に1曲分を追加するだけでよい */
       var QUESTIONS = [
@@ -3242,11 +3242,23 @@
         }
       }
 
+      /* 並べ替えの基準は「初使用回の放送日」（animeStart）。"YYYY年M月D日（公開）" を
+         YYYYMMDD の数値キーに変換して年月日まで比較する。基準パネルは2000年1月1日。 */
+      var TL_BASE_KEY = 20000101;
+      function tlDateKey(q) {
+        var m = /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(q.animeStart);
+        if (!m) return 0;
+        return parseInt(m[1], 10) * 10000 + parseInt(m[2], 10) * 100 + parseInt(m[3], 10);
+      }
+      function tlShortLabel(entry) {
+        return entry.label.replace(/公開$/, "");
+      }
+
       function tlGapLabel(pos) {
         var prev = tl.timeline[pos - 1], next = tl.timeline[pos];
-        if (prev && next) return prev.year + "年 〜 " + next.year + "年の間";
-        if (next) return next.year + "年より前";
-        if (prev) return prev.year + "年より後";
+        if (prev && next) return tlShortLabel(prev) + " 〜 " + tlShortLabel(next) + "の間";
+        if (next) return tlShortLabel(next) + "より前";
+        if (prev) return tlShortLabel(prev) + "より後";
         return "";
       }
 
@@ -3255,7 +3267,7 @@
         d.className = "tl-panel" + (entry.base ? " base" : "") + (justPlaced ? " just" : "") + (entry.ng ? " ng-final" : "");
         var y = document.createElement("span");
         y.className = "tl-year";
-        y.textContent = entry.year + "年";
+        y.textContent = entry.label;
         var info = document.createElement("span");
         info.className = "tl-info";
         var t = document.createElement("span"); t.className = "t";
@@ -3320,20 +3332,20 @@
         tl.answered = true;
         tlStopPreview();
         var q = tlCurrentQ();
-        var y = q.seriesYear;
+        var key = tlDateKey(q);
         var prev = tl.timeline[pos - 1], next = tl.timeline[pos];
-        var ok = (!prev || prev.year <= y) && (!next || y <= next.year);
+        var ok = (!prev || prev.key <= key) && (!next || key <= next.key);
 
         /* 正しい置き場所（不正解時の説明用。年表はまだ変更していない状態で計算する） */
         var ci = 0;
-        while (ci < tl.timeline.length && tl.timeline[ci].year <= y) ci++;
+        while (ci < tl.timeline.length && tl.timeline[ci].key <= key) ci++;
         var posText;
-        if (ci === 0) posText = "いちばん前（" + tl.timeline[0].year + "年より前）";
-        else if (ci === tl.timeline.length) posText = "いちばん後ろ（" + tl.timeline[tl.timeline.length - 1].year + "年より後）";
-        else posText = tl.timeline[ci - 1].year + "年と" + tl.timeline[ci].year + "年の間";
+        if (ci === 0) posText = "いちばん前（" + tlShortLabel(tl.timeline[0]) + "より前）";
+        else if (ci === tl.timeline.length) posText = "いちばん後ろ（" + tlShortLabel(tl.timeline[tl.timeline.length - 1]) + "より後）";
+        else posText = tlShortLabel(tl.timeline[ci - 1]) + "と" + tlShortLabel(tl.timeline[ci]) + "の間";
 
         if (ok) {
-          tl.timeline.splice(pos, 0, { year: y, q: q });
+          tl.timeline.splice(pos, 0, { key: key, label: q.animeStart, q: q });
           tl.score += 100;
         }
         tl.results.push(ok);
@@ -3344,13 +3356,12 @@
         el("tl-verdict").textContent = ok ? "正解！ ＋100点" : "残念… 置き場所が違いました";
         el("tl-verdict").className = "verdict " + (ok ? "ok" : "ng");
         el("tl-pos-msg").textContent = ok
-          ? "「" + q.anime + "」は " + y + "年放送開始。その通り、年表に残りました。"
-          : "「" + q.anime + "」は " + y + "年放送開始。正しい置き場所は " + posText + " でした。この曲は年表には残りません。";
+          ? "「" + q.title + "」の初使用回の放送日は " + q.animeStart + "。その通り、年表に残りました。"
+          : "「" + q.title + "」の初使用回の放送日は " + q.animeStart + "。正しい置き場所は " + posText + " でした。この曲は年表には残りません。";
         el("tl-answer-title").textContent = "「" + q.title + "」";
         el("tl-answer-artist").textContent = q.artist;
-        el("tl-answer-year").textContent = y + "年";
+        el("tl-answer-date").textContent = q.animeStart;
         el("tl-answer-anime").textContent = q.anime;
-        el("tl-answer-first").textContent = q.animeStart;
         el("tl-answer-note").textContent = q.note;
         el("tl-next-btn").textContent = tl.idx === tl.order.length - 1 ? "結果を見る" : "次の問題へ";
         el("tl-feedback").classList.remove("hidden");
@@ -3376,12 +3387,12 @@
           "まずは完成形の年表で、時代の流れをつかんでみて。";
         /* 完成形：正解して残ったパネル＋基準パネルに、不正解の曲を正しい位置へ破線で入れる */
         var entries = tl.timeline.map(function (e) {
-          return e.base ? { year: e.year, base: true } : { year: e.year, q: e.q, ok: true };
+          return e.base ? { key: e.key, label: e.label, base: true } : { key: e.key, label: e.label, q: e.q, ok: true };
         });
         tl.order.forEach(function (q, i) {
-          if (!tl.results[i]) entries.push({ year: q.seriesYear, q: q, ok: false, ng: true });
+          if (!tl.results[i]) entries.push({ key: tlDateKey(q), label: q.animeStart, q: q, ok: false, ng: true });
         });
-        entries.sort(function (a, b) { return a.year - b.year; });
+        entries.sort(function (a, b) { return a.key - b.key; });
         var list = el("tl-final-list");
         list.innerHTML = "";
         entries.forEach(function (e) { list.appendChild(makeTlPanel(e, false)); });
@@ -3394,7 +3405,7 @@
         tl.idx = 0;
         tl.score = 0;
         tl.results = [];
-        tl.timeline = [{ year: 2000, base: true }];
+        tl.timeline = [{ key: TL_BASE_KEY, label: "2000年", base: true }];
         tl.answered = false;
         el("screen-start").classList.add("hidden");
         el("screen-result").classList.add("hidden");
@@ -3429,7 +3440,7 @@
         el("sec-setting").classList.toggle("hidden", isTl);
         el("start-btn").textContent = isTl ? "並べ替えをはじめる" : "クイズをはじめる";
         el("start-meta").textContent = isTl
-          ? "出題：アニソン200曲のバンクからランダム10問 ・ 基準はアニメが始まった年 ・ 1問100点 ／ 合計1000点"
+          ? "出題：アニソン200曲のバンクからランダム10問 ・ 基準は初使用回の放送日 ・ 1問100点 ／ 合計1000点"
           : "出題：アニソン200曲のバンクからランダム10問 ・ 1問100点 ／ 合計1000点";
       }
       el("mode-group").addEventListener("click", function (e) {
