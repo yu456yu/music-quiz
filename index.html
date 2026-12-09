@@ -189,7 +189,7 @@
       }
       .ghost-btn:disabled { opacity: .45; cursor: default; }
 
-      .choices { display: grid; gap: 10px; margin-top: 18px; }
+      .choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 18px; }
       .choice {
         display: flex; align-items: center; gap: 12px;
         width: 100%; text-align: left;
@@ -198,6 +198,7 @@
         background: var(--surface); color: var(--ink);
         font: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer;
       }
+      .choice > span { min-width: 0; overflow-wrap: anywhere; }
       .choice .letter {
         flex: none; width: 30px; height: 30px; border-radius: 9px;
         background: var(--surface-2); color: var(--ink-2);
@@ -220,13 +221,13 @@
       .verdict { font-weight: 900; font-size: 1.15rem; margin: 0 0 4px; }
       .verdict.ok { color: var(--green); }
       .verdict.ng { color: var(--red); }
-      .answer-title { font-size: 1.45rem; font-weight: 900; margin: 2px 0 0; line-height: 1.35; }
-      .answer-artist { color: var(--ink-2); margin: 0 0 8px; font-weight: 700; }
+      .answer-title { font-size: 1.45rem; font-weight: 900; margin: 2px 0 0; line-height: 1.35; overflow-wrap: anywhere; }
+      .answer-artist { color: var(--ink-2); margin: 0 0 8px; font-weight: 700; overflow-wrap: anywhere; }
       .answer-meta { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
       .answer-meta > div { display: flex; gap: 10px; padding: 8px 12px; font-size: .9rem; }
       .answer-meta > div + div { border-top: 1px solid var(--line); }
       .answer-meta dt { flex: none; width: 8.6em; color: var(--ink-2); font-weight: 700; }
-      .answer-meta dd { margin: 0; font-weight: 700; }
+      .answer-meta dd { margin: 0; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
       .answer-note { color: var(--ink-2); font-size: .92rem; margin: 0 0 14px; }
       .reveal iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
       .next-btn {
@@ -241,12 +242,14 @@
       .result-score .big { font-size: 3.4rem; font-weight: 900; line-height: 1.1; }
       .result-score .big small { font-size: 1.2rem; color: var(--ink-2); font-weight: 700; }
       .result-msg { text-align: center; font-weight: 700; margin: 4px 0 0; }
-      .review { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+      .review { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .review li {
-        display: flex; gap: 12px; align-items: baseline;
+        display: flex; gap: 12px; align-items: baseline; min-width: 0;
         border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
         background: var(--surface);
       }
+      .review li > span { min-width: 0; }
+      .review .t, .review .a { overflow-wrap: anywhere; }
       .review .badge { flex: none; font-weight: 900; font-size: .8rem; padding: 2px 9px; border-radius: 99px; }
       .badge.ok { background: color-mix(in srgb, var(--green-bright) 20%, var(--surface)); color: var(--green-ink); }
       .badge.ng { background: color-mix(in srgb, var(--red) 14%, var(--surface)); color: var(--red); }
@@ -281,9 +284,9 @@
       .tl-current-label { font-size: .78rem; font-weight: 700; color: var(--green-ink); margin: 0 0 6px; }
       .tl-current-hint { margin: 0 0 14px; color: var(--ink-2); font-size: .9rem; font-weight: 700; }
       .tl-current .ghost-btn { min-height: 56px; padding: 12px 22px; font-size: 1rem; border-color: var(--green); background: var(--surface); }
-      .tl-list { display: grid; gap: 8px; text-align: left; }
+      .tl-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: left; }
       .tl-panel {
-        display: flex; gap: 14px; align-items: center;
+        display: flex; gap: 14px; align-items: center; min-width: 0;
         border: 1px solid var(--line); border-radius: 12px;
         padding: 10px 14px; background: var(--surface);
       }
@@ -291,8 +294,9 @@
       .tl-panel.base .tl-year { font-size: 1.3rem; min-width: 4.2em; }
       .tl-panel .tl-fulldate { color: var(--ink-2); font-size: .78rem; display: block; }
       .tl-panel .tl-info { min-width: 0; }
-      .tl-panel .tl-info .t { font-weight: 700; display: block; }
-      .tl-panel .tl-info .a { color: var(--ink-2); font-size: .82rem; display: block; }
+      .tl-panel .tl-info .t { font-weight: 700; display: block; overflow-wrap: anywhere; }
+      .tl-panel .tl-info .a { color: var(--ink-2); font-size: .82rem; display: block; overflow-wrap: anywhere; }
+      .tl-panel .tl-fulldate { overflow-wrap: anywhere; }
       .tl-panel.base { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       .tl-panel.base .tl-info .a { color: var(--bg); opacity: .75; }
       .tl-panel.just { border-color: var(--green); background: color-mix(in srgb, var(--green-bright) 14%, var(--surface)); }
@@ -300,17 +304,18 @@
       .tl-panel .badge { flex: none; margin-left: auto; }
       .tl-gap {
         display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-        width: 100%; padding: 10px 14px; min-height: 48px;
+        width: 100%; min-width: 0; padding: 10px 14px; min-height: 48px;
         border: 1.5px dashed var(--line); border-radius: 12px;
         background: transparent; color: var(--ink-2);
         font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer;
       }
-      .tl-gap .tl-gap-sub { font-weight: 500; font-size: .82rem; text-align: right; }
+      .tl-gap span { min-width: 0; }
+      .tl-gap .tl-gap-sub { font-weight: 500; font-size: .82rem; text-align: right; overflow-wrap: anywhere; }
       .tl-gap:active { border-color: var(--green); color: var(--green-ink); }
       .tl-pos-msg { font-weight: 700; margin: 0 0 10px; text-align: left; }
       .tl-spotify { margin: 0 0 4px; }
       .tl-spotify a { font-weight: 700; font-size: .92rem; }
-      .tl-panel .tl-info .sp { display: block; font-size: .82rem; font-weight: 700; margin-top: 3px; }
+      .tl-panel .tl-info .sp { display: block; font-size: .82rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; }
 
       /* display:none だとブラウザによって再生が止められることがあるため、画面外に置く */
       #quiz-audio, #tl-audio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
