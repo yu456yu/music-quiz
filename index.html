@@ -308,6 +308,9 @@
       .tl-gap .tl-gap-sub { font-weight: 500; font-size: .82rem; text-align: right; }
       .tl-gap:active { border-color: var(--green); color: var(--green-ink); }
       .tl-pos-msg { font-weight: 700; margin: 0 0 10px; text-align: left; }
+      .tl-spotify { margin: 0 0 4px; }
+      .tl-spotify a { font-weight: 700; font-size: .92rem; }
+      .tl-panel .tl-info .sp { display: block; font-size: .82rem; font-weight: 700; margin-top: 3px; }
 
       /* display:none だとブラウザによって再生が止められることがあるため、画面外に置く */
       #quiz-audio, #tl-audio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
@@ -348,7 +351,7 @@
             <li>年表には最初、<strong>「2000年」の基準パネル</strong>だけが置いてあります（上ほど古い年です。基準パネルは判定では2000年として扱います）</li>
             <li>出題中の曲は、<strong>Spotifyプレビューの再生ボタンだけ</strong>が表示されます。曲名・アーティスト名・アニメ名・年は一切見えません</li>
             <li>プレビューを聴いた印象で、その<strong>曲が初めて使われた回の年</strong>を考えて、年表の「前／間／後ろ」の置き場所（すき間）をタップしてください</li>
-            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名と初使用回の年</strong>が初めて表示されます（参考情報として<strong>初使用回の放送日の年月日とリリース日</strong>も表示されます）</li>
+            <li>配置に答えると、<strong>曲名・アーティスト名・アニメ名と初使用回の年</strong>が初めて表示されます（参考情報として<strong>初使用回の放送日の年月日とリリース日</strong>も表示されます）。その曲を<strong>Spotifyで開くリンク</strong>も出ます</li>
             <li><strong>正解</strong>ならパネルが年付きで年表に残り、次の曲は置ける場所が増えていきます</li>
             <li><strong>不正解</strong>なら、正しい年と置き場所を教えて、その曲はそこで終了です</li>
             <li>並べ替えの基準は<strong>その曲が初めて使われた回の年だけ</strong>です。月日までは比べません。<strong>同じ年の曲同士は、前後どちらに置いても正解</strong>です（年表が年の昇順を保つ配置なら正解）。劇場版の曲は、映画の公開年が基準になります</li>
@@ -457,6 +460,7 @@
               <div><dt>タイアップ</dt><dd id="tl-answer-anime"></dd></div>
             </dl>
             <p class="answer-note" id="tl-answer-note"></p>
+            <p class="tl-spotify"><a id="tl-answer-link" href="#" target="_blank" rel="noopener">Spotifyで開く</a></p>
             <button type="button" class="next-btn" id="tl-next-btn">次の問題へ</button>
           </div>
         </div>
@@ -6898,6 +6902,10 @@
             r.textContent = "リリース日：" + entry.q.release;
             info.appendChild(r);
           }
+          var sp = document.createElement("a"); sp.className = "sp";
+          sp.href = trackUrl(entry.q); sp.target = "_blank"; sp.rel = "noopener";
+          sp.textContent = "Spotifyで開く";
+          info.appendChild(sp);
         }
         d.appendChild(y); d.appendChild(info);
         if (typeof entry.ok === "boolean") {
@@ -6993,6 +7001,7 @@
         el("tl-answer-release").textContent = q.release;
         el("tl-answer-anime").textContent = q.anime;
         el("tl-answer-note").textContent = q.note;
+        el("tl-answer-link").href = trackUrl(q);
         el("tl-next-btn").textContent = tl.idx === tl.order.length - 1 ? "結果を見る" : "次の問題へ";
         el("tl-feedback").classList.remove("hidden");
         el("tl-feedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
